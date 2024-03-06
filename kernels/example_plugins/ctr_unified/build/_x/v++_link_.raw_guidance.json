@@ -1,0 +1,89 @@
+{
+ "session": {
+  "name": "v++_link_.raw",
+  "uuid": "b2466a2d-cf5f-4212-8d10-d724f40254d5",
+  "description": "v++  -s -t hw --platform /home/billdai2/license/xilinx_u26z_snic-sf-iep-2lv_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm --config ./vitis_opts.ini -l -o /home/billdai2/kernels/example_plugins/ctr_unified/build/.raw.xclbin ctr_unified_send.xo ctr_unified_rec.xo ",
+  "timestamp": "0",
+  "report_file": {
+   "scheme": "FILE",
+   "host": "",
+   "port": 0,
+   "path": "/home/billdai2/kernels/example_plugins/ctr_unified/build/_x/reports/link/v++_link_.raw_guidance.html",
+   "query": "",
+   "fragment": "",
+   "media_type": "",
+   "encoding": "",
+   "data": ""
+  },
+  "proto_file": {
+   "scheme": "FILE",
+   "host": "",
+   "port": 0,
+   "path": "/home/billdai2/kernels/example_plugins/ctr_unified/build/_x/v++_link_.raw_guidance.pb",
+   "query": "",
+   "fragment": "",
+   "media_type": "",
+   "encoding": "",
+   "data": ""
+  },
+  "build_target": "",
+  "config_files": [
+   {
+    "fileName": "./vitis_opts.ini",
+    "contents": "[connectivity]\nnk=ctr_unified_rec:1:ctr_rec\nnk=ctr_unified_send:1:ctr_send\n\nsc=vnt2p_kernel0:ctr_send.inStrm\nsc=ctr_send.outStrm:p2mae_kernel0\nsc=mae2p_kernel0:ctr_rec.inStrm\nsc=ctr_rec.outStrm:p2vnr_kernel0\n\n[advanced]\nparam=compiler.worstNegativeSlack=-0.200\n"
+   }
+  ]
+ },
+ "violation_count": 0,
+ "waived_count": 0,
+ "affirmation_count": 1,
+ "affirmations": {
+  "hashmap": {
+   "1": {
+    "id": 1,
+    "rule_key": "SYSLINK-1",
+    "examples": {
+     "uri": []
+    },
+    "build_target": "",
+    "expects": "",
+    "details": {
+     "text": "Created top level block diagram design dr.bd.tcl",
+     "args": {
+      "arg": [
+       {
+        "string_val": "dr.bd.tcl"
+       }
+      ]
+     }
+    },
+    "categories": {},
+    "extended_categories": {},
+    "group": ""
+   }
+  }
+ },
+ "specs_affirmed": {
+  "hashmap": {
+   "SYSLINK-1": {
+    "key": "SYSLINK-1",
+    "full_name": "system_link Top Level BD Creation",
+    "owner": "system_link",
+    "raw_msg": "Created top level block diagram design %STR",
+    "msg_abbrev": "",
+    "msg_id": "0",
+    "categories": {},
+    "resolution_msg": "",
+    "severity": "SEV_FATAL",
+    "disposition": "ENABLED",
+    "expects": "",
+    "affirm_msg": "",
+    "dynamic_categories": {},
+    "extensible_categories": [],
+    "impact": "IMPACT_UNKNOWN",
+    "group": ""
+   }
+  }
+ }
+}
+

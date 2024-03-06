@@ -1,0 +1,327 @@
+{
+ "session": {
+  "name": "v++_link_.raw",
+  "uuid": "abb1c6c6-79ad-4405-aae8-043358235d7b",
+  "description": "v++  -s -t hw --platform /home/billdai2/license/xilinx_u26z_snic-sf-iep-2lv_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm --config ./vitis_opts.ini -l -o /home/billdai2/kernels/example_plugins/ctr_rec/build/.raw.xclbin ctr_rec.xo ",
+  "timestamp": "0",
+  "report_file": {
+   "scheme": "FILE",
+   "host": "",
+   "port": 0,
+   "path": "/home/billdai2/kernels/example_plugins/ctr_rec/build/_x/reports/link/v++_link_.raw_guidance.html",
+   "query": "",
+   "fragment": "",
+   "media_type": "",
+   "encoding": "",
+   "data": ""
+  },
+  "proto_file": {
+   "scheme": "FILE",
+   "host": "",
+   "port": 0,
+   "path": "/home/billdai2/kernels/example_plugins/ctr_rec/build/_x/v++_link_.raw_guidance.pb",
+   "query": "",
+   "fragment": "",
+   "media_type": "",
+   "encoding": "",
+   "data": ""
+  },
+  "build_target": "",
+  "config_files": [
+   {
+    "fileName": "./vitis_opts.ini",
+    "contents": "[connectivity]\nnk=ctr_rec:1:ctr_rec\nsc=mae2p_kernel0:ctr_rec.inStrm\nsc=ctr_rec.outStrm:p2vnr_kernel0\n\n[advanced]\nparam=compiler.worstNegativeSlack=-0.200\n"
+   }
+  ]
+ },
+ "violation_count": 1,
+ "waived_count": 0,
+ "affirmation_count": 2,
+ "violations": {
+  "hashmap": {
+   "2": {
+    "id": 2,
+    "severity": "SEV_WARNING",
+    "rule_key": "AUTO-FREQ-SCALING-04",
+    "examples": {
+     "uri": [
+      {
+       "link_text": "This page",
+       "url": {
+        "scheme": "HTTPS",
+        "host": "www.xilinx.com",
+        "port": 0,
+        "path": "/cgi-bin/docs/rdoc?t=vitis+guidance;v=2021.1;d=AUTO-FREQ-SCALING-04.html",
+        "query": "",
+        "fragment": "",
+        "media_type": "",
+        "encoding": "",
+        "data": ""
+       },
+       "docgen_filename": ""
+      }
+     ]
+    },
+    "build_target": "",
+    "expects": "",
+    "details": {
+     "text": "One or more timing paths failed timing requirements. The kernel clock !%0! has an original frequency equal to 250.000000 MHz. The frequency has been automatically changed to 145.2 MHz to enable proper functionality. The clock Id is 0.",
+     "args": {
+      "arg": [
+       {
+        "ref": {
+         "type": "OTHER",
+         "name": "clkwiz_kernel_clk_out1",
+         "id": 0,
+         "uuid": ""
+        },
+        "string_val": ""
+       },
+       {
+        "string_val": "250.000000"
+       },
+       {
+        "string_val": "145.2"
+       },
+       {
+        "string_val": "0"
+       }
+      ]
+     }
+    },
+    "resolution": {
+     "text": "The automatic frequency scaling feature allows user kernels to operate in hardware, even if at a lower frequency than intended. !URI%1! describes how to examine timing path violations.",
+     "args": {
+      "arg": [
+       {
+        "uri": {
+         "link_text": "This page",
+         "url": {
+          "scheme": "HTTPS",
+          "host": "www.xilinx.com",
+          "port": 0,
+          "path": "/cgi-bin/docs/rdoc?t=vitis+guidance;v=2021.1;d=AUTO-FREQ-SCALING-04.html",
+          "query": "",
+          "fragment": "",
+          "media_type": "",
+          "encoding": "",
+          "data": ""
+         },
+         "docgen_filename": ""
+        },
+        "string_val": ""
+       }
+      ]
+     }
+    },
+    "categories": {
+     "2": "Performance",
+     "0": "Accelerator",
+     "1": ".raw"
+    },
+    "extended_categories": {},
+    "impact": "IMPACT_UNKNOWN",
+    "group": ""
+   }
+  }
+ },
+ "affirmations": {
+  "hashmap": {
+   "1": {
+    "id": 1,
+    "rule_key": "SYSLINK-1",
+    "examples": {
+     "uri": []
+    },
+    "build_target": "",
+    "expects": "",
+    "details": {
+     "text": "Created top level block diagram design dr.bd.tcl",
+     "args": {
+      "arg": [
+       {
+        "string_val": "dr.bd.tcl"
+       }
+      ]
+     }
+    },
+    "categories": {},
+    "extended_categories": {},
+    "group": ""
+   },
+   "3": {
+    "id": 3,
+    "rule_key": "PLATFORM-CLOCK-DOMAINS-01",
+    "examples": {
+     "uri": [
+      {
+       "link_text": "automatic frequency scaling",
+       "url": {
+        "scheme": "HTTPS",
+        "host": "www.xilinx.com",
+        "port": 0,
+        "path": "/cgi-bin/docs/rdoc?t=vitis+guidance;v=2021.1;d=PLATFORM-CLOCK-DOMAINS-01.html",
+        "query": "",
+        "fragment": "",
+        "media_type": "",
+        "encoding": "",
+        "data": ""
+       },
+       "docgen_filename": ""
+      }
+     ]
+    },
+    "build_target": "",
+    "expects": "= or \u003e",
+    "details": {
+     "text": "The compiler selected the following frequencies for the runtime controllable kernel clock(s) and scalable system clock(s): \nKernel: clkwiz_kernel_clk_out1 = 145.2 MHz \nScalable clock clkwiz_kernel_clk_out1 (Id = 0) is used for hls kernels. This design has 1 hls kernel(s).",
+     "args": {
+      "arg": [
+       {
+        "string_val": "\nKernel: clkwiz_kernel_clk_out1 = 145.2 MHz \nScalable clock clkwiz_kernel_clk_out1 (Id = 0) is used for hls kernels. This design has 1 hls kernel(s)."
+       }
+      ]
+     }
+    },
+    "resolution": {
+     "text": "The !URI%1! feature allows user kernels to operate in hardware, even if at a lower frequency than intended."
+    },
+    "categories": {
+     "0": "Accelerator",
+     "1": "System",
+     "2": "Performance"
+    },
+    "extended_categories": {},
+    "group": ""
+   }
+  }
+ },
+ "specs_violated": {
+  "hashmap": {
+   "AUTO-FREQ-SCALING-04": {
+    "key": "AUTO-FREQ-SCALING-04",
+    "full_name": "Auto frequency scaling - Kernel timing failure",
+    "owner": "sdx",
+    "raw_msg": "One or more timing paths failed timing requirements. The kernel clock %REF has an original frequency equal to %s MHz. The frequency has been automatically changed to %s MHz to enable proper functionality. The clock Id is %s.",
+    "msg_abbrev": "",
+    "msg_id": "0",
+    "categories": {
+     "0": "Accelerator",
+     "1": "xclbin",
+     "2": "Performance"
+    },
+    "resolution_msg": "The automatic frequency scaling feature allows user kernels to operate in hardware, even if at a lower frequency than intended. !URI%1! describes how to examine timing path violations.",
+    "examples": {
+     "uri": [
+      {
+       "link_text": "This page",
+       "url": {
+        "scheme": "HTTPS",
+        "host": "www.xilinx.com",
+        "port": 0,
+        "path": "/cgi-bin/docs/rdoc?t=vitis+guidance;v=2021.1;d=AUTO-FREQ-SCALING-04.html",
+        "query": "",
+        "fragment": "",
+        "media_type": "",
+        "encoding": "",
+        "data": ""
+       },
+       "docgen_filename": ""
+      }
+     ]
+    },
+    "severity": "SEV_WARNING",
+    "disposition": "ENABLED",
+    "expects": "",
+    "affirm_msg": "",
+    "dynamic_categories": {
+     "0": false,
+     "1": true,
+     "2": false
+    },
+    "extensible_categories": [],
+    "impact": "IMPACT_UNKNOWN",
+    "group": ""
+   }
+  }
+ },
+ "specs_affirmed": {
+  "hashmap": {
+   "SYSLINK-1": {
+    "key": "SYSLINK-1",
+    "full_name": "system_link Top Level BD Creation",
+    "owner": "system_link",
+    "raw_msg": "Created top level block diagram design %STR",
+    "msg_abbrev": "",
+    "msg_id": "0",
+    "categories": {},
+    "resolution_msg": "",
+    "severity": "SEV_FATAL",
+    "disposition": "ENABLED",
+    "expects": "",
+    "affirm_msg": "",
+    "dynamic_categories": {},
+    "extensible_categories": [],
+    "impact": "IMPACT_UNKNOWN",
+    "group": ""
+   },
+   "PLATFORM-CLOCK-DOMAINS-01": {
+    "key": "PLATFORM-CLOCK-DOMAINS-01",
+    "full_name": "Runtime controllable clock domains - Achieved clock frequency (MHz)",
+    "owner": "sdx",
+    "raw_msg": "One or more clocks failed a timing check.",
+    "msg_abbrev": "",
+    "msg_id": "0",
+    "categories": {
+     "2": "Performance",
+     "0": "Accelerator",
+     "1": "System"
+    },
+    "resolution_msg": "The !URI%1! feature allows user kernels to operate in hardware, even if at a lower frequency than intended.",
+    "examples": {
+     "uri": [
+      {
+       "link_text": "automatic frequency scaling",
+       "url": {
+        "scheme": "HTTPS",
+        "host": "www.xilinx.com",
+        "port": 0,
+        "path": "/cgi-bin/docs/rdoc?t=vitis+guidance;v=2021.1;d=PLATFORM-CLOCK-DOMAINS-01.html",
+        "query": "",
+        "fragment": "",
+        "media_type": "",
+        "encoding": "",
+        "data": ""
+       },
+       "docgen_filename": ""
+      }
+     ]
+    },
+    "severity": "SEV_WARNING",
+    "disposition": "ENABLED",
+    "expects": "= or \u003e",
+    "affirm_msg": "The compiler selected the following frequencies for the runtime controllable kernel clock(s) and scalable system clock(s): %s",
+    "description": {
+     "scheme": "DATA",
+     "host": "",
+     "port": 0,
+     "path": "",
+     "query": "",
+     "fragment": "",
+     "media_type": "text/html",
+     "encoding": "charset=UTF-8",
+     "data": "\u003chtml\u003e Kernel clocks (and system clocks for some platforms) are scalable; they can preserve functionality at the cost of performance by running at a lower frequency than requested. To be scalable, a clock must be driven by an MMCM where the control registers for the MMCM can be set by the runtime over AXI4-Lite. This item shows the final runtime controlled frequencies for the scalable clocks.\u003c/html\u003e"
+    },
+    "dynamic_categories": {
+     "2": false,
+     "0": false,
+     "1": false
+    },
+    "extensible_categories": [],
+    "impact": "IMPACT_UNKNOWN",
+    "group": ""
+   }
+  }
+ }
+}
+

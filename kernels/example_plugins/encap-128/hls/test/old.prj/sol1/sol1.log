@@ -1,0 +1,532 @@
+==============================================================
+Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2021.1 (64-bit)
+Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
+==============================================================
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+INFO: [HLS 200-1510] Running: set_part xcvu23p-vsva1365-2LV-e 
+INFO: [HLS 200-1611] Setting target device to 'xcvu23p-vsva1365-2LV-e'
+INFO: [HLS 200-1510] Running: create_clock -period 2.5 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 2.5ns.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch GCC as the compiler.
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-111] Finished Command csim_design CPU user time: 4.62 seconds. CPU system time: 0.49 seconds. Elapsed time: 4.3 seconds; current allocated memory: 250.270 MB.
+INFO: [HLS 200-1510] Running: csynth_design 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 250.474 MB.
+INFO: [HLS 200-10] Analyzing design file '../pkt_fwd.cpp' ... 
+WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: ../pkt_fwd.cpp:533:9
+WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: ../pkt_fwd.cpp:536:9
+WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: ../pkt_fwd.cpp:539:9
+WARNING: [HLS 207-5528] Ignore interface attribute or pragma which is not used in top function: ../pkt_fwd.cpp:517:9
+WARNING: [HLS 207-5301] unused parameter 'print': /tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_int_base.h:792:16
+WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: ../pkt_fwd.cpp:533:9
+WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: ../pkt_fwd.cpp:536:9
+WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: ../pkt_fwd.cpp:539:9
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 3.33 seconds. CPU system time: 0.41 seconds. Elapsed time: 3.76 seconds; current allocated memory: 252.715 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
+INFO: [HLS 214-279] Initial Interval estimation mode is set into default.
+INFO: [HLS 214-284] Auto array partition mode is set into default.
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_user_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:314:57)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_dest_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:317:61)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_id_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:317:43)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_user_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:316:54)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_dest_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:315:46)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_id_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:315:30)
+INFO: [HLS 214-131] Inlining function 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&)' (../pkt_fwd.cpp:95:20)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<64>, 0>::write(ap_uint<64> const&)' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&)' (../pkt_fwd.cpp:103:22)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::write(ap_uint<513> const&)' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&)' (../pkt_fwd.cpp:102:22)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::write(ap_uint<513> const&)' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&)' (../pkt_fwd.cpp:101:22)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::read(ap_uint<513>&)' into 'hls::stream<ap_uint<513>, 0>::read()' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:156:9)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<64>, 0>::read(ap_uint<64>&)' into 'hls::stream<ap_uint<64>, 0>::read()' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:156:9)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_user_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:304:51)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_dest_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:307:26)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_id_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:306:68)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_user_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:306:37)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_dest_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:305:40)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_id_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:305:24)
+INFO: [HLS 214-131] Inlining function 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:458:25)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::read()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:219:46)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<64>, 0>::read()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:221:33)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::read_nb(ap_uint<513>&)' into 'storeLast(hls::stream<ap_uint<513>, 0>&, unsigned int*)' (../pkt_fwd.cpp:484:20)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::stream(char const*)' into 'pkt_fwd' (../pkt_fwd.cpp:531:33)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::stream(char const*)' into 'pkt_fwd' (../pkt_fwd.cpp:534:33)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<64>, 0>::stream(char const*)' into 'pkt_fwd' (../pkt_fwd.cpp:537:35)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_485_2' (../pkt_fwd.cpp:485:31) in function 'storeLast' completely with a factor of 16 (../pkt_fwd.cpp:474:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_158_1' (../pkt_fwd.cpp:158:23) in function 'setUnsigned<480, 912, 64>' completely with a factor of 8 (../pkt_fwd.cpp:153:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_158_1' (../pkt_fwd.cpp:158:23) in function 'setUnsigned<416, 912, 64>' completely with a factor of 8 (../pkt_fwd.cpp:153:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_158_1' (../pkt_fwd.cpp:158:23) in function 'setUnsigned<352, 912, 16>' completely with a factor of 2 (../pkt_fwd.cpp:153:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_134_1' (../pkt_fwd.cpp:134:27) in function 'getUnsigned<352, 16, 912>' completely with a factor of 2 (../pkt_fwd.cpp:125:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_134_1' (../pkt_fwd.cpp:134:27) in function 'getUnsigned<408, 8, 912>' completely with a factor of 1 (../pkt_fwd.cpp:125:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_134_1' (../pkt_fwd.cpp:134:27) in function 'getUnsigned<320, 16, 912>' completely with a factor of 2 (../pkt_fwd.cpp:125:0)
+INFO: [HLS 214-178] Inlining function 'secure_encapsulation_128::secure_encapsulation_128()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:176:0)
+INFO: [HLS 214-178] Inlining function 'secure_encapsulation_128::init_table()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:176:0)
+INFO: [HLS 214-178] Inlining function 'ap_uint<16> getUnsigned<320, 16, 912>(ap_uint<912>&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:176:0)
+INFO: [HLS 214-178] Inlining function 'ap_uint<8> getUnsigned<408, 8, 912>(ap_uint<912>&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:176:0)
+INFO: [HLS 214-178] Inlining function 'ap_uint<16> getUnsigned<352, 16, 912>(ap_uint<912>&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:176:0)
+INFO: [HLS 214-178] Inlining function 'secure_encapsulation_128::key_value_get_dst(ap_uint<32>, ap_uint<32>)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:176:0)
+INFO: [HLS 214-178] Inlining function 'void setUnsigned<352, 912, 16>(ap_uint<912>&, ap_uint<16> const&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:176:0)
+INFO: [HLS 214-178] Inlining function 'void setUnsigned<416, 912, 64>(ap_uint<912>&, ap_uint<64> const&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:176:0)
+INFO: [HLS 214-178] Inlining function 'void setUnsigned<480, 912, 64>(ap_uint<912>&, ap_uint<64> const&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:176:0)
+INFO: [HLS 214-248] Applying array_partition to 'latch': Complete partitioning on dimension 1. (../pkt_fwd.cpp:512:0)
+INFO: [HLS 214-270] Starting automatic array partition analysis...
+INFO: [HLS 214-131] Inlining function '_llvm.fpga.pack.none.i513.s_struct.ap_uint.13s' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&) (.1)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:174:9)
+INFO: [HLS 214-131] Inlining function '_llvm.fpga.pack.none.i64.s_struct.ap_uint.21s' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&) (.1)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:174:9)
+INFO: [HLS 214-131] Inlining function '_llvm.fpga.unpack.none.s_struct.ap_uint.13s.i513' into 'storeLast(hls::stream<ap_uint<513>, 0>&, unsigned int*) (.1)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:164:13)
+INFO: [HLS 214-131] Inlining function '_llvm.fpga.pack.none.i2048.sl_i1s_struct.ap_uint.13ss' into 'storeLast(hls::stream<ap_uint<513>, 0>&, unsigned int*) (.1)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:164:13)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 2.88 seconds. CPU system time: 0.3 seconds. Elapsed time: 3.21 seconds; current allocated memory: 254.109 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 254.110 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.04 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.06 seconds; current allocated memory: 266.681 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.1 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 284.387 MB.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_0' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_1' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_2' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_3' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_4' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_5' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_6' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_7' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_8' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_9' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_10' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_11' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_12' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_13' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_14' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_15' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [HLS 200-786] Detected dataflow-on-top in function  'pkt_fwd' (../pkt_fwd.cpp:531:1)  with default interface mode 'ap_ctrl_hs'. Overlapped execution of successive kernel calls will not happen unless interface mode 'ap_ctrl_chain' is used (or 'ap_ctrl_none' for a purely data-driven design).
+INFO: [XFORM 203-712] Applying dataflow to function 'pkt_fwd' (../pkt_fwd.cpp:531:1), detected/extracted 3 process function(s): 
+	 'dupStrm'
+	 'writePacket'
+	 'storeLast'.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (../pkt_fwd.cpp:193:24) to (../pkt_fwd.cpp:216:9) in function 'writePacket'... converting 17 basic blocks.
+INFO: [XFORM 203-11] Balancing expressions in function 'writePacket' (../pkt_fwd.cpp:145:9)...16 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.2 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.2 seconds; current allocated memory: 325.142 MB.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.12 seconds. CPU system time: 0 seconds. Elapsed time: 0.11 seconds; current allocated memory: 366.972 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'pkt_fwd' ...
+WARNING: [SYN 201-107] Renaming port name 'pkt_fwd/table' to 'pkt_fwd/table_r' to avoid the conflict with HDL keywords or other object names.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dupStrm' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'LOOP_DUP_STRM'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'LOOP_DUP_STRM'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.08 seconds; current allocated memory: 367.410 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 367.575 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'writePacket_Pipeline_PACKET_EMIT' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'PACKET_EMIT'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'PACKET_EMIT'
+WARNING: [HLS 200-871] Estimated clock period (5.29948ns) exceeds the target (target clock period: 2.5ns, clock uncertainty: 0.675ns, effective delay budget: 1.825ns).
+WARNING: [HLS 200-1016] The critical path in module 'writePacket_Pipeline_PACKET_EMIT' consists of the following:	'load' operation ('currState_load') on local variable 'currState' [59]  (0 ns)
+	'icmp' operation ('out.last.V', ../pkt_fwd.cpp:226) [138]  (0.859 ns)
+	'select' operation ('workReg.V', ../pkt_fwd.cpp:226) [139]  (0.804 ns)
+	'select' operation ('workReg.V', ../pkt_fwd.cpp:226) [142]  (0 ns)
+	'select' operation ('workReg.V', ../pkt_fwd.cpp:226) [145]  (0.804 ns)
+	'select' operation ('workReg.V', ../pkt_fwd.cpp:235) [152]  (0 ns)
+	'select' operation ('workReg.V', ../pkt_fwd.cpp:235) [156]  (0.804 ns)
+	'select' operation ('workReg.V') [160]  (0 ns)
+	'select' operation ('workReg.V', ../pkt_fwd.cpp:226) [163]  (0.804 ns)
+	'select' operation ('workReg.V', ../pkt_fwd.cpp:226) [165]  (0.804 ns)
+	'store' operation ('p_Val2_1_write_ln216', ../pkt_fwd.cpp:216) of variable 'workReg.V', ../pkt_fwd.cpp:226 on local variable '__Val2__' [229]  (0.42 ns)
+
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.11 seconds. CPU system time: 0 seconds. Elapsed time: 0.11 seconds; current allocated memory: 368.329 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.12 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.13 seconds; current allocated memory: 369.350 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'writePacket' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+WARNING: [HLS 200-871] Estimated clock period (4.87962ns) exceeds the target (target clock period: 2.5ns, clock uncertainty: 0.675ns, effective delay budget: 1.825ns).
+WARNING: [HLS 200-1016] The critical path in module 'writePacket' consists of the following:	'call' operation ('_ln198', ../pkt_fwd.cpp:198) to 'writePacket_Pipeline_PACKET_EMIT' [30]  (4.88 ns)
+
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.27 seconds. CPU system time: 0 seconds. Elapsed time: 0.27 seconds; current allocated memory: 369.449 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.08 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 369.599 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'storeLast' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_477_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 1, loop 'VITIS_LOOP_477_1'
+WARNING: [HLS 200-871] Estimated clock period (2.1795ns) exceeds the target (target clock period: 2.5ns, clock uncertainty: 0.675ns, effective delay budget: 1.825ns).
+WARNING: [HLS 200-1016] The critical path in module 'storeLast' consists of the following:	fifo read operation ('dup3Strm3_read', /tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:164) on port 'dup3Strm3' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:164) [31]  (0.913 ns)
+	'add' operation ('num_pkt', ../pkt_fwd.cpp:491) [70]  (0.88 ns)
+	'store' operation ('num_pkt_write_ln493', ../pkt_fwd.cpp:493) of variable 'num_pkt', ../pkt_fwd.cpp:491 on local variable 'num_pkt' [71]  (0.387 ns)
+
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.23 seconds. CPU system time: 0 seconds. Elapsed time: 0.23 seconds; current allocated memory: 369.808 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 370.091 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pkt_fwd' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+WARNING: [HLS 200-871] Estimated clock period (2.08988ns) exceeds the target (target clock period: 2.5ns, clock uncertainty: 0.675ns, effective delay budget: 1.825ns).
+WARNING: [HLS 200-1016] The critical path in module 'pkt_fwd' consists of the following:	'call' operation ('_ln543', ../pkt_fwd.cpp:543) to 'storeLast' [93]  (2.09 ns)
+
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 370.229 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 370.587 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dupStrm' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dupStrm' pipeline 'LOOP_DUP_STRM' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dupStrm'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.23 seconds. CPU system time: 0 seconds. Elapsed time: 0.23 seconds; current allocated memory: 371.038 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'writePacket_Pipeline_PACKET_EMIT' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'writePacket_Pipeline_PACKET_EMIT' pipeline 'PACKET_EMIT' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'writePacket_Pipeline_PACKET_EMIT'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.08 seconds; current allocated memory: 373.428 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'writePacket' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'writePacket'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.68 seconds. CPU system time: 0 seconds. Elapsed time: 0.69 seconds; current allocated memory: 377.716 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'storeLast' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'storeLast'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.23 seconds. CPU system time: 0 seconds. Elapsed time: 0.24 seconds; current allocated memory: 378.705 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pkt_fwd' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/table_r' to 's_axilite & ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/udpDestPort' to 's_axilite & ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_0' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_1' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_2' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_3' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_4' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_5' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_6' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_7' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_8' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_9' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_10' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_11' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_12' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_13' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_14' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_15' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/inStrm_V_data_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/inStrm_V_keep_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/inStrm_V_strb_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/inStrm_V_last_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/outStrm_V_data_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/outStrm_V_keep_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/outStrm_V_strb_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/outStrm_V_last_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on function 'pkt_fwd' to 'ap_ctrl_hs'.
+INFO: [RTGEN 206-100] Bundling port 'udpDestPort', 'latch_0', 'latch_1', 'latch_2', 'latch_3', 'latch_4', 'latch_5', 'latch_6', 'latch_7', 'latch_8', 'latch_9', 'latch_10', 'latch_11', 'latch_12', 'latch_13', 'latch_14', 'latch_15' and 'table_r' to AXI-Lite port control.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pkt_fwd'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 380.405 MB.
+INFO: [RTMG 210-285] Implementing FIFO 'dup2Strm_U(pkt_fwd_fifo_w513_d32_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'dup3Strm_U(pkt_fwd_fifo_w513_d32_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'keepStrm_U(pkt_fwd_fifo_w64_d32_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_writePacket_U0_U(pkt_fwd_start_for_writePacket_U0)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_storeLast_U0_U(pkt_fwd_start_for_storeLast_U0)' using Shift Registers.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.64 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.65 seconds; current allocated memory: 383.721 MB.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.73 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.74 seconds; current allocated memory: 388.153 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for pkt_fwd.
+INFO: [VLOG 209-307] Generating Verilog RTL for pkt_fwd.
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 188.70 MHz
+INFO: [HLS 200-111] Finished Command csynth_design CPU user time: 10.41 seconds. CPU system time: 0.81 seconds. Elapsed time: 11.26 seconds; current allocated memory: 388.140 MB.
+INFO: [HLS 200-1510] Running: cosim_design 
+WARNING: [COSIM 212-384] This design has internal non-blocking FIFO/Stream accesses, which may result in mismatches or simulation hanging.
+INFO: [COSIM 212-47] Using XSIM for RTL simulation.
+INFO: [COSIM 212-14] Instrumenting C test bench ...
+INFO: [COSIM 212-302] Starting C TB testing ... 
+INFO: [COSIM 212-333] Generating C post check test bench ...
+INFO: [COSIM 212-12] Generating RTL test bench ...
+INFO: [COSIM 212-1] *** C/RTL co-simulation file generation completed. ***
+INFO: [COSIM 212-323] Starting verilog simulation. 
+INFO: [COSIM 212-15] Starting XSIM ...
+INFO: [COSIM 212-316] Starting C post checking ...
+INFO: [COSIM 212-1000] *** C/RTL co-simulation finished: PASS ***
+INFO: [COSIM 212-211] II is measurable only when transaction number is greater than 1 in RTL simulation. Otherwise, they will be marked as all NA. If user wants to calculate them, please make sure there are at least 2 transactions in RTL simulation.
+INFO: [HLS 200-111] Finished Command cosim_design CPU user time: 29.81 seconds. CPU system time: 3.09 seconds. Elapsed time: 26.02 seconds; current allocated memory: 392.999 MB.
+INFO: [HLS 200-1510] Running: csynth_design 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 393.124 MB.
+INFO: [HLS 200-10] Analyzing design file '../pkt_fwd.cpp' ... 
+WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: ../pkt_fwd.cpp:533:9
+WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: ../pkt_fwd.cpp:536:9
+WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: ../pkt_fwd.cpp:539:9
+WARNING: [HLS 207-5528] Ignore interface attribute or pragma which is not used in top function: ../pkt_fwd.cpp:517:9
+WARNING: [HLS 207-5301] unused parameter 'print': /tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_int_base.h:792:16
+WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: ../pkt_fwd.cpp:533:9
+WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: ../pkt_fwd.cpp:536:9
+WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: ../pkt_fwd.cpp:539:9
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 3.32 seconds. CPU system time: 0.41 seconds. Elapsed time: 3.74 seconds; current allocated memory: 393.776 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
+INFO: [HLS 214-279] Initial Interval estimation mode is set into default.
+INFO: [HLS 214-284] Auto array partition mode is set into default.
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_user_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:314:57)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_dest_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:317:61)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_id_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:317:43)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_user_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:316:54)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_dest_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:315:46)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_id_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:315:30)
+INFO: [HLS 214-131] Inlining function 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&)' (../pkt_fwd.cpp:95:20)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<64>, 0>::write(ap_uint<64> const&)' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&)' (../pkt_fwd.cpp:103:22)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::write(ap_uint<513> const&)' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&)' (../pkt_fwd.cpp:102:22)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::write(ap_uint<513> const&)' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&)' (../pkt_fwd.cpp:101:22)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::read(ap_uint<513>&)' into 'hls::stream<ap_uint<513>, 0>::read()' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:156:9)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<64>, 0>::read(ap_uint<64>&)' into 'hls::stream<ap_uint<64>, 0>::read()' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:156:9)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_user_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:304:51)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_dest_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:307:26)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_id_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:306:68)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_user_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:306:37)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_dest_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:305:40)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_id_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:305:24)
+INFO: [HLS 214-131] Inlining function 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:458:25)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::read()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:219:46)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<64>, 0>::read()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:221:33)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::read_nb(ap_uint<513>&)' into 'storeLast(hls::stream<ap_uint<513>, 0>&, unsigned int*)' (../pkt_fwd.cpp:484:20)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::stream(char const*)' into 'pkt_fwd' (../pkt_fwd.cpp:531:33)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::stream(char const*)' into 'pkt_fwd' (../pkt_fwd.cpp:534:33)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<64>, 0>::stream(char const*)' into 'pkt_fwd' (../pkt_fwd.cpp:537:35)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_485_2' (../pkt_fwd.cpp:485:31) in function 'storeLast' completely with a factor of 16 (../pkt_fwd.cpp:474:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_158_1' (../pkt_fwd.cpp:158:23) in function 'setUnsigned<480, 912, 64>' completely with a factor of 8 (../pkt_fwd.cpp:153:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_158_1' (../pkt_fwd.cpp:158:23) in function 'setUnsigned<416, 912, 64>' completely with a factor of 8 (../pkt_fwd.cpp:153:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_158_1' (../pkt_fwd.cpp:158:23) in function 'setUnsigned<352, 912, 16>' completely with a factor of 2 (../pkt_fwd.cpp:153:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_134_1' (../pkt_fwd.cpp:134:27) in function 'getUnsigned<352, 16, 912>' completely with a factor of 2 (../pkt_fwd.cpp:125:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_134_1' (../pkt_fwd.cpp:134:27) in function 'getUnsigned<408, 8, 912>' completely with a factor of 1 (../pkt_fwd.cpp:125:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_134_1' (../pkt_fwd.cpp:134:27) in function 'getUnsigned<320, 16, 912>' completely with a factor of 2 (../pkt_fwd.cpp:125:0)
+INFO: [HLS 214-178] Inlining function 'secure_encapsulation_128::secure_encapsulation_128()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:176:0)
+INFO: [HLS 214-178] Inlining function 'secure_encapsulation_128::init_table()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:176:0)
+INFO: [HLS 214-178] Inlining function 'ap_uint<16> getUnsigned<320, 16, 912>(ap_uint<912>&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:176:0)
+INFO: [HLS 214-178] Inlining function 'ap_uint<8> getUnsigned<408, 8, 912>(ap_uint<912>&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:176:0)
+INFO: [HLS 214-178] Inlining function 'ap_uint<16> getUnsigned<352, 16, 912>(ap_uint<912>&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:176:0)
+INFO: [HLS 214-178] Inlining function 'secure_encapsulation_128::key_value_get_dst(ap_uint<32>, ap_uint<32>)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:176:0)
+INFO: [HLS 214-178] Inlining function 'void setUnsigned<352, 912, 16>(ap_uint<912>&, ap_uint<16> const&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:176:0)
+INFO: [HLS 214-178] Inlining function 'void setUnsigned<416, 912, 64>(ap_uint<912>&, ap_uint<64> const&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:176:0)
+INFO: [HLS 214-178] Inlining function 'void setUnsigned<480, 912, 64>(ap_uint<912>&, ap_uint<64> const&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../pkt_fwd.cpp:176:0)
+INFO: [HLS 214-248] Applying array_partition to 'latch': Complete partitioning on dimension 1. (../pkt_fwd.cpp:512:0)
+INFO: [HLS 214-270] Starting automatic array partition analysis...
+INFO: [HLS 214-131] Inlining function '_llvm.fpga.pack.none.i513.s_struct.ap_uint.13s' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&) (.1)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:174:9)
+INFO: [HLS 214-131] Inlining function '_llvm.fpga.pack.none.i64.s_struct.ap_uint.21s' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&) (.1)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:174:9)
+INFO: [HLS 214-131] Inlining function '_llvm.fpga.unpack.none.s_struct.ap_uint.13s.i513' into 'storeLast(hls::stream<ap_uint<513>, 0>&, unsigned int*) (.1)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:164:13)
+INFO: [HLS 214-131] Inlining function '_llvm.fpga.pack.none.i2048.sl_i1s_struct.ap_uint.13ss' into 'storeLast(hls::stream<ap_uint<513>, 0>&, unsigned int*) (.1)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:164:13)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 2.85 seconds. CPU system time: 0.35 seconds. Elapsed time: 3.21 seconds; current allocated memory: 394.739 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 394.740 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.07 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.09 seconds; current allocated memory: 344.666 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.11 seconds. CPU system time: 0 seconds. Elapsed time: 0.11 seconds; current allocated memory: 361.123 MB.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_0' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_1' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_2' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_3' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_4' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_5' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_6' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_7' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_8' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_9' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_10' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_11' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_12' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_13' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_14' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_15' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [HLS 200-786] Detected dataflow-on-top in function  'pkt_fwd' (../pkt_fwd.cpp:531:1)  with default interface mode 'ap_ctrl_hs'. Overlapped execution of successive kernel calls will not happen unless interface mode 'ap_ctrl_chain' is used (or 'ap_ctrl_none' for a purely data-driven design).
+INFO: [XFORM 203-712] Applying dataflow to function 'pkt_fwd' (../pkt_fwd.cpp:531:1), detected/extracted 3 process function(s): 
+	 'dupStrm'
+	 'writePacket'
+	 'storeLast'.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (../pkt_fwd.cpp:193:24) to (../pkt_fwd.cpp:216:9) in function 'writePacket'... converting 17 basic blocks.
+INFO: [XFORM 203-11] Balancing expressions in function 'writePacket' (../pkt_fwd.cpp:145:9)...16 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.2 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.21 seconds; current allocated memory: 403.595 MB.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.11 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.12 seconds; current allocated memory: 445.245 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'pkt_fwd' ...
+WARNING: [SYN 201-107] Renaming port name 'pkt_fwd/table' to 'pkt_fwd/table_r' to avoid the conflict with HDL keywords or other object names.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dupStrm' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'LOOP_DUP_STRM'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'LOOP_DUP_STRM'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.08 seconds; current allocated memory: 445.589 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 445.749 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'writePacket_Pipeline_PACKET_EMIT' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'PACKET_EMIT'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'PACKET_EMIT'
+WARNING: [HLS 200-871] Estimated clock period (5.29948ns) exceeds the target (target clock period: 2.5ns, clock uncertainty: 0.675ns, effective delay budget: 1.825ns).
+WARNING: [HLS 200-1016] The critical path in module 'writePacket_Pipeline_PACKET_EMIT' consists of the following:	'load' operation ('currState_load') on local variable 'currState' [59]  (0 ns)
+	'icmp' operation ('out.last.V', ../pkt_fwd.cpp:226) [138]  (0.859 ns)
+	'select' operation ('workReg.V', ../pkt_fwd.cpp:226) [139]  (0.804 ns)
+	'select' operation ('workReg.V', ../pkt_fwd.cpp:226) [142]  (0 ns)
+	'select' operation ('workReg.V', ../pkt_fwd.cpp:226) [145]  (0.804 ns)
+	'select' operation ('workReg.V', ../pkt_fwd.cpp:235) [152]  (0 ns)
+	'select' operation ('workReg.V', ../pkt_fwd.cpp:235) [156]  (0.804 ns)
+	'select' operation ('workReg.V') [160]  (0 ns)
+	'select' operation ('workReg.V', ../pkt_fwd.cpp:226) [163]  (0.804 ns)
+	'select' operation ('workReg.V', ../pkt_fwd.cpp:226) [165]  (0.804 ns)
+	'store' operation ('p_Val2_1_write_ln216', ../pkt_fwd.cpp:216) of variable 'workReg.V', ../pkt_fwd.cpp:226 on local variable '__Val2__' [229]  (0.42 ns)
+
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.12 seconds. CPU system time: 0 seconds. Elapsed time: 0.11 seconds; current allocated memory: 446.477 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.12 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.13 seconds; current allocated memory: 447.499 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'writePacket' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+WARNING: [HLS 200-871] Estimated clock period (4.87962ns) exceeds the target (target clock period: 2.5ns, clock uncertainty: 0.675ns, effective delay budget: 1.825ns).
+WARNING: [HLS 200-1016] The critical path in module 'writePacket' consists of the following:	'call' operation ('_ln198', ../pkt_fwd.cpp:198) to 'writePacket_Pipeline_PACKET_EMIT' [30]  (4.88 ns)
+
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.27 seconds. CPU system time: 0 seconds. Elapsed time: 0.27 seconds; current allocated memory: 447.599 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.08 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 447.750 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'storeLast' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_477_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 1, loop 'VITIS_LOOP_477_1'
+WARNING: [HLS 200-871] Estimated clock period (2.1795ns) exceeds the target (target clock period: 2.5ns, clock uncertainty: 0.675ns, effective delay budget: 1.825ns).
+WARNING: [HLS 200-1016] The critical path in module 'storeLast' consists of the following:	fifo read operation ('dup3Strm3_read', /tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:164) on port 'dup3Strm3' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:164) [31]  (0.913 ns)
+	'add' operation ('num_pkt', ../pkt_fwd.cpp:491) [70]  (0.88 ns)
+	'store' operation ('num_pkt_write_ln493', ../pkt_fwd.cpp:493) of variable 'num_pkt', ../pkt_fwd.cpp:491 on local variable 'num_pkt' [71]  (0.387 ns)
+
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.23 seconds. CPU system time: 0 seconds. Elapsed time: 0.23 seconds; current allocated memory: 447.959 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 448.272 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pkt_fwd' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+WARNING: [HLS 200-871] Estimated clock period (2.08988ns) exceeds the target (target clock period: 2.5ns, clock uncertainty: 0.675ns, effective delay budget: 1.825ns).
+WARNING: [HLS 200-1016] The critical path in module 'pkt_fwd' consists of the following:	'call' operation ('_ln543', ../pkt_fwd.cpp:543) to 'storeLast' [93]  (2.09 ns)
+
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 448.409 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.1 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 448.768 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dupStrm' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dupStrm' pipeline 'LOOP_DUP_STRM' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dupStrm'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.22 seconds. CPU system time: 0 seconds. Elapsed time: 0.22 seconds; current allocated memory: 449.160 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'writePacket_Pipeline_PACKET_EMIT' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'writePacket_Pipeline_PACKET_EMIT' pipeline 'PACKET_EMIT' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'writePacket_Pipeline_PACKET_EMIT'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.08 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 451.483 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'writePacket' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'writePacket'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.69 seconds. CPU system time: 0 seconds. Elapsed time: 0.69 seconds; current allocated memory: 455.726 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'storeLast' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'storeLast'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.23 seconds. CPU system time: 0 seconds. Elapsed time: 0.24 seconds; current allocated memory: 456.702 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pkt_fwd' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/table_r' to 's_axilite & ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/udpDestPort' to 's_axilite & ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_0' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_1' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_2' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_3' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_4' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_5' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_6' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_7' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_8' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_9' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_10' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_11' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_12' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_13' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_14' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/latch_15' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/inStrm_V_data_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/inStrm_V_keep_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/inStrm_V_strb_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/inStrm_V_last_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/outStrm_V_data_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/outStrm_V_keep_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/outStrm_V_strb_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'pkt_fwd/outStrm_V_last_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on function 'pkt_fwd' to 'ap_ctrl_hs'.
+INFO: [RTGEN 206-100] Bundling port 'udpDestPort', 'latch_0', 'latch_1', 'latch_2', 'latch_3', 'latch_4', 'latch_5', 'latch_6', 'latch_7', 'latch_8', 'latch_9', 'latch_10', 'latch_11', 'latch_12', 'latch_13', 'latch_14', 'latch_15' and 'table_r' to AXI-Lite port control.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pkt_fwd'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 458.411 MB.
+INFO: [RTMG 210-285] Implementing FIFO 'dup2Strm_U(pkt_fwd_fifo_w513_d32_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'dup3Strm_U(pkt_fwd_fifo_w513_d32_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'keepStrm_U(pkt_fwd_fifo_w64_d32_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_writePacket_U0_U(pkt_fwd_start_for_writePacket_U0)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_storeLast_U0_U(pkt_fwd_start_for_storeLast_U0)' using Shift Registers.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.65 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.65 seconds; current allocated memory: 460.462 MB.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.76 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.78 seconds; current allocated memory: 464.594 MB.

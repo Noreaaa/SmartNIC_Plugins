@@ -1,0 +1,106 @@
+Thu Apr 13 20:36:38 2023: Running xcd server. This server was built by gradle.
+Thu Apr 13 20:36:38 2023: Server was asked to start on port: '39715'
+Thu Apr 13 20:36:38 2023: Server is using token UUID: 'c6809ac2-2872-4e2b-9927-4a4d0eff814c'
+Thu Apr 13 20:36:38 2023: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Thu Apr 13 20:36:38 2023: Attempting to start server on port '39715'
+Thu Apr 13 20:36:38 2023: XCD main fifo: created main fifo '/tmp/xcdmainc6809ac2-2872-4e2b-9927-4a4d0eff814c', fd read = 13
+Thu Apr 13 20:36:38 2023: Running Dispatch Server
+Thu Apr 13 20:36:38 2023: Version 2.2.0
+Thu Apr 13 20:36:47 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:36:47 2023: Starting Socket connection
+Thu Apr 13 20:36:47 2023: EXCHANGE_TOKEN received, server token: c6809ac2-2872-4e2b-9927-4a4d0eff814c, passed token: c6809ac2-2872-4e2b-9927-4a4d0eff814c
+Thu Apr 13 20:36:48 2023: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Thu Apr 13 20:36:48 2023: SESSION_MGR: creating session with session uuid: '75537a7c-7379-438f-b2dc-cb942bcf82e3' and name 'v++_link_encap-128.raw'
+Thu Apr 13 20:36:48 2023: KERNEL_SVC: creating session with uuid: '75537a7c-7379-438f-b2dc-cb942bcf82e3' and name 'v++_link_encap-128.raw'
+Thu Apr 13 20:36:48 2023: GUIDANCE_SMGR: creating guidance session with uuid: '75537a7c-7379-438f-b2dc-cb942bcf82e3' and name 'v++_link_encap-128.raw'
+Thu Apr 13 20:36:48 2023: SYSTEM_DIAGRAM_SMGR: creating diagram session with uuid: '75537a7c-7379-438f-b2dc-cb942bcf82e3' and name 'v++_link_encap-128.raw'
+Thu Apr 13 20:37:07 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:37:07 2023: Starting Socket connection
+Thu Apr 13 20:37:26 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:37:26 2023: Starting Socket connection
+Thu Apr 13 20:37:55 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:37:55 2023: Starting Socket connection
+Thu Apr 13 20:37:55 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:37:55 2023: Starting Socket connection
+Thu Apr 13 20:37:55 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:37:55 2023: Starting Socket connection
+Thu Apr 13 20:37:55 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:37:55 2023: Starting Socket connection
+Thu Apr 13 20:37:55 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:37:55 2023: Starting Socket connection
+Thu Apr 13 20:37:55 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:37:55 2023: Starting Socket connection
+Thu Apr 13 20:37:56 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:37:56 2023: Starting Socket connection
+Thu Apr 13 20:37:56 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:37:56 2023: Starting Socket connection
+Thu Apr 13 20:38:32 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:38:32 2023: Starting Socket connection
+Thu Apr 13 20:38:32 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:38:32 2023: Starting Socket connection
+Thu Apr 13 20:38:32 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:38:32 2023: Starting Socket connection
+Thu Apr 13 20:38:34 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:38:34 2023: Starting Socket connection
+Thu Apr 13 20:38:38 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:38:38 2023: Starting Socket connection
+Thu Apr 13 20:38:42 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:38:42 2023: Starting Socket connection
+Thu Apr 13 20:38:45 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:38:45 2023: Starting Socket connection
+Thu Apr 13 20:38:50 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:38:50 2023: Starting Socket connection
+Thu Apr 13 20:38:54 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:38:54 2023: Starting Socket connection
+Thu Apr 13 20:39:10 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:39:10 2023: Starting Socket connection
+Thu Apr 13 20:39:14 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:39:14 2023: Starting Socket connection
+Thu Apr 13 20:39:22 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:39:22 2023: Starting Socket connection
+Thu Apr 13 20:39:31 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:39:31 2023: Starting Socket connection
+Thu Apr 13 20:39:35 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:39:35 2023: Starting Socket connection
+Thu Apr 13 20:39:41 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:39:41 2023: Starting Socket connection
+Thu Apr 13 20:39:52 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:39:52 2023: Starting Socket connection
+Thu Apr 13 20:40:01 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:40:01 2023: Starting Socket connection
+Thu Apr 13 20:40:03 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:40:03 2023: Starting Socket connection
+Thu Apr 13 20:40:17 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:40:17 2023: Starting Socket connection
+Thu Apr 13 20:40:25 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:40:25 2023: Starting Socket connection
+Thu Apr 13 20:40:28 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:40:28 2023: Starting Socket connection
+Thu Apr 13 20:40:30 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:40:30 2023: Starting Socket connection
+Thu Apr 13 20:40:34 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:40:34 2023: Starting Socket connection
+Thu Apr 13 20:40:45 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:40:45 2023: Starting Socket connection
+Thu Apr 13 20:41:01 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:41:01 2023: Starting Socket connection
+Thu Apr 13 20:41:27 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:41:27 2023: Starting Socket connection
+Thu Apr 13 20:41:29 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:41:29 2023: Starting Socket connection
+Thu Apr 13 20:41:30 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:41:30 2023: Starting Socket connection
+Thu Apr 13 20:41:30 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:41:30 2023: Starting Socket connection
+Thu Apr 13 20:41:34 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:41:34 2023: Starting Socket connection
+Thu Apr 13 20:41:54 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:41:54 2023: Starting Socket connection
+Thu Apr 13 20:42:41 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 20:42:41 2023: Starting Socket connection
+Thu Apr 13 21:02:50 2023: Dispatch Server: Accepted socket connection from client
+Thu Apr 13 21:02:50 2023: Starting Socket connection
+Thu Apr 13 22:54:19 2023: SESSION_MGR: closing session for UUID '75537a7c-7379-438f-b2dc-cb942bcf82e3' with name 'v++_link_encap-128.raw'
+Thu Apr 13 22:54:19 2023: KERNEL_SVC: closing session for UUID '75537a7c-7379-438f-b2dc-cb942bcf82e3' with name 'v++_link_encap-128.raw'
+Thu Apr 13 22:54:19 2023: GUIDANCE_SMGR: closing session for UUID '75537a7c-7379-438f-b2dc-cb942bcf82e3' with name 'v++_link_encap-128.raw'
+Thu Apr 13 22:54:19 2023: SYSTEM_DIAGRAM_SMGR: closing session for UUID '75537a7c-7379-438f-b2dc-cb942bcf82e3' with name 'v++_link_encap-128.raw'

@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+
+<html>
+<!-- Styles -->
+<style>
+    #chartdiv {
+      width: 100%;
+      height: 1000px;
+    }
+</style>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>OPTraceViewer</title>
+  <script src="https://www.amcharts.com/lib/3/amcharts.js">
+  </script>
+  <script src="https://www.amcharts.com/lib/3/serial.js">
+  </script>
+  <script src="https://www.amcharts.com/lib/3/gantt.js">
+  </script>
+  <script src="https://www.amcharts.com/lib/3/themes/light.js">
+  </script>
+  <script src="https://www.amcharts.com/lib/3/plugins/export/export.min.js">
+  </script>
+  <link rel="stylesheet" href="https://www.amcharts.com/lib/3/plugins/export/export.css" type="text/css" media="all"/>
+
+  <form name="userInputForm" action="javascript:userInputFormCallback()">
+    <fieldset>
+    <legend>Graph Filters:</legend>
+    <table style="width:100%">
+      <col width="50"></col>
+      <col width="20"></col>
+      <col width="60"></col>
+      <tr>
+        <td style="text-align: center"; colspan="3"><input type="number" name="userDurationFilterSecInput" id="userDurationFilterSecInput" value="2" min="0" max="6000" step="1"> sec</td>
+        <td>Filter out run durations lower than this value</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td></td>
+        <td style="text-align: center"><input type="checkbox" name="userGroupPidSortSelected" id="userGroupPidSortSelected"></td>
+        <td>Group sort by process ID</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td bgcolor="#0099ff"></td>
+        <td style="text-align: center"><input type="checkbox" name="userRollupSelected" id="userRollupSelected"></td>
+        <td>Show rollup entries</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td bgcolor="#8dc49f"></td>
+        <td style="text-align: center"><input type="checkbox" name="userIndividualEntrySelected" id="userIndividualEntrySelected"></td>
+        <td>Show individual entries</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td bgcolor="#cd82ad"></td>
+        <td style="text-align: center"><input type="checkbox" name="userCheckpointEntrySelected" id="userCheckpointEntrySelected"></td>
+        <td>Show checkpoints entry</td>
+      </tr>
+       <tr>
+        <td></td>
+        <td bgcolor="#b9783f"></td>
+        <td style="text-align: center"><input type="checkbox" name="userReportEntrySelected" id="userReportEntrySelected"></td>
+        <td>Show report entry</td>
+      </tr>
+
+    </table>
+    <br>
+    <input name="Submit" type="submit" value="Update Graph">
+    </fieldset>
+  </form> 
+
+  <div id="chartdiv">
+  </div>
+
+  <script>
+  </script>
+
+</head>
+
+
+<body>
+<table id="myDynamicTable" cellpadding="2" cellspacing="2" border="1" onclick="tester()">
+  <tr>
+  <td>Task</td>
+  <td>Start</td>
+  <td>Duration</td>
+  </tr>
+</table>
+<script>
+  // Default User Selected variables
+  var m_secondFilter = 1;
+  var m_groupPidSort = true;
+  var m_showRollup = true;
+  var m_showIndividualEntry = false;
+  var m_showCheckpointEntry = false;
+  var m_showReportEntry = false;
+
+  function SetDefaultUserValues()
+  {
+    document.getElementById("userDurationFilterSecInput").value = m_secondFilter;
+    document.getElementById("userGroupPidSortSelected").checked = m_groupPidSort;
+    document.getElementById("userRollupSelected").checked = m_showRollup;
+    document.getElementById("userIndividualEntrySelected").checked = m_showIndividualEntry;
+    document.getElementById("userCheckpointEntrySelected").checked = m_showCheckpointEntry;
+    document.getElementById("userReportEntrySelected").checked = m_showReportEntry;
+  }
+
+  window.onload = function(){
+    SetDefaultUserValues();
+  }
+
+
+
+
+  // Header
+  var header = "Keyword|pid|Entry|SrcFile|Catagory|TimeStampMSec|Action|Task|Tags|Misc";
+                         
+  // Insert Raw Data Here
+  // Note: Do not change the following signature. 
+  var csvData =    [
+      "[OPTRACE]|1987718|10|run|cpp|1674035045071|START|OCL_LINK|",
+      "[OPTRACE]|1987718|11|setupBinaryForLink|cpp|1674035045072|START|Create Binary|",
+      "[OPTRACE]|1987718|12||cpp|1674035045072|END|Create Binary|",
+      "[OPTRACE]|1987718|13|setupBinaryForLink|cpp|1674035045072|START|Extract Kernels|",
+      "[OPTRACE]|1987718|14||cpp|1674035045479|END|Extract Kernels|",
+      "[OPTRACE]|1987718|15|launchStep_|cpp|1674035045598|START|Launch Step: system_link|",
+      "[OPTRACE]|1987718|16||cpp|1674035052886|END|Launch Step: system_link|",
+      "[OPTRACE]|1987718|17|launchStep_|cpp|1674035052886|START|Launch Step: cf2sw|",
+      "[OPTRACE]|1987718|18||cpp|1674035053939|END|Launch Step: cf2sw|",
+      "[OPTRACE]|1987718|19|launchStep_|cpp|1674035053939|START|Launch Step: rtd2_system_diagram|",
+      "[OPTRACE]|1987718|1|main|cpp|1674035024049|START|v++|ROLLUP_0",
+      "[OPTRACE]|1987718|20||cpp|1674035054070|END|Launch Step: rtd2_system_diagram|",
+      "[OPTRACE]|1987718|21|launchStep_|cpp|1674035054070|START|Launch Step: vpl|",
+      "[OPTRACE]|1987718|2|run|cpp|1674035024049|START|Validate Kernels|",
+      "[OPTRACE]|1987718|3||cpp|1674035024099|END|Validate Kernels|",
+      "[OPTRACE]|1987718|4|prepareProject|cpp|1674035024111|START|Create Solution|",
+      "[OPTRACE]|1987718|5||cpp|1674035035726|END|Create Solution|",
+      "[OPTRACE]|1987718|6|prepareProject|cpp|1674035035727|START|Add Device|",
+      "[OPTRACE]|1987718|772||cpp|1674051213922|END|Launch Step: vpl|",
+      "[OPTRACE]|1987718|773|launchStep_|cpp|1674051213922|START|Launch Step: rtdgen|",
+      "[OPTRACE]|1987718|774|launchCf2sw_|cpp|1674051213941|START|Launch cf2sw|",
+      "[OPTRACE]|1987718|775||cpp|1674051214955|END|Launch cf2sw|",
+      "[OPTRACE]|1987718|776|writeSystemDiagram|cpp|1674051214956|START|writeSystemDiagram|",
+      "[OPTRACE]|1987718|777||cpp|1674051214959|END|writeSystemDiagram|",
+      "[OPTRACE]|1987718|778||cpp|1674051214959|END|Launch Step: rtdgen|",
+      "[OPTRACE]|1987718|779|launchStep_|cpp|1674051214960|START|Launch Step: xclbinutil|",
+      "[OPTRACE]|1987718|780||cpp|1674051215702|END|Launch Step: xclbinutil|",
+      "[OPTRACE]|1987718|781|launchStep_|cpp|1674051215702|START|Launch Step: xclbinutilinfo|",
+      "[OPTRACE]|1987718|782||cpp|1674051216486|END|Launch Step: xclbinutilinfo|",
+      "[OPTRACE]|1987718|783|launchStep_|cpp|1674051216486|START|Launch Step: generate_sc_driver|",
+      "[OPTRACE]|1987718|784||cpp|1674051216489|END|Launch Step: generate_sc_driver|",
+      "[OPTRACE]|1987718|785||cpp|1674051216490|END|OCL_LINK|",
+      "[OPTRACE]|1987718|786||cpp|1674051216658|END|v++|",
+      "[OPTRACE]|1987718|7|addDevice|cpp|1674035035727|START|Find & Load Device|",
+      "[OPTRACE]|1987718|8||cpp|1674035035803|END|Find & Load Device|",
+      "[OPTRACE]|1987718|9||cpp|1674035045060|END|Add Device|",
+      "[OPTRACE]|1988248|22|main|cpp|1674035055214|START|vpl|",
+      "[OPTRACE]|1988248|23|runPlatformLinker|cpp|1674035055228|START|runPlatformLinker|",
+      "[OPTRACE]|1988248|24|setupBinaryForLink|cpp|1674035055228|START|Create Solution|",
+      "[OPTRACE]|1988248|25||cpp|1674035055234|END|Create Solution|",
+      "[OPTRACE]|1988248|26|setupBinaryForLink|cpp|1674035055234|START|Add platform|",
+      "[OPTRACE]|1988248|27||cpp|1674035064574|END|Add platform|",
+      "[OPTRACE]|1988248|28|setupBinaryForLink|cpp|1674035064574|START|Create Binary|",
+      "[OPTRACE]|1988248|29||cpp|1674035064575|END|Create Binary|",
+      "[OPTRACE]|1988248|30|setupBinaryForLink|cpp|1674035064575|START|Create Kernels|",
+      "[OPTRACE]|1988248|31||cpp|1674035064601|END|Create Kernels|",
+      "[OPTRACE]|1988248|32|runPlatformLinker|cpp|1674035064607|START|Process Kernels|",
+      "[OPTRACE]|1988248|33|runPlatformLinker|cpp|1674035064607|START|Set Board Repo Paths and Connections|",
+      "[OPTRACE]|1988248|34||cpp|1674035064607|END|Set Board Repo Paths and Connections|",
+      "[OPTRACE]|1988248|35|runPlatformLinker|cpp|1674035064607|START|Process Kernel Profiles|",
+      "[OPTRACE]|1988248|36||cpp|1674035064607|END|Process Kernel Profiles|",
+      "[OPTRACE]|1988248|37|runPlatformLinker|cpp|1674035064607|START|Process Trace Memory|",
+      "[OPTRACE]|1988248|38||cpp|1674035064607|END|Process Trace Memory|",
+      "[OPTRACE]|1988248|39||cpp|1674035064607|END|Process Kernels|",
+      "[OPTRACE]|1988248|40|runPlatformLinker|cpp|1674035064607|START|Process Kernel Debug|",
+      "[OPTRACE]|1988248|41||cpp|1674035064607|END|Process Kernel Debug|",
+      "[OPTRACE]|1988248|42|runPlatformLinker|cpp|1674035064607|START|Set Kernel Debug|",
+      "[OPTRACE]|1988248|43||cpp|1674035064607|END|Set Kernel Debug|",
+      "[OPTRACE]|1988248|44|runPlatformLinker|cpp|1674035064607|START|Set Miscellaneous|",
+      "[OPTRACE]|1988248|45||cpp|1674035064607|END|Set Miscellaneous|",
+      "[OPTRACE]|1988248|46|run|cpp|1674035064607|START|Extract Platform|",
+      "[OPTRACE]|1988248|47||cpp|1674035068093|END|Extract Platform|",
+      "[OPTRACE]|1988248|768|runPlatformLinker|cpp|1674051213886|START|Generate Resource Availability Report|",
+      "[OPTRACE]|1988248|769||cpp|1674051213886|END|Generate Resource Availability Report|",
+      "[OPTRACE]|1988248|770||cpp|1674051213887|END|runPlatformLinker|",
+      "[OPTRACE]|1988248|771||cpp|1674051213906|END|vpl|",
+      "[OPTRACE]|1988477|48|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/vpl.tcl|vivado_impl|1674035074789|START|Implementation|ROLLUP_1",
+      "[OPTRACE]|1988477|49|ipirun.tcl|vpl|1674035074815|START|ipirun|ROLLUP_0",
+      "[OPTRACE]|1988477|50|ipirun.tcl|vpl|1674035074815|END|ipirun|",
+      "[OPTRACE]|1988477|51|ipirun.tcl|vpl|1674035074823|START|Source pre_sys_link Tcl script|",
+      "[OPTRACE]|1988477|52|ipirun.tcl|vpl|1674035074824|END|Source pre_sys_link Tcl script|",
+      "[OPTRACE]|1988477|53|ipirun.tcl|vpl|1674035074824|START|Create project|",
+      "[OPTRACE]|1988477|54|ipirun.tcl|vpl|1674035075842|END|Create project|",
+      "[OPTRACE]|1988477|55|ipirun.tcl|vpl|1674035075846|START|Create IP caching environment|",
+      "[OPTRACE]|1988477|56|ipirun.tcl|vpl|1674035076206|END|Create IP caching environment|",
+      "[OPTRACE]|1988477|57|ipirun.tcl|vpl|1674035076206|START|Import/add dynamic BD|",
+      "[OPTRACE]|1988477|58|ipirun.tcl|vpl|1674035081568|END|Import/add dynamic BD|",
+      "[OPTRACE]|1988477|59|ipirun.tcl|vpl|1674035081568|START|Open BD and insert kernels|",
+      "[OPTRACE]|1988477|60|ipirun.tcl|vpl|1674035084506|END|Open BD and insert kernels|",
+      "[OPTRACE]|1988477|61|ipirun.tcl|vpl|1674035084508|START|Add debug/profiling support|",
+      "[OPTRACE]|1988477|62|ipirun.tcl|vpl|1674035084553|END|Add debug/profiling support|",
+      "[OPTRACE]|1988477|63|ipirun.tcl|vpl|1674035084553|START|IPI address assignments|",
+      "[OPTRACE]|1988477|64|ipirun.tcl|vpl|1674035084559|END|IPI address assignments|",
+      "[OPTRACE]|1988477|652|ipirun.tcl|vpl|1674036814650|END|Synthesis|",
+      "[OPTRACE]|1988477|65|ipirun.tcl|vpl|1674035084559|START|Source hardware platform post_sys_link Tcl script|",
+      "[OPTRACE]|1988477|66|ipirun.tcl|vpl|1674035084614|END|Source hardware platform post_sys_link Tcl script|",
+      "[OPTRACE]|1988477|67|ipirun.tcl|vpl|1674035084616|START|Save BD|",
+      "[OPTRACE]|1988477|68|ipirun.tcl|vpl|1674035084712|END|Save BD|",
+      "[OPTRACE]|1988477|69|ipirun.tcl|vpl|1674035084712|START|Create address map and debug IP profile files|",
+      "[OPTRACE]|1988477|70|ipirun.tcl|vpl|1674035084715|END|Create address map and debug IP profile files|",
+      "[OPTRACE]|1988477|71|ipirun.tcl|vpl|1674035084716|START|Generate output products|",
+      "[OPTRACE]|1988477|72|ipirun.tcl|vpl|1674035092867|END|Generate output products|",
+      "[OPTRACE]|1988477|73|ipirun.tcl|vpl|1674035092869|START|Source report_commands_tcl|",
+      "[OPTRACE]|1988477|74|ipirun.tcl|vpl|1674035092920|END|Source report_commands_tcl|",
+      "[OPTRACE]|1988477|75|ipirun.tcl|vpl|1674035092920|START|Source synth_props_tcl|",
+      "[OPTRACE]|1988477|767|ipirun.tcl|vpl|1674051213109|END|Implementation|",
+      "[OPTRACE]|1988477|76|ipirun.tcl|vpl|1674035095246|END|Source synth_props_tcl|",
+      "[OPTRACE]|1988477|77|ipirun.tcl|vpl|1674035095253|START|Source impl_props_tcl|",
+      "[OPTRACE]|1988477|78|ipirun.tcl|vpl|1674035095322|END|Source impl_props_tcl|",
+      "[OPTRACE]|1988477|79|ipirun.tcl|vpl|1674035095324|START|Synthesis|ROLLUP_1,SYNTH",
+      "[OPTRACE]|1989566|128|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnr2p_0_synth_1/pfm_dynamic_vnr2p_0.tcl|vivado_synth|1674035105994|END|Creating in-memory project|",
+      "[OPTRACE]|1989566|129|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnr2p_0_synth_1/pfm_dynamic_vnr2p_0.tcl|vivado_synth|1674035105994|START|Adding files|",
+      "[OPTRACE]|1989566|134|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnr2p_0_synth_1/pfm_dynamic_vnr2p_0.tcl|vivado_synth|1674035106216|END|Adding files|",
+      "[OPTRACE]|1989566|135|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnr2p_0_synth_1/pfm_dynamic_vnr2p_0.tcl|vivado_synth|1674035106217|START|Configure IP Cache|",
+      "[OPTRACE]|1989566|136|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnr2p_0_synth_1/pfm_dynamic_vnr2p_0.tcl|vivado_synth|1674035106218|END|Configure IP Cache|",
+      "[OPTRACE]|1989566|137|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnr2p_0_synth_1/pfm_dynamic_vnr2p_0.tcl|vivado_synth|1674035106218|START|synth_design|",
+      "[OPTRACE]|1989566|152|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnr2p_0_synth_1/pfm_dynamic_vnr2p_0.tcl|vivado_synth|1674035123432|END|synth_design|",
+      "[OPTRACE]|1989566|153|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnr2p_0_synth_1/pfm_dynamic_vnr2p_0.tcl|vivado_synth|1674035123432|START|Write IP Cache|",
+      "[OPTRACE]|1989566|160|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnr2p_0_synth_1/pfm_dynamic_vnr2p_0.tcl|vivado_synth|1674035123979|END|Write IP Cache|",
+      "[OPTRACE]|1989566|161|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnr2p_0_synth_1/pfm_dynamic_vnr2p_0.tcl|vivado_synth|1674035123979|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1989566|164|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnr2p_0_synth_1/pfm_dynamic_vnr2p_0.tcl|vivado_synth|1674035124153|END|write_checkpoint|",
+      "[OPTRACE]|1989566|165|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnr2p_0_synth_1/pfm_dynamic_vnr2p_0.tcl|vivado_synth|1674035124153|START|synth reports|REPORT",
+      "[OPTRACE]|1989566|166|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnr2p_0_synth_1/pfm_dynamic_vnr2p_0.tcl|vivado_synth|1674035124306|END|synth reports|",
+      "[OPTRACE]|1989566|169|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnr2p_0_synth_1/pfm_dynamic_vnr2p_0.tcl|vivado_synth|1674035124731|END|pfm_dynamic_vnr2p_0_synth_1|",
+      "[OPTRACE]|1989566|92|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnr2p_0_synth_1/pfm_dynamic_vnr2p_0.tcl|vivado_synth|1674035104721|START|pfm_dynamic_vnr2p_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1989566|93|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnr2p_0_synth_1/pfm_dynamic_vnr2p_0.tcl|vivado_synth|1674035104722|START|Creating in-memory project|",
+      "[OPTRACE]|1989567|110|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_aximm_master_0_0_synth_1/pfm_dynamic_aximm_master_0_0.tcl|vivado_synth|1674035105862|END|Creating in-memory project|",
+      "[OPTRACE]|1989567|111|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_aximm_master_0_0_synth_1/pfm_dynamic_aximm_master_0_0.tcl|vivado_synth|1674035105862|START|Adding files|",
+      "[OPTRACE]|1989567|120|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_aximm_master_0_0_synth_1/pfm_dynamic_aximm_master_0_0.tcl|vivado_synth|1674035105927|END|Adding files|",
+      "[OPTRACE]|1989567|121|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_aximm_master_0_0_synth_1/pfm_dynamic_aximm_master_0_0.tcl|vivado_synth|1674035105928|START|Configure IP Cache|",
+      "[OPTRACE]|1989567|122|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_aximm_master_0_0_synth_1/pfm_dynamic_aximm_master_0_0.tcl|vivado_synth|1674035105929|END|Configure IP Cache|",
+      "[OPTRACE]|1989567|123|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_aximm_master_0_0_synth_1/pfm_dynamic_aximm_master_0_0.tcl|vivado_synth|1674035105929|START|synth_design|",
+      "[OPTRACE]|1989567|167|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_aximm_master_0_0_synth_1/pfm_dynamic_aximm_master_0_0.tcl|vivado_synth|1674035124533|END|synth_design|",
+      "[OPTRACE]|1989567|168|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_aximm_master_0_0_synth_1/pfm_dynamic_aximm_master_0_0.tcl|vivado_synth|1674035124533|START|Write IP Cache|",
+      "[OPTRACE]|1989567|170|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_aximm_master_0_0_synth_1/pfm_dynamic_aximm_master_0_0.tcl|vivado_synth|1674035125807|END|Write IP Cache|",
+      "[OPTRACE]|1989567|171|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_aximm_master_0_0_synth_1/pfm_dynamic_aximm_master_0_0.tcl|vivado_synth|1674035125824|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1989567|172|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_aximm_master_0_0_synth_1/pfm_dynamic_aximm_master_0_0.tcl|vivado_synth|1674035126316|END|write_checkpoint|",
+      "[OPTRACE]|1989567|173|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_aximm_master_0_0_synth_1/pfm_dynamic_aximm_master_0_0.tcl|vivado_synth|1674035126317|START|synth reports|REPORT",
+      "[OPTRACE]|1989567|174|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_aximm_master_0_0_synth_1/pfm_dynamic_aximm_master_0_0.tcl|vivado_synth|1674035126653|END|synth reports|",
+      "[OPTRACE]|1989567|175|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_aximm_master_0_0_synth_1/pfm_dynamic_aximm_master_0_0.tcl|vivado_synth|1674035127327|END|pfm_dynamic_aximm_master_0_0_synth_1|",
+      "[OPTRACE]|1989567|84|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_aximm_master_0_0_synth_1/pfm_dynamic_aximm_master_0_0.tcl|vivado_synth|1674035104525|START|pfm_dynamic_aximm_master_0_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1989567|85|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_aximm_master_0_0_synth_1/pfm_dynamic_aximm_master_0_0.tcl|vivado_synth|1674035104526|START|Creating in-memory project|",
+      "[OPTRACE]|1989569|106|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_reverse_firewall_0_synth_1/pfm_dynamic_shell_ddr_reverse_firewall_0.tcl|vivado_synth|1674035105828|END|Creating in-memory project|",
+      "[OPTRACE]|1989569|107|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_reverse_firewall_0_synth_1/pfm_dynamic_shell_ddr_reverse_firewall_0.tcl|vivado_synth|1674035105828|START|Adding files|",
+      "[OPTRACE]|1989569|116|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_reverse_firewall_0_synth_1/pfm_dynamic_shell_ddr_reverse_firewall_0.tcl|vivado_synth|1674035105919|END|Adding files|",
+      "[OPTRACE]|1989569|117|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_reverse_firewall_0_synth_1/pfm_dynamic_shell_ddr_reverse_firewall_0.tcl|vivado_synth|1674035105920|START|Configure IP Cache|",
+      "[OPTRACE]|1989569|118|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_reverse_firewall_0_synth_1/pfm_dynamic_shell_ddr_reverse_firewall_0.tcl|vivado_synth|1674035105922|END|Configure IP Cache|",
+      "[OPTRACE]|1989569|119|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_reverse_firewall_0_synth_1/pfm_dynamic_shell_ddr_reverse_firewall_0.tcl|vivado_synth|1674035105922|START|synth_design|",
+      "[OPTRACE]|1989569|204|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_reverse_firewall_0_synth_1/pfm_dynamic_shell_ddr_reverse_firewall_0.tcl|vivado_synth|1674035142971|END|synth_design|",
+      "[OPTRACE]|1989569|205|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_reverse_firewall_0_synth_1/pfm_dynamic_shell_ddr_reverse_firewall_0.tcl|vivado_synth|1674035142971|START|Write IP Cache|",
+      "[OPTRACE]|1989569|228|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_reverse_firewall_0_synth_1/pfm_dynamic_shell_ddr_reverse_firewall_0.tcl|vivado_synth|1674035145710|END|Write IP Cache|",
+      "[OPTRACE]|1989569|229|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_reverse_firewall_0_synth_1/pfm_dynamic_shell_ddr_reverse_firewall_0.tcl|vivado_synth|1674035145711|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1989569|236|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_reverse_firewall_0_synth_1/pfm_dynamic_shell_ddr_reverse_firewall_0.tcl|vivado_synth|1674035147338|END|write_checkpoint|",
+      "[OPTRACE]|1989569|237|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_reverse_firewall_0_synth_1/pfm_dynamic_shell_ddr_reverse_firewall_0.tcl|vivado_synth|1674035147338|START|synth reports|REPORT",
+      "[OPTRACE]|1989569|238|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_reverse_firewall_0_synth_1/pfm_dynamic_shell_ddr_reverse_firewall_0.tcl|vivado_synth|1674035147519|END|synth reports|",
+      "[OPTRACE]|1989569|239|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_reverse_firewall_0_synth_1/pfm_dynamic_shell_ddr_reverse_firewall_0.tcl|vivado_synth|1674035148609|END|pfm_dynamic_shell_ddr_reverse_firewall_0_synth_1|",
+      "[OPTRACE]|1989569|89|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_reverse_firewall_0_synth_1/pfm_dynamic_shell_ddr_reverse_firewall_0.tcl|vivado_synth|1674035104560|START|pfm_dynamic_shell_ddr_reverse_firewall_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1989569|91|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_reverse_firewall_0_synth_1/pfm_dynamic_shell_ddr_reverse_firewall_0.tcl|vivado_synth|1674035104561|START|Creating in-memory project|",
+      "[OPTRACE]|1989570|100|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_vip_2_0_synth_1/pfm_dynamic_axi_vip_2_0.tcl|vivado_synth|1674035105824|END|Adding files|",
+      "[OPTRACE]|1989570|101|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_vip_2_0_synth_1/pfm_dynamic_axi_vip_2_0.tcl|vivado_synth|1674035105825|START|Configure IP Cache|",
+      "[OPTRACE]|1989570|102|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_vip_2_0_synth_1/pfm_dynamic_axi_vip_2_0.tcl|vivado_synth|1674035105826|END|Configure IP Cache|",
+      "[OPTRACE]|1989570|103|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_vip_2_0_synth_1/pfm_dynamic_axi_vip_2_0.tcl|vivado_synth|1674035105826|START|synth_design|",
+      "[OPTRACE]|1989570|144|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_vip_2_0_synth_1/pfm_dynamic_axi_vip_2_0.tcl|vivado_synth|1674035122819|END|synth_design|",
+      "[OPTRACE]|1989570|145|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_vip_2_0_synth_1/pfm_dynamic_axi_vip_2_0.tcl|vivado_synth|1674035122819|START|Write IP Cache|",
+      "[OPTRACE]|1989570|150|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_vip_2_0_synth_1/pfm_dynamic_axi_vip_2_0.tcl|vivado_synth|1674035123364|END|Write IP Cache|",
+      "[OPTRACE]|1989570|151|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_vip_2_0_synth_1/pfm_dynamic_axi_vip_2_0.tcl|vivado_synth|1674035123364|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1989570|154|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_vip_2_0_synth_1/pfm_dynamic_axi_vip_2_0.tcl|vivado_synth|1674035123524|END|write_checkpoint|",
+      "[OPTRACE]|1989570|155|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_vip_2_0_synth_1/pfm_dynamic_axi_vip_2_0.tcl|vivado_synth|1674035123524|START|synth reports|REPORT",
+      "[OPTRACE]|1989570|158|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_vip_2_0_synth_1/pfm_dynamic_axi_vip_2_0.tcl|vivado_synth|1674035123676|END|synth reports|",
+      "[OPTRACE]|1989570|163|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_vip_2_0_synth_1/pfm_dynamic_axi_vip_2_0.tcl|vivado_synth|1674035124041|END|pfm_dynamic_axi_vip_2_0_synth_1|",
+      "[OPTRACE]|1989570|82|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_vip_2_0_synth_1/pfm_dynamic_axi_vip_2_0.tcl|vivado_synth|1674035104521|START|pfm_dynamic_axi_vip_2_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1989570|83|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_vip_2_0_synth_1/pfm_dynamic_axi_vip_2_0.tcl|vivado_synth|1674035104523|START|Creating in-memory project|",
+      "[OPTRACE]|1989570|96|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_vip_2_0_synth_1/pfm_dynamic_axi_vip_2_0.tcl|vivado_synth|1674035105745|END|Creating in-memory project|",
+      "[OPTRACE]|1989570|97|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_vip_2_0_synth_1/pfm_dynamic_axi_vip_2_0.tcl|vivado_synth|1674035105745|START|Adding files|",
+      "[OPTRACE]|1989571|108|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_clock_converter_0_0_synth_1/pfm_dynamic_axi_clock_converter_0_0.tcl|vivado_synth|1674035105852|END|Creating in-memory project|",
+      "[OPTRACE]|1989571|109|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_clock_converter_0_0_synth_1/pfm_dynamic_axi_clock_converter_0_0.tcl|vivado_synth|1674035105852|START|Adding files|",
+      "[OPTRACE]|1989571|124|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_clock_converter_0_0_synth_1/pfm_dynamic_axi_clock_converter_0_0.tcl|vivado_synth|1674035105943|END|Adding files|",
+      "[OPTRACE]|1989571|125|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_clock_converter_0_0_synth_1/pfm_dynamic_axi_clock_converter_0_0.tcl|vivado_synth|1674035105944|START|Configure IP Cache|",
+      "[OPTRACE]|1989571|126|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_clock_converter_0_0_synth_1/pfm_dynamic_axi_clock_converter_0_0.tcl|vivado_synth|1674035105977|END|Configure IP Cache|",
+      "[OPTRACE]|1989571|127|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_clock_converter_0_0_synth_1/pfm_dynamic_axi_clock_converter_0_0.tcl|vivado_synth|1674035105977|START|synth_design|",
+      "[OPTRACE]|1989571|191|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_clock_converter_0_0_synth_1/pfm_dynamic_axi_clock_converter_0_0.tcl|vivado_synth|1674035135151|END|synth_design|",
+      "[OPTRACE]|1989571|192|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_clock_converter_0_0_synth_1/pfm_dynamic_axi_clock_converter_0_0.tcl|vivado_synth|1674035135151|START|Write IP Cache|",
+      "[OPTRACE]|1989571|194|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_clock_converter_0_0_synth_1/pfm_dynamic_axi_clock_converter_0_0.tcl|vivado_synth|1674035137227|END|Write IP Cache|",
+      "[OPTRACE]|1989571|195|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_clock_converter_0_0_synth_1/pfm_dynamic_axi_clock_converter_0_0.tcl|vivado_synth|1674035137229|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1989571|196|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_clock_converter_0_0_synth_1/pfm_dynamic_axi_clock_converter_0_0.tcl|vivado_synth|1674035138336|END|write_checkpoint|",
+      "[OPTRACE]|1989571|197|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_clock_converter_0_0_synth_1/pfm_dynamic_axi_clock_converter_0_0.tcl|vivado_synth|1674035138336|START|synth reports|REPORT",
+      "[OPTRACE]|1989571|198|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_clock_converter_0_0_synth_1/pfm_dynamic_axi_clock_converter_0_0.tcl|vivado_synth|1674035138520|END|synth reports|",
+      "[OPTRACE]|1989571|199|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_clock_converter_0_0_synth_1/pfm_dynamic_axi_clock_converter_0_0.tcl|vivado_synth|1674035139276|END|pfm_dynamic_axi_clock_converter_0_0_synth_1|",
+      "[OPTRACE]|1989571|80|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_clock_converter_0_0_synth_1/pfm_dynamic_axi_clock_converter_0_0.tcl|vivado_synth|1674035104505|START|pfm_dynamic_axi_clock_converter_0_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1989571|81|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_axi_clock_converter_0_0_synth_1/pfm_dynamic_axi_clock_converter_0_0.tcl|vivado_synth|1674035104507|START|Creating in-memory project|",
+      "[OPTRACE]|1989572|130|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnt2p_0_synth_1/pfm_dynamic_vnt2p_0.tcl|vivado_synth|1674035106023|END|Adding files|",
+      "[OPTRACE]|1989572|131|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnt2p_0_synth_1/pfm_dynamic_vnt2p_0.tcl|vivado_synth|1674035106024|START|Configure IP Cache|",
+      "[OPTRACE]|1989572|132|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnt2p_0_synth_1/pfm_dynamic_vnt2p_0.tcl|vivado_synth|1674035106025|END|Configure IP Cache|",
+      "[OPTRACE]|1989572|133|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnt2p_0_synth_1/pfm_dynamic_vnt2p_0.tcl|vivado_synth|1674035106025|START|synth_design|",
+      "[OPTRACE]|1989572|183|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnt2p_0_synth_1/pfm_dynamic_vnt2p_0.tcl|vivado_synth|1674035131164|END|synth_design|",
+      "[OPTRACE]|1989572|184|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnt2p_0_synth_1/pfm_dynamic_vnt2p_0.tcl|vivado_synth|1674035131164|START|Write IP Cache|",
+      "[OPTRACE]|1989572|186|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnt2p_0_synth_1/pfm_dynamic_vnt2p_0.tcl|vivado_synth|1674035132977|END|Write IP Cache|",
+      "[OPTRACE]|1989572|187|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnt2p_0_synth_1/pfm_dynamic_vnt2p_0.tcl|vivado_synth|1674035132988|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1989572|188|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnt2p_0_synth_1/pfm_dynamic_vnt2p_0.tcl|vivado_synth|1674035134293|END|write_checkpoint|",
+      "[OPTRACE]|1989572|189|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnt2p_0_synth_1/pfm_dynamic_vnt2p_0.tcl|vivado_synth|1674035134293|START|synth reports|REPORT",
+      "[OPTRACE]|1989572|190|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnt2p_0_synth_1/pfm_dynamic_vnt2p_0.tcl|vivado_synth|1674035134645|END|synth reports|",
+      "[OPTRACE]|1989572|193|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnt2p_0_synth_1/pfm_dynamic_vnt2p_0.tcl|vivado_synth|1674035135849|END|pfm_dynamic_vnt2p_0_synth_1|",
+      "[OPTRACE]|1989572|86|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnt2p_0_synth_1/pfm_dynamic_vnt2p_0.tcl|vivado_synth|1674035104553|START|pfm_dynamic_vnt2p_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1989572|87|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnt2p_0_synth_1/pfm_dynamic_vnt2p_0.tcl|vivado_synth|1674035104555|START|Creating in-memory project|",
+      "[OPTRACE]|1989572|98|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnt2p_0_synth_1/pfm_dynamic_vnt2p_0.tcl|vivado_synth|1674035105796|END|Creating in-memory project|",
+      "[OPTRACE]|1989572|99|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnt2p_0_synth_1/pfm_dynamic_vnt2p_0.tcl|vivado_synth|1674035105797|START|Adding files|",
+      "[OPTRACE]|1989573|138|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_xsdbm_0_synth_1/bd_002e_xsdbm_0.tcl|vivado_synth|1674035106239|END|Creating in-memory project|",
+      "[OPTRACE]|1989573|139|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_xsdbm_0_synth_1/bd_002e_xsdbm_0.tcl|vivado_synth|1674035106239|START|Adding files|",
+      "[OPTRACE]|1989573|140|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_xsdbm_0_synth_1/bd_002e_xsdbm_0.tcl|vivado_synth|1674035106399|END|Adding files|",
+      "[OPTRACE]|1989573|141|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_xsdbm_0_synth_1/bd_002e_xsdbm_0.tcl|vivado_synth|1674035106400|START|Configure IP Cache|",
+      "[OPTRACE]|1989573|142|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_xsdbm_0_synth_1/bd_002e_xsdbm_0.tcl|vivado_synth|1674035106428|END|Configure IP Cache|",
+      "[OPTRACE]|1989573|143|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_xsdbm_0_synth_1/bd_002e_xsdbm_0.tcl|vivado_synth|1674035106429|START|synth_design|",
+      "[OPTRACE]|1989573|176|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_xsdbm_0_synth_1/bd_002e_xsdbm_0.tcl|vivado_synth|1674035129828|END|synth_design|",
+      "[OPTRACE]|1989573|177|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_xsdbm_0_synth_1/bd_002e_xsdbm_0.tcl|vivado_synth|1674035129828|START|Write IP Cache|",
+      "[OPTRACE]|1989573|178|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_xsdbm_0_synth_1/bd_002e_xsdbm_0.tcl|vivado_synth|1674035130514|END|Write IP Cache|",
+      "[OPTRACE]|1989573|179|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_xsdbm_0_synth_1/bd_002e_xsdbm_0.tcl|vivado_synth|1674035130515|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1989573|180|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_xsdbm_0_synth_1/bd_002e_xsdbm_0.tcl|vivado_synth|1674035130723|END|write_checkpoint|",
+      "[OPTRACE]|1989573|181|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_xsdbm_0_synth_1/bd_002e_xsdbm_0.tcl|vivado_synth|1674035130723|START|synth reports|REPORT",
+      "[OPTRACE]|1989573|182|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_xsdbm_0_synth_1/bd_002e_xsdbm_0.tcl|vivado_synth|1674035130871|END|synth reports|",
+      "[OPTRACE]|1989573|185|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_xsdbm_0_synth_1/bd_002e_xsdbm_0.tcl|vivado_synth|1674035131329|END|bd_002e_xsdbm_0_synth_1|",
+      "[OPTRACE]|1989573|94|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_xsdbm_0_synth_1/bd_002e_xsdbm_0.tcl|vivado_synth|1674035105013|START|bd_002e_xsdbm_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1989573|95|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_xsdbm_0_synth_1/bd_002e_xsdbm_0.tcl|vivado_synth|1674035105015|START|Creating in-memory project|",
+      "[OPTRACE]|1989574|104|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_0_0_synth_1/pfm_dynamic_util_reduced_logic_0_0.tcl|vivado_synth|1674035105828|END|Creating in-memory project|",
+      "[OPTRACE]|1989574|105|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_0_0_synth_1/pfm_dynamic_util_reduced_logic_0_0.tcl|vivado_synth|1674035105828|START|Adding files|",
+      "[OPTRACE]|1989574|112|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_0_0_synth_1/pfm_dynamic_util_reduced_logic_0_0.tcl|vivado_synth|1674035105879|END|Adding files|",
+      "[OPTRACE]|1989574|113|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_0_0_synth_1/pfm_dynamic_util_reduced_logic_0_0.tcl|vivado_synth|1674035105879|START|Configure IP Cache|",
+      "[OPTRACE]|1989574|114|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_0_0_synth_1/pfm_dynamic_util_reduced_logic_0_0.tcl|vivado_synth|1674035105880|END|Configure IP Cache|",
+      "[OPTRACE]|1989574|115|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_0_0_synth_1/pfm_dynamic_util_reduced_logic_0_0.tcl|vivado_synth|1674035105880|START|synth_design|",
+      "[OPTRACE]|1989574|146|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_0_0_synth_1/pfm_dynamic_util_reduced_logic_0_0.tcl|vivado_synth|1674035122829|END|synth_design|",
+      "[OPTRACE]|1989574|147|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_0_0_synth_1/pfm_dynamic_util_reduced_logic_0_0.tcl|vivado_synth|1674035122829|START|Write IP Cache|",
+      "[OPTRACE]|1989574|148|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_0_0_synth_1/pfm_dynamic_util_reduced_logic_0_0.tcl|vivado_synth|1674035123344|END|Write IP Cache|",
+      "[OPTRACE]|1989574|149|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_0_0_synth_1/pfm_dynamic_util_reduced_logic_0_0.tcl|vivado_synth|1674035123344|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1989574|156|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_0_0_synth_1/pfm_dynamic_util_reduced_logic_0_0.tcl|vivado_synth|1674035123532|END|write_checkpoint|",
+      "[OPTRACE]|1989574|157|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_0_0_synth_1/pfm_dynamic_util_reduced_logic_0_0.tcl|vivado_synth|1674035123532|START|synth reports|REPORT",
+      "[OPTRACE]|1989574|159|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_0_0_synth_1/pfm_dynamic_util_reduced_logic_0_0.tcl|vivado_synth|1674035123679|END|synth reports|",
+      "[OPTRACE]|1989574|162|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_0_0_synth_1/pfm_dynamic_util_reduced_logic_0_0.tcl|vivado_synth|1674035124026|END|pfm_dynamic_util_reduced_logic_0_0_synth_1|",
+      "[OPTRACE]|1989574|88|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_0_0_synth_1/pfm_dynamic_util_reduced_logic_0_0.tcl|vivado_synth|1674035104560|START|pfm_dynamic_util_reduced_logic_0_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1989574|90|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_0_0_synth_1/pfm_dynamic_util_reduced_logic_0_0.tcl|vivado_synth|1674035104561|START|Creating in-memory project|",
+      "[OPTRACE]|1991262|202|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_1_0_synth_1/pfm_dynamic_util_reduced_logic_1_0.tcl|vivado_synth|1674035142553|START|pfm_dynamic_util_reduced_logic_1_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1991262|203|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_1_0_synth_1/pfm_dynamic_util_reduced_logic_1_0.tcl|vivado_synth|1674035142554|START|Creating in-memory project|",
+      "[OPTRACE]|1991262|208|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_1_0_synth_1/pfm_dynamic_util_reduced_logic_1_0.tcl|vivado_synth|1674035143948|END|Creating in-memory project|",
+      "[OPTRACE]|1991262|209|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_1_0_synth_1/pfm_dynamic_util_reduced_logic_1_0.tcl|vivado_synth|1674035143948|START|Adding files|",
+      "[OPTRACE]|1991262|212|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_1_0_synth_1/pfm_dynamic_util_reduced_logic_1_0.tcl|vivado_synth|1674035143997|END|Adding files|",
+      "[OPTRACE]|1991262|213|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_1_0_synth_1/pfm_dynamic_util_reduced_logic_1_0.tcl|vivado_synth|1674035143997|START|Configure IP Cache|",
+      "[OPTRACE]|1991262|214|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_1_0_synth_1/pfm_dynamic_util_reduced_logic_1_0.tcl|vivado_synth|1674035144000|END|Configure IP Cache|",
+      "[OPTRACE]|1991262|215|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_util_reduced_logic_1_0_synth_1/pfm_dynamic_util_reduced_logic_1_0.tcl|vivado_synth|1674035144001|END|pfm_dynamic_util_reduced_logic_1_0_synth_1|",
+      "[OPTRACE]|1991305|200|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_lut_buffer_0_synth_1/bd_002e_lut_buffer_0.tcl|vivado_synth|1674035142526|START|bd_002e_lut_buffer_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1991305|201|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_lut_buffer_0_synth_1/bd_002e_lut_buffer_0.tcl|vivado_synth|1674035142528|START|Creating in-memory project|",
+      "[OPTRACE]|1991305|210|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_lut_buffer_0_synth_1/bd_002e_lut_buffer_0.tcl|vivado_synth|1674035143963|END|Creating in-memory project|",
+      "[OPTRACE]|1991305|211|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_lut_buffer_0_synth_1/bd_002e_lut_buffer_0.tcl|vivado_synth|1674035143963|START|Adding files|",
+      "[OPTRACE]|1991305|216|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_lut_buffer_0_synth_1/bd_002e_lut_buffer_0.tcl|vivado_synth|1674035144015|END|Adding files|",
+      "[OPTRACE]|1991305|217|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_lut_buffer_0_synth_1/bd_002e_lut_buffer_0.tcl|vivado_synth|1674035144016|START|Configure IP Cache|",
+      "[OPTRACE]|1991305|218|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_lut_buffer_0_synth_1/bd_002e_lut_buffer_0.tcl|vivado_synth|1674035144017|END|Configure IP Cache|",
+      "[OPTRACE]|1991305|219|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_lut_buffer_0_synth_1/bd_002e_lut_buffer_0.tcl|vivado_synth|1674035144017|START|synth_design|",
+      "[OPTRACE]|1991305|264|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_lut_buffer_0_synth_1/bd_002e_lut_buffer_0.tcl|vivado_synth|1674035160866|END|synth_design|",
+      "[OPTRACE]|1991305|265|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_lut_buffer_0_synth_1/bd_002e_lut_buffer_0.tcl|vivado_synth|1674035160867|START|Write IP Cache|",
+      "[OPTRACE]|1991305|268|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_lut_buffer_0_synth_1/bd_002e_lut_buffer_0.tcl|vivado_synth|1674035161439|END|Write IP Cache|",
+      "[OPTRACE]|1991305|269|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_lut_buffer_0_synth_1/bd_002e_lut_buffer_0.tcl|vivado_synth|1674035161440|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1991305|270|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_lut_buffer_0_synth_1/bd_002e_lut_buffer_0.tcl|vivado_synth|1674035161594|END|write_checkpoint|",
+      "[OPTRACE]|1991305|271|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_lut_buffer_0_synth_1/bd_002e_lut_buffer_0.tcl|vivado_synth|1674035161594|START|synth reports|REPORT",
+      "[OPTRACE]|1991305|272|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_lut_buffer_0_synth_1/bd_002e_lut_buffer_0.tcl|vivado_synth|1674035161745|END|synth reports|",
+      "[OPTRACE]|1991305|275|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_002e_lut_buffer_0_synth_1/bd_002e_lut_buffer_0.tcl|vivado_synth|1674035162157|END|bd_002e_lut_buffer_0_synth_1|",
+      "[OPTRACE]|1991337|206|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_dummy_ila_0_synth_1/pfm_dynamic_dummy_ila_0.tcl|vivado_synth|1674035143371|START|pfm_dynamic_dummy_ila_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1991337|207|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_dummy_ila_0_synth_1/pfm_dynamic_dummy_ila_0.tcl|vivado_synth|1674035143372|START|Creating in-memory project|",
+      "[OPTRACE]|1991337|220|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_dummy_ila_0_synth_1/pfm_dynamic_dummy_ila_0.tcl|vivado_synth|1674035144604|END|Creating in-memory project|",
+      "[OPTRACE]|1991337|221|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_dummy_ila_0_synth_1/pfm_dynamic_dummy_ila_0.tcl|vivado_synth|1674035144604|START|Adding files|",
+      "[OPTRACE]|1991337|224|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_dummy_ila_0_synth_1/pfm_dynamic_dummy_ila_0.tcl|vivado_synth|1674035145214|END|Adding files|",
+      "[OPTRACE]|1991337|225|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_dummy_ila_0_synth_1/pfm_dynamic_dummy_ila_0.tcl|vivado_synth|1674035145215|START|Configure IP Cache|",
+      "[OPTRACE]|1991337|226|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_dummy_ila_0_synth_1/pfm_dynamic_dummy_ila_0.tcl|vivado_synth|1674035145300|END|Configure IP Cache|",
+      "[OPTRACE]|1991337|227|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_dummy_ila_0_synth_1/pfm_dynamic_dummy_ila_0.tcl|vivado_synth|1674035145301|START|synth_design|",
+      "[OPTRACE]|1991337|352|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_dummy_ila_0_synth_1/pfm_dynamic_dummy_ila_0.tcl|vivado_synth|1674035191083|END|synth_design|",
+      "[OPTRACE]|1991337|353|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_dummy_ila_0_synth_1/pfm_dynamic_dummy_ila_0.tcl|vivado_synth|1674035191083|START|Write IP Cache|",
+      "[OPTRACE]|1991337|354|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_dummy_ila_0_synth_1/pfm_dynamic_dummy_ila_0.tcl|vivado_synth|1674035192452|END|Write IP Cache|",
+      "[OPTRACE]|1991337|355|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_dummy_ila_0_synth_1/pfm_dynamic_dummy_ila_0.tcl|vivado_synth|1674035192453|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1991337|356|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_dummy_ila_0_synth_1/pfm_dynamic_dummy_ila_0.tcl|vivado_synth|1674035193009|END|write_checkpoint|",
+      "[OPTRACE]|1991337|357|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_dummy_ila_0_synth_1/pfm_dynamic_dummy_ila_0.tcl|vivado_synth|1674035193009|START|synth reports|REPORT",
+      "[OPTRACE]|1991337|358|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_dummy_ila_0_synth_1/pfm_dynamic_dummy_ila_0.tcl|vivado_synth|1674035193172|END|synth reports|",
+      "[OPTRACE]|1991337|359|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_dummy_ila_0_synth_1/pfm_dynamic_dummy_ila_0.tcl|vivado_synth|1674035193973|END|pfm_dynamic_dummy_ila_0_synth_1|",
+      "[OPTRACE]|1991400|222|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_mae2p_0_synth_1/pfm_dynamic_mae2p_0.tcl|vivado_synth|1674035144800|START|pfm_dynamic_mae2p_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1991400|223|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_mae2p_0_synth_1/pfm_dynamic_mae2p_0.tcl|vivado_synth|1674035144801|START|Creating in-memory project|",
+      "[OPTRACE]|1991400|230|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_mae2p_0_synth_1/pfm_dynamic_mae2p_0.tcl|vivado_synth|1674035146045|END|Creating in-memory project|",
+      "[OPTRACE]|1991400|231|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_mae2p_0_synth_1/pfm_dynamic_mae2p_0.tcl|vivado_synth|1674035146045|START|Adding files|",
+      "[OPTRACE]|1991400|232|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_mae2p_0_synth_1/pfm_dynamic_mae2p_0.tcl|vivado_synth|1674035146272|END|Adding files|",
+      "[OPTRACE]|1991400|233|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_mae2p_0_synth_1/pfm_dynamic_mae2p_0.tcl|vivado_synth|1674035146272|START|Configure IP Cache|",
+      "[OPTRACE]|1991400|234|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_mae2p_0_synth_1/pfm_dynamic_mae2p_0.tcl|vivado_synth|1674035146273|END|Configure IP Cache|",
+      "[OPTRACE]|1991400|235|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_mae2p_0_synth_1/pfm_dynamic_mae2p_0.tcl|vivado_synth|1674035146273|START|synth_design|",
+      "[OPTRACE]|1991400|280|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_mae2p_0_synth_1/pfm_dynamic_mae2p_0.tcl|vivado_synth|1674035163348|END|synth_design|",
+      "[OPTRACE]|1991400|281|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_mae2p_0_synth_1/pfm_dynamic_mae2p_0.tcl|vivado_synth|1674035163348|START|Write IP Cache|",
+      "[OPTRACE]|1991400|282|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_mae2p_0_synth_1/pfm_dynamic_mae2p_0.tcl|vivado_synth|1674035164367|END|Write IP Cache|",
+      "[OPTRACE]|1991400|283|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_mae2p_0_synth_1/pfm_dynamic_mae2p_0.tcl|vivado_synth|1674035164368|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1991400|284|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_mae2p_0_synth_1/pfm_dynamic_mae2p_0.tcl|vivado_synth|1674035164688|END|write_checkpoint|",
+      "[OPTRACE]|1991400|285|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_mae2p_0_synth_1/pfm_dynamic_mae2p_0.tcl|vivado_synth|1674035164688|START|synth reports|REPORT",
+      "[OPTRACE]|1991400|286|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_mae2p_0_synth_1/pfm_dynamic_mae2p_0.tcl|vivado_synth|1674035164920|END|synth reports|",
+      "[OPTRACE]|1991400|287|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_mae2p_0_synth_1/pfm_dynamic_mae2p_0.tcl|vivado_synth|1674035165428|END|pfm_dynamic_mae2p_0_synth_1|",
+      "[OPTRACE]|1991467|240|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_psr_aclk_SLR0_0_synth_1/bd_d216_psr_aclk_SLR0_0.tcl|vivado_synth|1674035148722|START|bd_d216_psr_aclk_SLR0_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1991467|241|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_psr_aclk_SLR0_0_synth_1/bd_d216_psr_aclk_SLR0_0.tcl|vivado_synth|1674035148723|START|Creating in-memory project|",
+      "[OPTRACE]|1991467|242|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_psr_aclk_SLR0_0_synth_1/bd_d216_psr_aclk_SLR0_0.tcl|vivado_synth|1674035149913|END|Creating in-memory project|",
+      "[OPTRACE]|1991467|243|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_psr_aclk_SLR0_0_synth_1/bd_d216_psr_aclk_SLR0_0.tcl|vivado_synth|1674035149914|START|Adding files|",
+      "[OPTRACE]|1991467|244|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_psr_aclk_SLR0_0_synth_1/bd_d216_psr_aclk_SLR0_0.tcl|vivado_synth|1674035149974|END|Adding files|",
+      "[OPTRACE]|1991467|245|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_psr_aclk_SLR0_0_synth_1/bd_d216_psr_aclk_SLR0_0.tcl|vivado_synth|1674035149975|START|Configure IP Cache|",
+      "[OPTRACE]|1991467|246|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_psr_aclk_SLR0_0_synth_1/bd_d216_psr_aclk_SLR0_0.tcl|vivado_synth|1674035149976|END|Configure IP Cache|",
+      "[OPTRACE]|1991467|247|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_psr_aclk_SLR0_0_synth_1/bd_d216_psr_aclk_SLR0_0.tcl|vivado_synth|1674035149976|START|synth_design|",
+      "[OPTRACE]|1991467|296|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_psr_aclk_SLR0_0_synth_1/bd_d216_psr_aclk_SLR0_0.tcl|vivado_synth|1674035169863|END|synth_design|",
+      "[OPTRACE]|1991467|297|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_psr_aclk_SLR0_0_synth_1/bd_d216_psr_aclk_SLR0_0.tcl|vivado_synth|1674035169863|START|Write IP Cache|",
+      "[OPTRACE]|1991467|298|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_psr_aclk_SLR0_0_synth_1/bd_d216_psr_aclk_SLR0_0.tcl|vivado_synth|1674035170408|END|Write IP Cache|",
+      "[OPTRACE]|1991467|299|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_psr_aclk_SLR0_0_synth_1/bd_d216_psr_aclk_SLR0_0.tcl|vivado_synth|1674035170409|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1991467|300|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_psr_aclk_SLR0_0_synth_1/bd_d216_psr_aclk_SLR0_0.tcl|vivado_synth|1674035170572|END|write_checkpoint|",
+      "[OPTRACE]|1991467|301|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_psr_aclk_SLR0_0_synth_1/bd_d216_psr_aclk_SLR0_0.tcl|vivado_synth|1674035170572|START|synth reports|REPORT",
+      "[OPTRACE]|1991467|302|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_psr_aclk_SLR0_0_synth_1/bd_d216_psr_aclk_SLR0_0.tcl|vivado_synth|1674035170725|END|synth reports|",
+      "[OPTRACE]|1991467|303|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_psr_aclk_SLR0_0_synth_1/bd_d216_psr_aclk_SLR0_0.tcl|vivado_synth|1674035171153|END|bd_d216_psr_aclk_SLR0_0_synth_1|",
+      "[OPTRACE]|1991632|248|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_S00_AXI_mmu_0_synth_1/bd_d216_S00_AXI_mmu_0.tcl|vivado_synth|1674035153302|START|bd_d216_S00_AXI_mmu_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1991632|249|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_S00_AXI_mmu_0_synth_1/bd_d216_S00_AXI_mmu_0.tcl|vivado_synth|1674035153304|START|Creating in-memory project|",
+      "[OPTRACE]|1991632|250|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_S00_AXI_mmu_0_synth_1/bd_d216_S00_AXI_mmu_0.tcl|vivado_synth|1674035154514|END|Creating in-memory project|",
+      "[OPTRACE]|1991632|251|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_S00_AXI_mmu_0_synth_1/bd_d216_S00_AXI_mmu_0.tcl|vivado_synth|1674035154514|START|Adding files|",
+      "[OPTRACE]|1991632|252|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_S00_AXI_mmu_0_synth_1/bd_d216_S00_AXI_mmu_0.tcl|vivado_synth|1674035154637|END|Adding files|",
+      "[OPTRACE]|1991632|253|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_S00_AXI_mmu_0_synth_1/bd_d216_S00_AXI_mmu_0.tcl|vivado_synth|1674035154638|START|Configure IP Cache|",
+      "[OPTRACE]|1991632|254|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_S00_AXI_mmu_0_synth_1/bd_d216_S00_AXI_mmu_0.tcl|vivado_synth|1674035154648|END|Configure IP Cache|",
+      "[OPTRACE]|1991632|255|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_S00_AXI_mmu_0_synth_1/bd_d216_S00_AXI_mmu_0.tcl|vivado_synth|1674035154648|START|synth_design|",
+      "[OPTRACE]|1991632|304|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_S00_AXI_mmu_0_synth_1/bd_d216_S00_AXI_mmu_0.tcl|vivado_synth|1674035176288|END|synth_design|",
+      "[OPTRACE]|1991632|305|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_S00_AXI_mmu_0_synth_1/bd_d216_S00_AXI_mmu_0.tcl|vivado_synth|1674035176289|START|Write IP Cache|",
+      "[OPTRACE]|1991632|306|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_S00_AXI_mmu_0_synth_1/bd_d216_S00_AXI_mmu_0.tcl|vivado_synth|1674035177098|END|Write IP Cache|",
+      "[OPTRACE]|1991632|307|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_S00_AXI_mmu_0_synth_1/bd_d216_S00_AXI_mmu_0.tcl|vivado_synth|1674035177099|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1991632|308|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_S00_AXI_mmu_0_synth_1/bd_d216_S00_AXI_mmu_0.tcl|vivado_synth|1674035177421|END|write_checkpoint|",
+      "[OPTRACE]|1991632|309|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_S00_AXI_mmu_0_synth_1/bd_d216_S00_AXI_mmu_0.tcl|vivado_synth|1674035177421|START|synth reports|REPORT",
+      "[OPTRACE]|1991632|310|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_S00_AXI_mmu_0_synth_1/bd_d216_S00_AXI_mmu_0.tcl|vivado_synth|1674035177574|END|synth reports|",
+      "[OPTRACE]|1991632|311|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/bd_d216_S00_AXI_mmu_0_synth_1/bd_d216_S00_AXI_mmu_0.tcl|vivado_synth|1674035178007|END|bd_d216_S00_AXI_mmu_0_synth_1|",
+      "[OPTRACE]|1991814|256|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2mae_0_synth_1/pfm_dynamic_p2mae_0.tcl|vivado_synth|1674035156505|START|pfm_dynamic_p2mae_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1991814|257|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2mae_0_synth_1/pfm_dynamic_p2mae_0.tcl|vivado_synth|1674035156506|START|Creating in-memory project|",
+      "[OPTRACE]|1991814|258|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2mae_0_synth_1/pfm_dynamic_p2mae_0.tcl|vivado_synth|1674035157723|END|Creating in-memory project|",
+      "[OPTRACE]|1991814|259|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2mae_0_synth_1/pfm_dynamic_p2mae_0.tcl|vivado_synth|1674035157723|START|Adding files|",
+      "[OPTRACE]|1991814|260|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2mae_0_synth_1/pfm_dynamic_p2mae_0.tcl|vivado_synth|1674035157954|END|Adding files|",
+      "[OPTRACE]|1991814|261|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2mae_0_synth_1/pfm_dynamic_p2mae_0.tcl|vivado_synth|1674035157955|START|Configure IP Cache|",
+      "[OPTRACE]|1991814|262|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2mae_0_synth_1/pfm_dynamic_p2mae_0.tcl|vivado_synth|1674035157956|END|Configure IP Cache|",
+      "[OPTRACE]|1991814|263|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2mae_0_synth_1/pfm_dynamic_p2mae_0.tcl|vivado_synth|1674035157957|START|synth_design|",
+      "[OPTRACE]|1991814|360|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2mae_0_synth_1/pfm_dynamic_p2mae_0.tcl|vivado_synth|1674035194157|END|synth_design|",
+      "[OPTRACE]|1991814|361|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2mae_0_synth_1/pfm_dynamic_p2mae_0.tcl|vivado_synth|1674035194157|START|Write IP Cache|",
+      "[OPTRACE]|1991814|364|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2mae_0_synth_1/pfm_dynamic_p2mae_0.tcl|vivado_synth|1674035196489|END|Write IP Cache|",
+      "[OPTRACE]|1991814|365|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2mae_0_synth_1/pfm_dynamic_p2mae_0.tcl|vivado_synth|1674035196500|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1991814|372|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2mae_0_synth_1/pfm_dynamic_p2mae_0.tcl|vivado_synth|1674035197963|END|write_checkpoint|",
+      "[OPTRACE]|1991814|373|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2mae_0_synth_1/pfm_dynamic_p2mae_0.tcl|vivado_synth|1674035197964|START|synth reports|REPORT",
+      "[OPTRACE]|1991814|374|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2mae_0_synth_1/pfm_dynamic_p2mae_0.tcl|vivado_synth|1674035198142|END|synth reports|",
+      "[OPTRACE]|1991814|377|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2mae_0_synth_1/pfm_dynamic_p2mae_0.tcl|vivado_synth|1674035198989|END|pfm_dynamic_p2mae_0_synth_1|",
+      "[OPTRACE]|1992016|266|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnr_0_synth_1/pfm_dynamic_p2vnr_0.tcl|vivado_synth|1674035160902|START|pfm_dynamic_p2vnr_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1992016|267|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnr_0_synth_1/pfm_dynamic_p2vnr_0.tcl|vivado_synth|1674035160903|START|Creating in-memory project|",
+      "[OPTRACE]|1992016|273|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnr_0_synth_1/pfm_dynamic_p2vnr_0.tcl|vivado_synth|1674035162132|END|Creating in-memory project|",
+      "[OPTRACE]|1992016|274|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnr_0_synth_1/pfm_dynamic_p2vnr_0.tcl|vivado_synth|1674035162132|START|Adding files|",
+      "[OPTRACE]|1992016|276|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnr_0_synth_1/pfm_dynamic_p2vnr_0.tcl|vivado_synth|1674035162363|END|Adding files|",
+      "[OPTRACE]|1992016|277|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnr_0_synth_1/pfm_dynamic_p2vnr_0.tcl|vivado_synth|1674035162364|START|Configure IP Cache|",
+      "[OPTRACE]|1992016|278|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnr_0_synth_1/pfm_dynamic_p2vnr_0.tcl|vivado_synth|1674035162365|END|Configure IP Cache|",
+      "[OPTRACE]|1992016|279|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnr_0_synth_1/pfm_dynamic_p2vnr_0.tcl|vivado_synth|1674035162365|START|synth_design|",
+      "[OPTRACE]|1992016|312|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnr_0_synth_1/pfm_dynamic_p2vnr_0.tcl|vivado_synth|1674035179990|END|synth_design|",
+      "[OPTRACE]|1992016|313|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnr_0_synth_1/pfm_dynamic_p2vnr_0.tcl|vivado_synth|1674035179990|START|Write IP Cache|",
+      "[OPTRACE]|1992016|316|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnr_0_synth_1/pfm_dynamic_p2vnr_0.tcl|vivado_synth|1674035180555|END|Write IP Cache|",
+      "[OPTRACE]|1992016|317|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnr_0_synth_1/pfm_dynamic_p2vnr_0.tcl|vivado_synth|1674035180555|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1992016|318|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnr_0_synth_1/pfm_dynamic_p2vnr_0.tcl|vivado_synth|1674035180731|END|write_checkpoint|",
+      "[OPTRACE]|1992016|319|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnr_0_synth_1/pfm_dynamic_p2vnr_0.tcl|vivado_synth|1674035180731|START|synth reports|REPORT",
+      "[OPTRACE]|1992016|320|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnr_0_synth_1/pfm_dynamic_p2vnr_0.tcl|vivado_synth|1674035180888|END|synth reports|",
+      "[OPTRACE]|1992016|321|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnr_0_synth_1/pfm_dynamic_p2vnr_0.tcl|vivado_synth|1674035181268|END|pfm_dynamic_p2vnr_0_synth_1|",
+      "[OPTRACE]|1992356|288|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnt_0_synth_1/pfm_dynamic_p2vnt_0.tcl|vivado_synth|1674035166279|START|pfm_dynamic_p2vnt_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1992356|289|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnt_0_synth_1/pfm_dynamic_p2vnt_0.tcl|vivado_synth|1674035166280|START|Creating in-memory project|",
+      "[OPTRACE]|1992356|290|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnt_0_synth_1/pfm_dynamic_p2vnt_0.tcl|vivado_synth|1674035167499|END|Creating in-memory project|",
+      "[OPTRACE]|1992356|291|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnt_0_synth_1/pfm_dynamic_p2vnt_0.tcl|vivado_synth|1674035167500|START|Adding files|",
+      "[OPTRACE]|1992356|292|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnt_0_synth_1/pfm_dynamic_p2vnt_0.tcl|vivado_synth|1674035167721|END|Adding files|",
+      "[OPTRACE]|1992356|293|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnt_0_synth_1/pfm_dynamic_p2vnt_0.tcl|vivado_synth|1674035167722|START|Configure IP Cache|",
+      "[OPTRACE]|1992356|294|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnt_0_synth_1/pfm_dynamic_p2vnt_0.tcl|vivado_synth|1674035167723|END|Configure IP Cache|",
+      "[OPTRACE]|1992356|295|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnt_0_synth_1/pfm_dynamic_p2vnt_0.tcl|vivado_synth|1674035167723|START|synth_design|",
+      "[OPTRACE]|1992356|336|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnt_0_synth_1/pfm_dynamic_p2vnt_0.tcl|vivado_synth|1674035184996|END|synth_design|",
+      "[OPTRACE]|1992356|337|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnt_0_synth_1/pfm_dynamic_p2vnt_0.tcl|vivado_synth|1674035184996|START|Write IP Cache|",
+      "[OPTRACE]|1992356|338|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnt_0_synth_1/pfm_dynamic_p2vnt_0.tcl|vivado_synth|1674035185550|END|Write IP Cache|",
+      "[OPTRACE]|1992356|339|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnt_0_synth_1/pfm_dynamic_p2vnt_0.tcl|vivado_synth|1674035185550|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1992356|340|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnt_0_synth_1/pfm_dynamic_p2vnt_0.tcl|vivado_synth|1674035185718|END|write_checkpoint|",
+      "[OPTRACE]|1992356|341|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnt_0_synth_1/pfm_dynamic_p2vnt_0.tcl|vivado_synth|1674035185718|START|synth reports|REPORT",
+      "[OPTRACE]|1992356|342|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnt_0_synth_1/pfm_dynamic_p2vnt_0.tcl|vivado_synth|1674035185867|END|synth reports|",
+      "[OPTRACE]|1992356|343|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnt_0_synth_1/pfm_dynamic_p2vnt_0.tcl|vivado_synth|1674035186241|END|pfm_dynamic_p2vnt_0_synth_1|",
+      "[OPTRACE]|1992930|314|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_debug_hub_0_synth_1/pfm_dynamic_debug_hub_0.tcl|vivado_synth|1674035180266|START|pfm_dynamic_debug_hub_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1992930|315|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_debug_hub_0_synth_1/pfm_dynamic_debug_hub_0.tcl|vivado_synth|1674035180268|START|Creating in-memory project|",
+      "[OPTRACE]|1992930|322|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_debug_hub_0_synth_1/pfm_dynamic_debug_hub_0.tcl|vivado_synth|1674035181517|END|Creating in-memory project|",
+      "[OPTRACE]|1992930|323|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_debug_hub_0_synth_1/pfm_dynamic_debug_hub_0.tcl|vivado_synth|1674035181518|START|Adding files|",
+      "[OPTRACE]|1992930|324|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_debug_hub_0_synth_1/pfm_dynamic_debug_hub_0.tcl|vivado_synth|1674035181698|END|Adding files|",
+      "[OPTRACE]|1992930|325|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_debug_hub_0_synth_1/pfm_dynamic_debug_hub_0.tcl|vivado_synth|1674035181699|START|Configure IP Cache|",
+      "[OPTRACE]|1992930|326|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_debug_hub_0_synth_1/pfm_dynamic_debug_hub_0.tcl|vivado_synth|1674035181718|END|Configure IP Cache|",
+      "[OPTRACE]|1992930|327|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_debug_hub_0_synth_1/pfm_dynamic_debug_hub_0.tcl|vivado_synth|1674035181718|START|synth_design|",
+      "[OPTRACE]|1992930|384|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_debug_hub_0_synth_1/pfm_dynamic_debug_hub_0.tcl|vivado_synth|1674035201070|END|synth_design|",
+      "[OPTRACE]|1992930|385|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_debug_hub_0_synth_1/pfm_dynamic_debug_hub_0.tcl|vivado_synth|1674035201070|START|Write IP Cache|",
+      "[OPTRACE]|1992930|386|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_debug_hub_0_synth_1/pfm_dynamic_debug_hub_0.tcl|vivado_synth|1674035201618|END|Write IP Cache|",
+      "[OPTRACE]|1992930|387|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_debug_hub_0_synth_1/pfm_dynamic_debug_hub_0.tcl|vivado_synth|1674035201619|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1992930|388|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_debug_hub_0_synth_1/pfm_dynamic_debug_hub_0.tcl|vivado_synth|1674035201779|END|write_checkpoint|",
+      "[OPTRACE]|1992930|389|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_debug_hub_0_synth_1/pfm_dynamic_debug_hub_0.tcl|vivado_synth|1674035201779|START|synth reports|REPORT",
+      "[OPTRACE]|1992930|390|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_debug_hub_0_synth_1/pfm_dynamic_debug_hub_0.tcl|vivado_synth|1674035201934|END|synth reports|",
+      "[OPTRACE]|1992930|391|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_debug_hub_0_synth_1/pfm_dynamic_debug_hub_0.tcl|vivado_synth|1674035202297|END|pfm_dynamic_debug_hub_0_synth_1|",
+      "[OPTRACE]|1993059|328|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_plugin_firewall_0_synth_1/pfm_dynamic_plugin_firewall_0.tcl|vivado_synth|1674035183092|START|pfm_dynamic_plugin_firewall_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1993059|329|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_plugin_firewall_0_synth_1/pfm_dynamic_plugin_firewall_0.tcl|vivado_synth|1674035183093|START|Creating in-memory project|",
+      "[OPTRACE]|1993059|330|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_plugin_firewall_0_synth_1/pfm_dynamic_plugin_firewall_0.tcl|vivado_synth|1674035184315|END|Creating in-memory project|",
+      "[OPTRACE]|1993059|331|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_plugin_firewall_0_synth_1/pfm_dynamic_plugin_firewall_0.tcl|vivado_synth|1674035184315|START|Adding files|",
+      "[OPTRACE]|1993059|332|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_plugin_firewall_0_synth_1/pfm_dynamic_plugin_firewall_0.tcl|vivado_synth|1674035184406|END|Adding files|",
+      "[OPTRACE]|1993059|333|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_plugin_firewall_0_synth_1/pfm_dynamic_plugin_firewall_0.tcl|vivado_synth|1674035184406|START|Configure IP Cache|",
+      "[OPTRACE]|1993059|334|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_plugin_firewall_0_synth_1/pfm_dynamic_plugin_firewall_0.tcl|vivado_synth|1674035184408|END|Configure IP Cache|",
+      "[OPTRACE]|1993059|335|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_plugin_firewall_0_synth_1/pfm_dynamic_plugin_firewall_0.tcl|vivado_synth|1674035184408|START|synth_design|",
+      "[OPTRACE]|1993059|418|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_plugin_firewall_0_synth_1/pfm_dynamic_plugin_firewall_0.tcl|vivado_synth|1674035215744|END|synth_design|",
+      "[OPTRACE]|1993059|419|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_plugin_firewall_0_synth_1/pfm_dynamic_plugin_firewall_0.tcl|vivado_synth|1674035215744|START|Write IP Cache|",
+      "[OPTRACE]|1993059|428|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_plugin_firewall_0_synth_1/pfm_dynamic_plugin_firewall_0.tcl|vivado_synth|1674035217455|END|Write IP Cache|",
+      "[OPTRACE]|1993059|429|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_plugin_firewall_0_synth_1/pfm_dynamic_plugin_firewall_0.tcl|vivado_synth|1674035217455|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1993059|436|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_plugin_firewall_0_synth_1/pfm_dynamic_plugin_firewall_0.tcl|vivado_synth|1674035218351|END|write_checkpoint|",
+      "[OPTRACE]|1993059|437|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_plugin_firewall_0_synth_1/pfm_dynamic_plugin_firewall_0.tcl|vivado_synth|1674035218351|START|synth reports|REPORT",
+      "[OPTRACE]|1993059|438|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_plugin_firewall_0_synth_1/pfm_dynamic_plugin_firewall_0.tcl|vivado_synth|1674035218513|END|synth reports|",
+      "[OPTRACE]|1993059|439|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_plugin_firewall_0_synth_1/pfm_dynamic_plugin_firewall_0.tcl|vivado_synth|1674035219281|END|pfm_dynamic_plugin_firewall_0_synth_1|",
+      "[OPTRACE]|1993271|344|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_axil_0_synth_1/pfm_dynamic_psreset_gate_pr_axil_0.tcl|vivado_synth|1674035188767|START|pfm_dynamic_psreset_gate_pr_axil_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1993271|345|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_axil_0_synth_1/pfm_dynamic_psreset_gate_pr_axil_0.tcl|vivado_synth|1674035188768|START|Creating in-memory project|",
+      "[OPTRACE]|1993271|346|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_axil_0_synth_1/pfm_dynamic_psreset_gate_pr_axil_0.tcl|vivado_synth|1674035190035|END|Creating in-memory project|",
+      "[OPTRACE]|1993271|347|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_axil_0_synth_1/pfm_dynamic_psreset_gate_pr_axil_0.tcl|vivado_synth|1674035190035|START|Adding files|",
+      "[OPTRACE]|1993271|348|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_axil_0_synth_1/pfm_dynamic_psreset_gate_pr_axil_0.tcl|vivado_synth|1674035190092|END|Adding files|",
+      "[OPTRACE]|1993271|349|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_axil_0_synth_1/pfm_dynamic_psreset_gate_pr_axil_0.tcl|vivado_synth|1674035190093|START|Configure IP Cache|",
+      "[OPTRACE]|1993271|350|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_axil_0_synth_1/pfm_dynamic_psreset_gate_pr_axil_0.tcl|vivado_synth|1674035190094|END|Configure IP Cache|",
+      "[OPTRACE]|1993271|351|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_axil_0_synth_1/pfm_dynamic_psreset_gate_pr_axil_0.tcl|vivado_synth|1674035190094|START|synth_design|",
+      "[OPTRACE]|1993271|400|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_axil_0_synth_1/pfm_dynamic_psreset_gate_pr_axil_0.tcl|vivado_synth|1674035209690|END|synth_design|",
+      "[OPTRACE]|1993271|401|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_axil_0_synth_1/pfm_dynamic_psreset_gate_pr_axil_0.tcl|vivado_synth|1674035209690|START|Write IP Cache|",
+      "[OPTRACE]|1993271|402|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_axil_0_synth_1/pfm_dynamic_psreset_gate_pr_axil_0.tcl|vivado_synth|1674035210243|END|Write IP Cache|",
+      "[OPTRACE]|1993271|403|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_axil_0_synth_1/pfm_dynamic_psreset_gate_pr_axil_0.tcl|vivado_synth|1674035210243|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1993271|404|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_axil_0_synth_1/pfm_dynamic_psreset_gate_pr_axil_0.tcl|vivado_synth|1674035210437|END|write_checkpoint|",
+      "[OPTRACE]|1993271|405|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_axil_0_synth_1/pfm_dynamic_psreset_gate_pr_axil_0.tcl|vivado_synth|1674035210437|START|synth reports|REPORT",
+      "[OPTRACE]|1993271|406|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_axil_0_synth_1/pfm_dynamic_psreset_gate_pr_axil_0.tcl|vivado_synth|1674035210584|END|synth reports|",
+      "[OPTRACE]|1993271|407|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_axil_0_synth_1/pfm_dynamic_psreset_gate_pr_axil_0.tcl|vivado_synth|1674035210945|END|pfm_dynamic_psreset_gate_pr_axil_0_synth_1|",
+      "[OPTRACE]|1993573|362|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_memory_subsystem_0_synth_1/pfm_dynamic_memory_subsystem_0.tcl|vivado_synth|1674035195853|START|pfm_dynamic_memory_subsystem_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1993573|363|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_memory_subsystem_0_synth_1/pfm_dynamic_memory_subsystem_0.tcl|vivado_synth|1674035195855|START|Creating in-memory project|",
+      "[OPTRACE]|1993573|366|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_memory_subsystem_0_synth_1/pfm_dynamic_memory_subsystem_0.tcl|vivado_synth|1674035197076|END|Creating in-memory project|",
+      "[OPTRACE]|1993573|367|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_memory_subsystem_0_synth_1/pfm_dynamic_memory_subsystem_0.tcl|vivado_synth|1674035197076|START|Adding files|",
+      "[OPTRACE]|1993573|368|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_memory_subsystem_0_synth_1/pfm_dynamic_memory_subsystem_0.tcl|vivado_synth|1674035197234|END|Adding files|",
+      "[OPTRACE]|1993573|369|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_memory_subsystem_0_synth_1/pfm_dynamic_memory_subsystem_0.tcl|vivado_synth|1674035197234|START|Configure IP Cache|",
+      "[OPTRACE]|1993573|370|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_memory_subsystem_0_synth_1/pfm_dynamic_memory_subsystem_0.tcl|vivado_synth|1674035197891|END|Configure IP Cache|",
+      "[OPTRACE]|1993573|371|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_memory_subsystem_0_synth_1/pfm_dynamic_memory_subsystem_0.tcl|vivado_synth|1674035197892|START|synth_design|",
+      "[OPTRACE]|1993573|416|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_memory_subsystem_0_synth_1/pfm_dynamic_memory_subsystem_0.tcl|vivado_synth|1674035215179|END|synth_design|",
+      "[OPTRACE]|1993573|417|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_memory_subsystem_0_synth_1/pfm_dynamic_memory_subsystem_0.tcl|vivado_synth|1674035215179|START|Write IP Cache|",
+      "[OPTRACE]|1993573|420|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_memory_subsystem_0_synth_1/pfm_dynamic_memory_subsystem_0.tcl|vivado_synth|1674035216053|END|Write IP Cache|",
+      "[OPTRACE]|1993573|421|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_memory_subsystem_0_synth_1/pfm_dynamic_memory_subsystem_0.tcl|vivado_synth|1674035216054|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1993573|422|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_memory_subsystem_0_synth_1/pfm_dynamic_memory_subsystem_0.tcl|vivado_synth|1674035216330|END|write_checkpoint|",
+      "[OPTRACE]|1993573|423|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_memory_subsystem_0_synth_1/pfm_dynamic_memory_subsystem_0.tcl|vivado_synth|1674035216330|START|synth reports|REPORT",
+      "[OPTRACE]|1993573|424|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_memory_subsystem_0_synth_1/pfm_dynamic_memory_subsystem_0.tcl|vivado_synth|1674035216485|END|synth reports|",
+      "[OPTRACE]|1993573|427|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_memory_subsystem_0_synth_1/pfm_dynamic_memory_subsystem_0.tcl|vivado_synth|1674035216897|END|pfm_dynamic_memory_subsystem_0_synth_1|",
+      "[OPTRACE]|1993635|375|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_kernel_0_synth_1/pfm_dynamic_psreset_gate_pr_kernel_0.tcl|vivado_synth|1674035198699|START|pfm_dynamic_psreset_gate_pr_kernel_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1993635|376|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_kernel_0_synth_1/pfm_dynamic_psreset_gate_pr_kernel_0.tcl|vivado_synth|1674035198700|START|Creating in-memory project|",
+      "[OPTRACE]|1993635|378|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_kernel_0_synth_1/pfm_dynamic_psreset_gate_pr_kernel_0.tcl|vivado_synth|1674035199902|END|Creating in-memory project|",
+      "[OPTRACE]|1993635|379|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_kernel_0_synth_1/pfm_dynamic_psreset_gate_pr_kernel_0.tcl|vivado_synth|1674035199902|START|Adding files|",
+      "[OPTRACE]|1993635|380|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_kernel_0_synth_1/pfm_dynamic_psreset_gate_pr_kernel_0.tcl|vivado_synth|1674035199961|END|Adding files|",
+      "[OPTRACE]|1993635|381|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_kernel_0_synth_1/pfm_dynamic_psreset_gate_pr_kernel_0.tcl|vivado_synth|1674035199961|START|Configure IP Cache|",
+      "[OPTRACE]|1993635|382|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_kernel_0_synth_1/pfm_dynamic_psreset_gate_pr_kernel_0.tcl|vivado_synth|1674035199963|END|Configure IP Cache|",
+      "[OPTRACE]|1993635|383|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_kernel_0_synth_1/pfm_dynamic_psreset_gate_pr_kernel_0.tcl|vivado_synth|1674035199963|START|synth_design|",
+      "[OPTRACE]|1993635|440|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_kernel_0_synth_1/pfm_dynamic_psreset_gate_pr_kernel_0.tcl|vivado_synth|1674035219648|END|synth_design|",
+      "[OPTRACE]|1993635|441|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_kernel_0_synth_1/pfm_dynamic_psreset_gate_pr_kernel_0.tcl|vivado_synth|1674035219648|START|Write IP Cache|",
+      "[OPTRACE]|1993635|444|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_kernel_0_synth_1/pfm_dynamic_psreset_gate_pr_kernel_0.tcl|vivado_synth|1674035220218|END|Write IP Cache|",
+      "[OPTRACE]|1993635|445|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_kernel_0_synth_1/pfm_dynamic_psreset_gate_pr_kernel_0.tcl|vivado_synth|1674035220219|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1993635|446|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_kernel_0_synth_1/pfm_dynamic_psreset_gate_pr_kernel_0.tcl|vivado_synth|1674035220385|END|write_checkpoint|",
+      "[OPTRACE]|1993635|447|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_kernel_0_synth_1/pfm_dynamic_psreset_gate_pr_kernel_0.tcl|vivado_synth|1674035220385|START|synth reports|REPORT",
+      "[OPTRACE]|1993635|448|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_kernel_0_synth_1/pfm_dynamic_psreset_gate_pr_kernel_0.tcl|vivado_synth|1674035220541|END|synth reports|",
+      "[OPTRACE]|1993635|449|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_kernel_0_synth_1/pfm_dynamic_psreset_gate_pr_kernel_0.tcl|vivado_synth|1674035220919|END|pfm_dynamic_psreset_gate_pr_kernel_0_synth_1|",
+      "[OPTRACE]|1993907|392|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_shell_ddr_0_synth_1/pfm_dynamic_psreset_gate_pr_shell_ddr_0.tcl|vivado_synth|1674035203643|START|pfm_dynamic_psreset_gate_pr_shell_ddr_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1993907|393|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_shell_ddr_0_synth_1/pfm_dynamic_psreset_gate_pr_shell_ddr_0.tcl|vivado_synth|1674035203645|START|Creating in-memory project|",
+      "[OPTRACE]|1993907|394|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_shell_ddr_0_synth_1/pfm_dynamic_psreset_gate_pr_shell_ddr_0.tcl|vivado_synth|1674035204861|END|Creating in-memory project|",
+      "[OPTRACE]|1993907|395|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_shell_ddr_0_synth_1/pfm_dynamic_psreset_gate_pr_shell_ddr_0.tcl|vivado_synth|1674035204862|START|Adding files|",
+      "[OPTRACE]|1993907|396|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_shell_ddr_0_synth_1/pfm_dynamic_psreset_gate_pr_shell_ddr_0.tcl|vivado_synth|1674035204919|END|Adding files|",
+      "[OPTRACE]|1993907|397|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_shell_ddr_0_synth_1/pfm_dynamic_psreset_gate_pr_shell_ddr_0.tcl|vivado_synth|1674035204919|START|Configure IP Cache|",
+      "[OPTRACE]|1993907|398|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_shell_ddr_0_synth_1/pfm_dynamic_psreset_gate_pr_shell_ddr_0.tcl|vivado_synth|1674035204921|END|Configure IP Cache|",
+      "[OPTRACE]|1993907|399|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_shell_ddr_0_synth_1/pfm_dynamic_psreset_gate_pr_shell_ddr_0.tcl|vivado_synth|1674035204921|START|synth_design|",
+      "[OPTRACE]|1993907|456|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_shell_ddr_0_synth_1/pfm_dynamic_psreset_gate_pr_shell_ddr_0.tcl|vivado_synth|1674035224747|END|synth_design|",
+      "[OPTRACE]|1993907|457|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_shell_ddr_0_synth_1/pfm_dynamic_psreset_gate_pr_shell_ddr_0.tcl|vivado_synth|1674035224747|START|Write IP Cache|",
+      "[OPTRACE]|1993907|458|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_shell_ddr_0_synth_1/pfm_dynamic_psreset_gate_pr_shell_ddr_0.tcl|vivado_synth|1674035225300|END|Write IP Cache|",
+      "[OPTRACE]|1993907|459|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_shell_ddr_0_synth_1/pfm_dynamic_psreset_gate_pr_shell_ddr_0.tcl|vivado_synth|1674035225300|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1993907|460|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_shell_ddr_0_synth_1/pfm_dynamic_psreset_gate_pr_shell_ddr_0.tcl|vivado_synth|1674035225468|END|write_checkpoint|",
+      "[OPTRACE]|1993907|461|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_shell_ddr_0_synth_1/pfm_dynamic_psreset_gate_pr_shell_ddr_0.tcl|vivado_synth|1674035225469|START|synth reports|REPORT",
+      "[OPTRACE]|1993907|462|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_shell_ddr_0_synth_1/pfm_dynamic_psreset_gate_pr_shell_ddr_0.tcl|vivado_synth|1674035225622|END|synth reports|",
+      "[OPTRACE]|1993907|463|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_shell_ddr_0_synth_1/pfm_dynamic_psreset_gate_pr_shell_ddr_0.tcl|vivado_synth|1674035225985|END|pfm_dynamic_psreset_gate_pr_shell_ddr_0_synth_1|",
+      "[OPTRACE]|1994151|408|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_softhub_0_synth_1/pfm_dynamic_psreset_gate_pr_softhub_0.tcl|vivado_synth|1674035211312|START|pfm_dynamic_psreset_gate_pr_softhub_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1994151|409|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_softhub_0_synth_1/pfm_dynamic_psreset_gate_pr_softhub_0.tcl|vivado_synth|1674035211313|START|Creating in-memory project|",
+      "[OPTRACE]|1994151|410|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_softhub_0_synth_1/pfm_dynamic_psreset_gate_pr_softhub_0.tcl|vivado_synth|1674035212592|END|Creating in-memory project|",
+      "[OPTRACE]|1994151|411|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_softhub_0_synth_1/pfm_dynamic_psreset_gate_pr_softhub_0.tcl|vivado_synth|1674035212592|START|Adding files|",
+      "[OPTRACE]|1994151|412|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_softhub_0_synth_1/pfm_dynamic_psreset_gate_pr_softhub_0.tcl|vivado_synth|1674035212651|END|Adding files|",
+      "[OPTRACE]|1994151|413|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_softhub_0_synth_1/pfm_dynamic_psreset_gate_pr_softhub_0.tcl|vivado_synth|1674035212652|START|Configure IP Cache|",
+      "[OPTRACE]|1994151|414|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_softhub_0_synth_1/pfm_dynamic_psreset_gate_pr_softhub_0.tcl|vivado_synth|1674035212653|END|Configure IP Cache|",
+      "[OPTRACE]|1994151|415|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_softhub_0_synth_1/pfm_dynamic_psreset_gate_pr_softhub_0.tcl|vivado_synth|1674035212653|START|synth_design|",
+      "[OPTRACE]|1994151|472|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_softhub_0_synth_1/pfm_dynamic_psreset_gate_pr_softhub_0.tcl|vivado_synth|1674035232333|END|synth_design|",
+      "[OPTRACE]|1994151|473|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_softhub_0_synth_1/pfm_dynamic_psreset_gate_pr_softhub_0.tcl|vivado_synth|1674035232334|START|Write IP Cache|",
+      "[OPTRACE]|1994151|474|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_softhub_0_synth_1/pfm_dynamic_psreset_gate_pr_softhub_0.tcl|vivado_synth|1674035232901|END|Write IP Cache|",
+      "[OPTRACE]|1994151|475|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_softhub_0_synth_1/pfm_dynamic_psreset_gate_pr_softhub_0.tcl|vivado_synth|1674035232902|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1994151|476|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_softhub_0_synth_1/pfm_dynamic_psreset_gate_pr_softhub_0.tcl|vivado_synth|1674035233062|END|write_checkpoint|",
+      "[OPTRACE]|1994151|477|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_softhub_0_synth_1/pfm_dynamic_psreset_gate_pr_softhub_0.tcl|vivado_synth|1674035233062|START|synth reports|REPORT",
+      "[OPTRACE]|1994151|478|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_softhub_0_synth_1/pfm_dynamic_psreset_gate_pr_softhub_0.tcl|vivado_synth|1674035233209|END|synth reports|",
+      "[OPTRACE]|1994151|479|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_psreset_gate_pr_softhub_0_synth_1/pfm_dynamic_psreset_gate_pr_softhub_0.tcl|vivado_synth|1674035233599|END|pfm_dynamic_psreset_gate_pr_softhub_0_synth_1|",
+      "[OPTRACE]|1994475|425|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_firewall_reg_0_synth_1/pfm_dynamic_shell_ddr_firewall_reg_0.tcl|vivado_synth|1674035216552|START|pfm_dynamic_shell_ddr_firewall_reg_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1994475|426|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_firewall_reg_0_synth_1/pfm_dynamic_shell_ddr_firewall_reg_0.tcl|vivado_synth|1674035216554|START|Creating in-memory project|",
+      "[OPTRACE]|1994475|430|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_firewall_reg_0_synth_1/pfm_dynamic_shell_ddr_firewall_reg_0.tcl|vivado_synth|1674035217784|END|Creating in-memory project|",
+      "[OPTRACE]|1994475|431|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_firewall_reg_0_synth_1/pfm_dynamic_shell_ddr_firewall_reg_0.tcl|vivado_synth|1674035217784|START|Adding files|",
+      "[OPTRACE]|1994475|432|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_firewall_reg_0_synth_1/pfm_dynamic_shell_ddr_firewall_reg_0.tcl|vivado_synth|1674035217873|END|Adding files|",
+      "[OPTRACE]|1994475|433|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_firewall_reg_0_synth_1/pfm_dynamic_shell_ddr_firewall_reg_0.tcl|vivado_synth|1674035217874|START|Configure IP Cache|",
+      "[OPTRACE]|1994475|434|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_firewall_reg_0_synth_1/pfm_dynamic_shell_ddr_firewall_reg_0.tcl|vivado_synth|1674035217876|END|Configure IP Cache|",
+      "[OPTRACE]|1994475|435|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_firewall_reg_0_synth_1/pfm_dynamic_shell_ddr_firewall_reg_0.tcl|vivado_synth|1674035217876|START|synth_design|",
+      "[OPTRACE]|1994475|500|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_firewall_reg_0_synth_1/pfm_dynamic_shell_ddr_firewall_reg_0.tcl|vivado_synth|1674035239950|END|synth_design|",
+      "[OPTRACE]|1994475|501|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_firewall_reg_0_synth_1/pfm_dynamic_shell_ddr_firewall_reg_0.tcl|vivado_synth|1674035239950|START|Write IP Cache|",
+      "[OPTRACE]|1994475|506|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_firewall_reg_0_synth_1/pfm_dynamic_shell_ddr_firewall_reg_0.tcl|vivado_synth|1674035241079|END|Write IP Cache|",
+      "[OPTRACE]|1994475|507|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_firewall_reg_0_synth_1/pfm_dynamic_shell_ddr_firewall_reg_0.tcl|vivado_synth|1674035241080|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1994475|508|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_firewall_reg_0_synth_1/pfm_dynamic_shell_ddr_firewall_reg_0.tcl|vivado_synth|1674035241655|END|write_checkpoint|",
+      "[OPTRACE]|1994475|509|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_firewall_reg_0_synth_1/pfm_dynamic_shell_ddr_firewall_reg_0.tcl|vivado_synth|1674035241655|START|synth reports|REPORT",
+      "[OPTRACE]|1994475|510|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_firewall_reg_0_synth_1/pfm_dynamic_shell_ddr_firewall_reg_0.tcl|vivado_synth|1674035241819|END|synth reports|",
+      "[OPTRACE]|1994475|511|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_shell_ddr_firewall_reg_0_synth_1/pfm_dynamic_shell_ddr_firewall_reg_0.tcl|vivado_synth|1674035242351|END|pfm_dynamic_shell_ddr_firewall_reg_0_synth_1|",
+      "[OPTRACE]|1994622|442|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_0_synth_1/pfm_dynamic_xbar_0.tcl|vivado_synth|1674035220071|START|pfm_dynamic_xbar_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1994622|443|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_0_synth_1/pfm_dynamic_xbar_0.tcl|vivado_synth|1674035220072|START|Creating in-memory project|",
+      "[OPTRACE]|1994622|450|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_0_synth_1/pfm_dynamic_xbar_0.tcl|vivado_synth|1674035221274|END|Creating in-memory project|",
+      "[OPTRACE]|1994622|451|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_0_synth_1/pfm_dynamic_xbar_0.tcl|vivado_synth|1674035221274|START|Adding files|",
+      "[OPTRACE]|1994622|452|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_0_synth_1/pfm_dynamic_xbar_0.tcl|vivado_synth|1674035221667|END|Adding files|",
+      "[OPTRACE]|1994622|453|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_0_synth_1/pfm_dynamic_xbar_0.tcl|vivado_synth|1674035221667|START|Configure IP Cache|",
+      "[OPTRACE]|1994622|454|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_0_synth_1/pfm_dynamic_xbar_0.tcl|vivado_synth|1674035221714|END|Configure IP Cache|",
+      "[OPTRACE]|1994622|455|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_0_synth_1/pfm_dynamic_xbar_0.tcl|vivado_synth|1674035221714|START|synth_design|",
+      "[OPTRACE]|1994622|520|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_0_synth_1/pfm_dynamic_xbar_0.tcl|vivado_synth|1674035246981|END|synth_design|",
+      "[OPTRACE]|1994622|521|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_0_synth_1/pfm_dynamic_xbar_0.tcl|vivado_synth|1674035246981|START|Write IP Cache|",
+      "[OPTRACE]|1994622|522|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_0_synth_1/pfm_dynamic_xbar_0.tcl|vivado_synth|1674035247782|END|Write IP Cache|",
+      "[OPTRACE]|1994622|523|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_0_synth_1/pfm_dynamic_xbar_0.tcl|vivado_synth|1674035247783|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1994622|524|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_0_synth_1/pfm_dynamic_xbar_0.tcl|vivado_synth|1674035248101|END|write_checkpoint|",
+      "[OPTRACE]|1994622|525|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_0_synth_1/pfm_dynamic_xbar_0.tcl|vivado_synth|1674035248101|START|synth reports|REPORT",
+      "[OPTRACE]|1994622|526|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_0_synth_1/pfm_dynamic_xbar_0.tcl|vivado_synth|1674035248259|END|synth reports|",
+      "[OPTRACE]|1994622|527|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_0_synth_1/pfm_dynamic_xbar_0.tcl|vivado_synth|1674035248711|END|pfm_dynamic_xbar_0_synth_1|",
+      "[OPTRACE]|1995014|464|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_pkt_fwd_0_synth_1/pfm_dynamic_pkt_fwd_0.tcl|vivado_synth|1674035228211|START|pfm_dynamic_pkt_fwd_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1995014|465|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_pkt_fwd_0_synth_1/pfm_dynamic_pkt_fwd_0.tcl|vivado_synth|1674035228212|START|Creating in-memory project|",
+      "[OPTRACE]|1995014|466|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_pkt_fwd_0_synth_1/pfm_dynamic_pkt_fwd_0.tcl|vivado_synth|1674035229435|END|Creating in-memory project|",
+      "[OPTRACE]|1995014|467|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_pkt_fwd_0_synth_1/pfm_dynamic_pkt_fwd_0.tcl|vivado_synth|1674035229436|START|Adding files|",
+      "[OPTRACE]|1995014|468|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_pkt_fwd_0_synth_1/pfm_dynamic_pkt_fwd_0.tcl|vivado_synth|1674035229586|END|Adding files|",
+      "[OPTRACE]|1995014|469|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_pkt_fwd_0_synth_1/pfm_dynamic_pkt_fwd_0.tcl|vivado_synth|1674035229587|START|Configure IP Cache|",
+      "[OPTRACE]|1995014|470|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_pkt_fwd_0_synth_1/pfm_dynamic_pkt_fwd_0.tcl|vivado_synth|1674035229588|END|Configure IP Cache|",
+      "[OPTRACE]|1995014|471|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_pkt_fwd_0_synth_1/pfm_dynamic_pkt_fwd_0.tcl|vivado_synth|1674035229589|START|synth_design|",
+      "[OPTRACE]|1995014|632|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_pkt_fwd_0_synth_1/pfm_dynamic_pkt_fwd_0.tcl|vivado_synth|1674036657197|END|synth_design|",
+      "[OPTRACE]|1995014|633|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_pkt_fwd_0_synth_1/pfm_dynamic_pkt_fwd_0.tcl|vivado_synth|1674036657197|START|Write IP Cache|",
+      "[OPTRACE]|1995014|634|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_pkt_fwd_0_synth_1/pfm_dynamic_pkt_fwd_0.tcl|vivado_synth|1674036709751|END|Write IP Cache|",
+      "[OPTRACE]|1995014|635|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_pkt_fwd_0_synth_1/pfm_dynamic_pkt_fwd_0.tcl|vivado_synth|1674036709761|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1995014|636|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_pkt_fwd_0_synth_1/pfm_dynamic_pkt_fwd_0.tcl|vivado_synth|1674036728508|END|write_checkpoint|",
+      "[OPTRACE]|1995014|637|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_pkt_fwd_0_synth_1/pfm_dynamic_pkt_fwd_0.tcl|vivado_synth|1674036728508|START|synth reports|REPORT",
+      "[OPTRACE]|1995014|638|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_pkt_fwd_0_synth_1/pfm_dynamic_pkt_fwd_0.tcl|vivado_synth|1674036729014|END|synth reports|",
+      "[OPTRACE]|1995014|639|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_pkt_fwd_0_synth_1/pfm_dynamic_pkt_fwd_0.tcl|vivado_synth|1674036762393|END|pfm_dynamic_pkt_fwd_0_synth_1|",
+      "[OPTRACE]|1995274|480|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_6_synth_1/pfm_dynamic_auto_cc_6.tcl|vivado_synth|1674035234570|START|pfm_dynamic_auto_cc_6_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1995274|481|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_6_synth_1/pfm_dynamic_auto_cc_6.tcl|vivado_synth|1674035234572|START|Creating in-memory project|",
+      "[OPTRACE]|1995274|482|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_6_synth_1/pfm_dynamic_auto_cc_6.tcl|vivado_synth|1674035235793|END|Creating in-memory project|",
+      "[OPTRACE]|1995274|483|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_6_synth_1/pfm_dynamic_auto_cc_6.tcl|vivado_synth|1674035235793|START|Adding files|",
+      "[OPTRACE]|1995274|484|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_6_synth_1/pfm_dynamic_auto_cc_6.tcl|vivado_synth|1674035235879|END|Adding files|",
+      "[OPTRACE]|1995274|485|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_6_synth_1/pfm_dynamic_auto_cc_6.tcl|vivado_synth|1674035235880|START|Configure IP Cache|",
+      "[OPTRACE]|1995274|486|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_6_synth_1/pfm_dynamic_auto_cc_6.tcl|vivado_synth|1674035235912|END|Configure IP Cache|",
+      "[OPTRACE]|1995274|487|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_6_synth_1/pfm_dynamic_auto_cc_6.tcl|vivado_synth|1674035235913|START|synth_design|",
+      "[OPTRACE]|1995274|536|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_6_synth_1/pfm_dynamic_auto_cc_6.tcl|vivado_synth|1674035259302|END|synth_design|",
+      "[OPTRACE]|1995274|537|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_6_synth_1/pfm_dynamic_auto_cc_6.tcl|vivado_synth|1674035259303|START|Write IP Cache|",
+      "[OPTRACE]|1995274|540|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_6_synth_1/pfm_dynamic_auto_cc_6.tcl|vivado_synth|1674035260465|END|Write IP Cache|",
+      "[OPTRACE]|1995274|541|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_6_synth_1/pfm_dynamic_auto_cc_6.tcl|vivado_synth|1674035260466|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1995274|542|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_6_synth_1/pfm_dynamic_auto_cc_6.tcl|vivado_synth|1674035260714|END|write_checkpoint|",
+      "[OPTRACE]|1995274|543|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_6_synth_1/pfm_dynamic_auto_cc_6.tcl|vivado_synth|1674035260714|START|synth reports|REPORT",
+      "[OPTRACE]|1995274|544|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_6_synth_1/pfm_dynamic_auto_cc_6.tcl|vivado_synth|1674035260912|END|synth reports|",
+      "[OPTRACE]|1995274|545|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_6_synth_1/pfm_dynamic_auto_cc_6.tcl|vivado_synth|1674035261357|END|pfm_dynamic_auto_cc_6_synth_1|",
+      "[OPTRACE]|1995375|488|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_7_synth_1/pfm_dynamic_auto_cc_7.tcl|vivado_synth|1674035236925|START|pfm_dynamic_auto_cc_7_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1995375|489|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_7_synth_1/pfm_dynamic_auto_cc_7.tcl|vivado_synth|1674035236926|START|Creating in-memory project|",
+      "[OPTRACE]|1995375|490|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_7_synth_1/pfm_dynamic_auto_cc_7.tcl|vivado_synth|1674035238236|END|Creating in-memory project|",
+      "[OPTRACE]|1995375|491|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_7_synth_1/pfm_dynamic_auto_cc_7.tcl|vivado_synth|1674035238236|START|Adding files|",
+      "[OPTRACE]|1995375|492|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_7_synth_1/pfm_dynamic_auto_cc_7.tcl|vivado_synth|1674035238321|END|Adding files|",
+      "[OPTRACE]|1995375|493|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_7_synth_1/pfm_dynamic_auto_cc_7.tcl|vivado_synth|1674035238321|START|Configure IP Cache|",
+      "[OPTRACE]|1995375|494|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_7_synth_1/pfm_dynamic_auto_cc_7.tcl|vivado_synth|1674035238353|END|Configure IP Cache|",
+      "[OPTRACE]|1995375|495|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_7_synth_1/pfm_dynamic_auto_cc_7.tcl|vivado_synth|1674035238353|START|synth_design|",
+      "[OPTRACE]|1995375|552|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_7_synth_1/pfm_dynamic_auto_cc_7.tcl|vivado_synth|1674035261828|END|synth_design|",
+      "[OPTRACE]|1995375|553|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_7_synth_1/pfm_dynamic_auto_cc_7.tcl|vivado_synth|1674035261828|START|Write IP Cache|",
+      "[OPTRACE]|1995375|554|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_7_synth_1/pfm_dynamic_auto_cc_7.tcl|vivado_synth|1674035262451|END|Write IP Cache|",
+      "[OPTRACE]|1995375|555|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_7_synth_1/pfm_dynamic_auto_cc_7.tcl|vivado_synth|1674035262452|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1995375|556|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_7_synth_1/pfm_dynamic_auto_cc_7.tcl|vivado_synth|1674035262673|END|write_checkpoint|",
+      "[OPTRACE]|1995375|557|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_7_synth_1/pfm_dynamic_auto_cc_7.tcl|vivado_synth|1674035262673|START|synth reports|REPORT",
+      "[OPTRACE]|1995375|558|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_7_synth_1/pfm_dynamic_auto_cc_7.tcl|vivado_synth|1674035262824|END|synth reports|",
+      "[OPTRACE]|1995375|559|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_7_synth_1/pfm_dynamic_auto_cc_7.tcl|vivado_synth|1674035263216|END|pfm_dynamic_auto_cc_7_synth_1|",
+      "[OPTRACE]|1995461|496|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_1_synth_1/pfm_dynamic_xbar_1.tcl|vivado_synth|1674035238443|START|pfm_dynamic_xbar_1_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1995461|497|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_1_synth_1/pfm_dynamic_xbar_1.tcl|vivado_synth|1674035238444|START|Creating in-memory project|",
+      "[OPTRACE]|1995461|498|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_1_synth_1/pfm_dynamic_xbar_1.tcl|vivado_synth|1674035239661|END|Creating in-memory project|",
+      "[OPTRACE]|1995461|499|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_1_synth_1/pfm_dynamic_xbar_1.tcl|vivado_synth|1674035239661|START|Adding files|",
+      "[OPTRACE]|1995461|502|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_1_synth_1/pfm_dynamic_xbar_1.tcl|vivado_synth|1674035240031|END|Adding files|",
+      "[OPTRACE]|1995461|503|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_1_synth_1/pfm_dynamic_xbar_1.tcl|vivado_synth|1674035240032|START|Configure IP Cache|",
+      "[OPTRACE]|1995461|504|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_1_synth_1/pfm_dynamic_xbar_1.tcl|vivado_synth|1674035240086|END|Configure IP Cache|",
+      "[OPTRACE]|1995461|505|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_1_synth_1/pfm_dynamic_xbar_1.tcl|vivado_synth|1674035240087|START|synth_design|",
+      "[OPTRACE]|1995461|560|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_1_synth_1/pfm_dynamic_xbar_1.tcl|vivado_synth|1674035263612|END|synth_design|",
+      "[OPTRACE]|1995461|561|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_1_synth_1/pfm_dynamic_xbar_1.tcl|vivado_synth|1674035263612|START|Write IP Cache|",
+      "[OPTRACE]|1995461|562|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_1_synth_1/pfm_dynamic_xbar_1.tcl|vivado_synth|1674035264234|END|Write IP Cache|",
+      "[OPTRACE]|1995461|563|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_1_synth_1/pfm_dynamic_xbar_1.tcl|vivado_synth|1674035264235|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1995461|564|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_1_synth_1/pfm_dynamic_xbar_1.tcl|vivado_synth|1674035264448|END|write_checkpoint|",
+      "[OPTRACE]|1995461|565|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_1_synth_1/pfm_dynamic_xbar_1.tcl|vivado_synth|1674035264448|START|synth reports|REPORT",
+      "[OPTRACE]|1995461|566|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_1_synth_1/pfm_dynamic_xbar_1.tcl|vivado_synth|1674035264598|END|synth reports|",
+      "[OPTRACE]|1995461|567|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_xbar_1_synth_1/pfm_dynamic_xbar_1.tcl|vivado_synth|1674035264988|END|pfm_dynamic_xbar_1_synth_1|",
+      "[OPTRACE]|1995692|512|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_1_synth_1/pfm_dynamic_auto_cc_1.tcl|vivado_synth|1674035243746|START|pfm_dynamic_auto_cc_1_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1995692|513|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_1_synth_1/pfm_dynamic_auto_cc_1.tcl|vivado_synth|1674035243747|START|Creating in-memory project|",
+      "[OPTRACE]|1995692|514|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_1_synth_1/pfm_dynamic_auto_cc_1.tcl|vivado_synth|1674035244973|END|Creating in-memory project|",
+      "[OPTRACE]|1995692|515|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_1_synth_1/pfm_dynamic_auto_cc_1.tcl|vivado_synth|1674035244973|START|Adding files|",
+      "[OPTRACE]|1995692|516|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_1_synth_1/pfm_dynamic_auto_cc_1.tcl|vivado_synth|1674035245059|END|Adding files|",
+      "[OPTRACE]|1995692|517|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_1_synth_1/pfm_dynamic_auto_cc_1.tcl|vivado_synth|1674035245059|START|Configure IP Cache|",
+      "[OPTRACE]|1995692|518|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_1_synth_1/pfm_dynamic_auto_cc_1.tcl|vivado_synth|1674035245091|END|Configure IP Cache|",
+      "[OPTRACE]|1995692|519|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_1_synth_1/pfm_dynamic_auto_cc_1.tcl|vivado_synth|1674035245091|START|synth_design|",
+      "[OPTRACE]|1995692|568|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_1_synth_1/pfm_dynamic_auto_cc_1.tcl|vivado_synth|1674035268656|END|synth_design|",
+      "[OPTRACE]|1995692|569|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_1_synth_1/pfm_dynamic_auto_cc_1.tcl|vivado_synth|1674035268656|START|Write IP Cache|",
+      "[OPTRACE]|1995692|570|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_1_synth_1/pfm_dynamic_auto_cc_1.tcl|vivado_synth|1674035269277|END|Write IP Cache|",
+      "[OPTRACE]|1995692|571|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_1_synth_1/pfm_dynamic_auto_cc_1.tcl|vivado_synth|1674035269277|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1995692|572|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_1_synth_1/pfm_dynamic_auto_cc_1.tcl|vivado_synth|1674035269488|END|write_checkpoint|",
+      "[OPTRACE]|1995692|573|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_1_synth_1/pfm_dynamic_auto_cc_1.tcl|vivado_synth|1674035269489|START|synth reports|REPORT",
+      "[OPTRACE]|1995692|574|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_1_synth_1/pfm_dynamic_auto_cc_1.tcl|vivado_synth|1674035269644|END|synth reports|",
+      "[OPTRACE]|1995692|575|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_1_synth_1/pfm_dynamic_auto_cc_1.tcl|vivado_synth|1674035270054|END|pfm_dynamic_auto_cc_1_synth_1|",
+      "[OPTRACE]|1996035|528|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_0_synth_1/pfm_dynamic_auto_cc_0.tcl|vivado_synth|1674035250847|START|pfm_dynamic_auto_cc_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1996035|529|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_0_synth_1/pfm_dynamic_auto_cc_0.tcl|vivado_synth|1674035250849|START|Creating in-memory project|",
+      "[OPTRACE]|1996035|530|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_0_synth_1/pfm_dynamic_auto_cc_0.tcl|vivado_synth|1674035252096|END|Creating in-memory project|",
+      "[OPTRACE]|1996035|531|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_0_synth_1/pfm_dynamic_auto_cc_0.tcl|vivado_synth|1674035252097|START|Adding files|",
+      "[OPTRACE]|1996035|532|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_0_synth_1/pfm_dynamic_auto_cc_0.tcl|vivado_synth|1674035252182|END|Adding files|",
+      "[OPTRACE]|1996035|533|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_0_synth_1/pfm_dynamic_auto_cc_0.tcl|vivado_synth|1674035252183|START|Configure IP Cache|",
+      "[OPTRACE]|1996035|534|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_0_synth_1/pfm_dynamic_auto_cc_0.tcl|vivado_synth|1674035252213|END|Configure IP Cache|",
+      "[OPTRACE]|1996035|535|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_0_synth_1/pfm_dynamic_auto_cc_0.tcl|vivado_synth|1674035252214|START|synth_design|",
+      "[OPTRACE]|1996035|576|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_0_synth_1/pfm_dynamic_auto_cc_0.tcl|vivado_synth|1674035275962|END|synth_design|",
+      "[OPTRACE]|1996035|577|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_0_synth_1/pfm_dynamic_auto_cc_0.tcl|vivado_synth|1674035275962|START|Write IP Cache|",
+      "[OPTRACE]|1996035|578|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_0_synth_1/pfm_dynamic_auto_cc_0.tcl|vivado_synth|1674035276625|END|Write IP Cache|",
+      "[OPTRACE]|1996035|579|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_0_synth_1/pfm_dynamic_auto_cc_0.tcl|vivado_synth|1674035276626|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1996035|580|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_0_synth_1/pfm_dynamic_auto_cc_0.tcl|vivado_synth|1674035276852|END|write_checkpoint|",
+      "[OPTRACE]|1996035|581|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_0_synth_1/pfm_dynamic_auto_cc_0.tcl|vivado_synth|1674035276852|START|synth reports|REPORT",
+      "[OPTRACE]|1996035|582|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_0_synth_1/pfm_dynamic_auto_cc_0.tcl|vivado_synth|1674035277009|END|synth reports|",
+      "[OPTRACE]|1996035|583|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_0_synth_1/pfm_dynamic_auto_cc_0.tcl|vivado_synth|1674035277413|END|pfm_dynamic_auto_cc_0_synth_1|",
+      "[OPTRACE]|1996397|538|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_m01_regslice_0_synth_1/pfm_dynamic_m01_regslice_0.tcl|vivado_synth|1674035260109|START|pfm_dynamic_m01_regslice_0_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1996397|539|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_m01_regslice_0_synth_1/pfm_dynamic_m01_regslice_0.tcl|vivado_synth|1674035260110|START|Creating in-memory project|",
+      "[OPTRACE]|1996397|546|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_m01_regslice_0_synth_1/pfm_dynamic_m01_regslice_0.tcl|vivado_synth|1674035261401|END|Creating in-memory project|",
+      "[OPTRACE]|1996397|547|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_m01_regslice_0_synth_1/pfm_dynamic_m01_regslice_0.tcl|vivado_synth|1674035261401|START|Adding files|",
+      "[OPTRACE]|1996397|548|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_m01_regslice_0_synth_1/pfm_dynamic_m01_regslice_0.tcl|vivado_synth|1674035261489|END|Adding files|",
+      "[OPTRACE]|1996397|549|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_m01_regslice_0_synth_1/pfm_dynamic_m01_regslice_0.tcl|vivado_synth|1674035261489|START|Configure IP Cache|",
+      "[OPTRACE]|1996397|550|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_m01_regslice_0_synth_1/pfm_dynamic_m01_regslice_0.tcl|vivado_synth|1674035261491|END|Configure IP Cache|",
+      "[OPTRACE]|1996397|551|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_m01_regslice_0_synth_1/pfm_dynamic_m01_regslice_0.tcl|vivado_synth|1674035261491|START|synth_design|",
+      "[OPTRACE]|1996397|590|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_m01_regslice_0_synth_1/pfm_dynamic_m01_regslice_0.tcl|vivado_synth|1674035281116|END|synth_design|",
+      "[OPTRACE]|1996397|591|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_m01_regslice_0_synth_1/pfm_dynamic_m01_regslice_0.tcl|vivado_synth|1674035281116|START|Write IP Cache|",
+      "[OPTRACE]|1996397|592|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_m01_regslice_0_synth_1/pfm_dynamic_m01_regslice_0.tcl|vivado_synth|1674035281693|END|Write IP Cache|",
+      "[OPTRACE]|1996397|593|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_m01_regslice_0_synth_1/pfm_dynamic_m01_regslice_0.tcl|vivado_synth|1674035281693|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|1996397|600|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_m01_regslice_0_synth_1/pfm_dynamic_m01_regslice_0.tcl|vivado_synth|1674035281880|END|write_checkpoint|",
+      "[OPTRACE]|1996397|601|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_m01_regslice_0_synth_1/pfm_dynamic_m01_regslice_0.tcl|vivado_synth|1674035281881|START|synth reports|REPORT",
+      "[OPTRACE]|1996397|602|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_m01_regslice_0_synth_1/pfm_dynamic_m01_regslice_0.tcl|vivado_synth|1674035282038|END|synth reports|",
+      "[OPTRACE]|1996397|615|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_m01_regslice_0_synth_1/pfm_dynamic_m01_regslice_0.tcl|vivado_synth|1674035282421|END|pfm_dynamic_m01_regslice_0_synth_1|",
+      "[OPTRACE]|1997259|584|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_3_synth_1/pfm_dynamic_auto_cc_3.tcl|vivado_synth|1674035280385|START|pfm_dynamic_auto_cc_3_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1997259|585|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_3_synth_1/pfm_dynamic_auto_cc_3.tcl|vivado_synth|1674035280386|START|Creating in-memory project|",
+      "[OPTRACE]|1997259|594|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_3_synth_1/pfm_dynamic_auto_cc_3.tcl|vivado_synth|1674035281717|END|Creating in-memory project|",
+      "[OPTRACE]|1997259|595|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_3_synth_1/pfm_dynamic_auto_cc_3.tcl|vivado_synth|1674035281717|START|Adding files|",
+      "[OPTRACE]|1997259|596|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_3_synth_1/pfm_dynamic_auto_cc_3.tcl|vivado_synth|1674035281805|END|Adding files|",
+      "[OPTRACE]|1997259|597|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_3_synth_1/pfm_dynamic_auto_cc_3.tcl|vivado_synth|1674035281806|START|Configure IP Cache|",
+      "[OPTRACE]|1997259|598|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_3_synth_1/pfm_dynamic_auto_cc_3.tcl|vivado_synth|1674035281846|END|Configure IP Cache|",
+      "[OPTRACE]|1997259|599|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_3_synth_1/pfm_dynamic_auto_cc_3.tcl|vivado_synth|1674035281847|END|pfm_dynamic_auto_cc_3_synth_1|",
+      "[OPTRACE]|1997260|586|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_8_synth_1/pfm_dynamic_auto_cc_8.tcl|vivado_synth|1674035280944|START|pfm_dynamic_auto_cc_8_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1997260|587|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_8_synth_1/pfm_dynamic_auto_cc_8.tcl|vivado_synth|1674035280946|START|Creating in-memory project|",
+      "[OPTRACE]|1997260|603|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_8_synth_1/pfm_dynamic_auto_cc_8.tcl|vivado_synth|1674035282187|END|Creating in-memory project|",
+      "[OPTRACE]|1997260|604|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_8_synth_1/pfm_dynamic_auto_cc_8.tcl|vivado_synth|1674035282187|START|Adding files|",
+      "[OPTRACE]|1997260|607|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_8_synth_1/pfm_dynamic_auto_cc_8.tcl|vivado_synth|1674035282276|END|Adding files|",
+      "[OPTRACE]|1997260|608|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_8_synth_1/pfm_dynamic_auto_cc_8.tcl|vivado_synth|1674035282277|START|Configure IP Cache|",
+      "[OPTRACE]|1997260|611|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_8_synth_1/pfm_dynamic_auto_cc_8.tcl|vivado_synth|1674035282316|END|Configure IP Cache|",
+      "[OPTRACE]|1997260|612|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_8_synth_1/pfm_dynamic_auto_cc_8.tcl|vivado_synth|1674035282316|END|pfm_dynamic_auto_cc_8_synth_1|",
+      "[OPTRACE]|1997262|588|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_2_synth_1/pfm_dynamic_auto_cc_2.tcl|vivado_synth|1674035280989|START|pfm_dynamic_auto_cc_2_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1997262|589|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_2_synth_1/pfm_dynamic_auto_cc_2.tcl|vivado_synth|1674035280991|START|Creating in-memory project|",
+      "[OPTRACE]|1997262|605|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_2_synth_1/pfm_dynamic_auto_cc_2.tcl|vivado_synth|1674035282212|END|Creating in-memory project|",
+      "[OPTRACE]|1997262|606|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_2_synth_1/pfm_dynamic_auto_cc_2.tcl|vivado_synth|1674035282213|START|Adding files|",
+      "[OPTRACE]|1997262|609|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_2_synth_1/pfm_dynamic_auto_cc_2.tcl|vivado_synth|1674035282298|END|Adding files|",
+      "[OPTRACE]|1997262|610|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_2_synth_1/pfm_dynamic_auto_cc_2.tcl|vivado_synth|1674035282299|START|Configure IP Cache|",
+      "[OPTRACE]|1997262|613|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_2_synth_1/pfm_dynamic_auto_cc_2.tcl|vivado_synth|1674035282341|END|Configure IP Cache|",
+      "[OPTRACE]|1997262|614|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_2_synth_1/pfm_dynamic_auto_cc_2.tcl|vivado_synth|1674035282342|END|pfm_dynamic_auto_cc_2_synth_1|",
+      "[OPTRACE]|1997316|616|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_4_synth_1/pfm_dynamic_auto_cc_4.tcl|vivado_synth|1674035282705|START|pfm_dynamic_auto_cc_4_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1997316|617|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_4_synth_1/pfm_dynamic_auto_cc_4.tcl|vivado_synth|1674035282707|START|Creating in-memory project|",
+      "[OPTRACE]|1997316|618|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_4_synth_1/pfm_dynamic_auto_cc_4.tcl|vivado_synth|1674035283925|END|Creating in-memory project|",
+      "[OPTRACE]|1997316|619|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_4_synth_1/pfm_dynamic_auto_cc_4.tcl|vivado_synth|1674035283926|START|Adding files|",
+      "[OPTRACE]|1997316|620|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_4_synth_1/pfm_dynamic_auto_cc_4.tcl|vivado_synth|1674035284012|END|Adding files|",
+      "[OPTRACE]|1997316|621|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_4_synth_1/pfm_dynamic_auto_cc_4.tcl|vivado_synth|1674035284013|START|Configure IP Cache|",
+      "[OPTRACE]|1997316|622|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_4_synth_1/pfm_dynamic_auto_cc_4.tcl|vivado_synth|1674035284051|END|Configure IP Cache|",
+      "[OPTRACE]|1997316|623|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_4_synth_1/pfm_dynamic_auto_cc_4.tcl|vivado_synth|1674035284051|END|pfm_dynamic_auto_cc_4_synth_1|",
+      "[OPTRACE]|1997483|624|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_5_synth_1/pfm_dynamic_auto_cc_5.tcl|vivado_synth|1674035287188|START|pfm_dynamic_auto_cc_5_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|1997483|625|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_5_synth_1/pfm_dynamic_auto_cc_5.tcl|vivado_synth|1674035287190|START|Creating in-memory project|",
+      "[OPTRACE]|1997483|626|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_5_synth_1/pfm_dynamic_auto_cc_5.tcl|vivado_synth|1674035288357|END|Creating in-memory project|",
+      "[OPTRACE]|1997483|627|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_5_synth_1/pfm_dynamic_auto_cc_5.tcl|vivado_synth|1674035288357|START|Adding files|",
+      "[OPTRACE]|1997483|628|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_5_synth_1/pfm_dynamic_auto_cc_5.tcl|vivado_synth|1674035288438|END|Adding files|",
+      "[OPTRACE]|1997483|629|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_5_synth_1/pfm_dynamic_auto_cc_5.tcl|vivado_synth|1674035288440|START|Configure IP Cache|",
+      "[OPTRACE]|1997483|630|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_5_synth_1/pfm_dynamic_auto_cc_5.tcl|vivado_synth|1674035288477|END|Configure IP Cache|",
+      "[OPTRACE]|1997483|631|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_auto_cc_5_synth_1/pfm_dynamic_auto_cc_5.tcl|vivado_synth|1674035288477|END|pfm_dynamic_auto_cc_5_synth_1|",
+      "[OPTRACE]|2003568|640|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/my_rm_synth_1/pfm_dynamic.tcl|vivado_synth|1674036778847|START|my_rm_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|2003568|641|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/my_rm_synth_1/pfm_dynamic.tcl|vivado_synth|1674036778849|START|Creating in-memory project|",
+      "[OPTRACE]|2003568|642|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/my_rm_synth_1/pfm_dynamic.tcl|vivado_synth|1674036779966|END|Creating in-memory project|",
+      "[OPTRACE]|2003568|643|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/my_rm_synth_1/pfm_dynamic.tcl|vivado_synth|1674036779966|START|Adding files|",
+      "[OPTRACE]|2003568|644|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/my_rm_synth_1/pfm_dynamic.tcl|vivado_synth|1674036782489|END|Adding files|",
+      "[OPTRACE]|2003568|645|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/my_rm_synth_1/pfm_dynamic.tcl|vivado_synth|1674036782494|START|synth_design|",
+      "[OPTRACE]|2003568|646|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/my_rm_synth_1/pfm_dynamic.tcl|vivado_synth|1674036802742|END|synth_design|",
+      "[OPTRACE]|2003568|647|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/my_rm_synth_1/pfm_dynamic.tcl|vivado_synth|1674036802759|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|2003568|648|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/my_rm_synth_1/pfm_dynamic.tcl|vivado_synth|1674036803403|END|write_checkpoint|",
+      "[OPTRACE]|2003568|649|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/my_rm_synth_1/pfm_dynamic.tcl|vivado_synth|1674036803403|START|synth reports|REPORT",
+      "[OPTRACE]|2003568|650|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/my_rm_synth_1/pfm_dynamic.tcl|vivado_synth|1674036803403|END|synth reports|",
+      "[OPTRACE]|2003568|651|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/my_rm_synth_1/pfm_dynamic.tcl|vivado_synth|1674036804107|END|my_rm_synth_1|",
+      "[OPTRACE]|2004054|653|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674036822109|START|impl_1|ROLLUP_1",
+      "[OPTRACE]|2004054|654|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674036822109|START|Phase: Init Design|ROLLUP_AUTO",
+      "[OPTRACE]|2004054|655|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674036822110|START|Design Initialization: pre hook|",
+      "[OPTRACE]|2004054|656|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674036822128|END|Design Initialization: pre hook|",
+      "[OPTRACE]|2004054|657|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674036822128|START|create in-memory project|",
+      "[OPTRACE]|2004054|658|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674036822906|END|create in-memory project|",
+      "[OPTRACE]|2004054|659|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674036822906|START|set parameters|",
+      "[OPTRACE]|2004054|660|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674036823275|END|set parameters|",
+      "[OPTRACE]|2004054|661|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674036823275|START|add files|",
+      "[OPTRACE]|2004054|662|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674036825777|START|read constraints: implementation|",
+      "[OPTRACE]|2004054|663|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674036825778|END|read constraints: implementation|",
+      "[OPTRACE]|2004054|664|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674036825778|END|add files|",
+      "[OPTRACE]|2004054|665|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674036825778|START|link_design|",
+      "[OPTRACE]|2004054|666|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674037819041|END|link_design|",
+      "[OPTRACE]|2004054|667|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674037819041|START|gray box cells|",
+      "[OPTRACE]|2004054|668|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674037819041|END|gray box cells|",
+      "[OPTRACE]|2004054|669|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674037819042|START|Design Initialization: post hook|",
+      "[OPTRACE]|2004054|670|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674037819526|END|Design Initialization: post hook|",
+      "[OPTRACE]|2004054|671|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674037819526|START|init_design_reports|REPORT",
+      "[OPTRACE]|2004054|672|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674037819526|END|init_design_reports|",
+      "[OPTRACE]|2004054|673|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674037819526|START|init_design_write_hwdef|",
+      "[OPTRACE]|2004054|674|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674037819526|END|init_design_write_hwdef|",
+      "[OPTRACE]|2004054|675|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674037819527|END|Phase: Init Design|",
+      "[OPTRACE]|2004054|676|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674037819527|START|Phase: Opt Design|ROLLUP_AUTO",
+      "[OPTRACE]|2004054|677|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674037819527|START|Opt Design: pre hook|",
+      "[OPTRACE]|2004054|678|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674037852516|END|Opt Design: pre hook|",
+      "[OPTRACE]|2004054|679|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674037852516|START|read constraints: opt_design|",
+      "[OPTRACE]|2004054|680|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674037852516|END|read constraints: opt_design|",
+      "[OPTRACE]|2004054|681|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674037852516|START|opt_design|",
+      "[OPTRACE]|2004054|698|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674038742229|END|opt_design|",
+      "[OPTRACE]|2004054|699|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674038742229|START|read constraints: opt_design_post|",
+      "[OPTRACE]|2004054|700|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674038742229|END|read constraints: opt_design_post|",
+      "[OPTRACE]|2004054|701|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674038742229|START|Opt Design: post hook|",
+      "[OPTRACE]|2004054|702|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674038771291|END|Opt Design: post hook|",
+      "[OPTRACE]|2004054|703|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674038771291|START|opt_design reports|REPORT",
+      "[OPTRACE]|2004054|704|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674038771291|END|opt_design reports|",
+      "[OPTRACE]|2004054|705|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674038771291|END|Phase: Opt Design|",
+      "[OPTRACE]|2004054|706|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674038771291|START|Phase: Place Design|ROLLUP_AUTO",
+      "[OPTRACE]|2004054|707|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674038771291|START|Place Design: pre hook|",
+      "[OPTRACE]|2004054|708|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674038771312|END|Place Design: pre hook|",
+      "[OPTRACE]|2004054|709|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674038771312|START|read constraints: place_design|",
+      "[OPTRACE]|2004054|710|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674038771312|END|read constraints: place_design|",
+      "[OPTRACE]|2004054|711|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674038771313|START|implement_debug_core|",
+      "[OPTRACE]|2004054|712|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674038771348|END|implement_debug_core|",
+      "[OPTRACE]|2004054|713|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674038771348|START|place_design|",
+      "[OPTRACE]|2004054|714|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674041912226|END|place_design|",
+      "[OPTRACE]|2004054|715|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674041912226|START|read constraints: place_design_post|",
+      "[OPTRACE]|2004054|716|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674041912226|END|read constraints: place_design_post|",
+      "[OPTRACE]|2004054|717|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674041912226|START|Place Design: post hook|",
+      "[OPTRACE]|2004054|718|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674042050573|END|Place Design: post hook|",
+      "[OPTRACE]|2004054|719|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674042050573|START|place_design reports|REPORT",
+      "[OPTRACE]|2004054|720|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674042050574|END|place_design reports|",
+      "[OPTRACE]|2004054|721|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674042050575|END|Phase: Place Design|",
+      "[OPTRACE]|2004054|722|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674042050575|START|Phase: Physical Opt Design|ROLLUP_AUTO",
+      "[OPTRACE]|2004054|723|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674042050576|START|read constraints: phys_opt_design|",
+      "[OPTRACE]|2004054|724|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674042050576|END|read constraints: phys_opt_design|",
+      "[OPTRACE]|2004054|725|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674042050576|START|phys_opt_design|",
+      "[OPTRACE]|2004054|726|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674043182379|END|phys_opt_design|",
+      "[OPTRACE]|2004054|727|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674043182380|START|read constraints: phys_opt_design_post|",
+      "[OPTRACE]|2004054|728|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674043182381|END|read constraints: phys_opt_design_post|",
+      "[OPTRACE]|2004054|729|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674043182381|START|phys_opt_design report|REPORT",
+      "[OPTRACE]|2004054|730|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674043182381|END|phys_opt_design report|",
+      "[OPTRACE]|2004054|731|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674043182382|END|Phase: Physical Opt Design|",
+      "[OPTRACE]|2004054|732|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674043182382|START|Phase: Route Design|ROLLUP_AUTO",
+      "[OPTRACE]|2004054|733|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674043182382|START|read constraints: route_design|",
+      "[OPTRACE]|2004054|734|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674043182382|END|read constraints: route_design|",
+      "[OPTRACE]|2004054|735|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674043182382|START|route_design|",
+      "[OPTRACE]|2004054|736|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674050415197|END|route_design|",
+      "[OPTRACE]|2004054|737|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674050415197|START|read constraints: route_design_post|",
+      "[OPTRACE]|2004054|738|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674050415197|END|read constraints: route_design_post|",
+      "[OPTRACE]|2004054|739|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674050415198|START|Route Design: post hook|",
+      "[OPTRACE]|2004054|740|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674050553487|END|Route Design: post hook|",
+      "[OPTRACE]|2004054|741|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674050553487|START|Route Design: write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|2004054|742|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674050869979|END|Route Design: write_checkpoint|",
+      "[OPTRACE]|2004054|743|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674050869980|START|route_design reports|REPORT",
+      "[OPTRACE]|2004054|744|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674050954250|END|route_design reports|",
+      "[OPTRACE]|2004054|745|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674050954251|START|route_design misc|",
+      "[OPTRACE]|2004054|746|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674050954252|START|route_design write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|2004054|747|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674050954252|END|route_design write_checkpoint|",
+      "[OPTRACE]|2004054|748|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674050954252|END|route_design misc|",
+      "[OPTRACE]|2004054|749|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674050954252|END|Phase: Route Design|",
+      "[OPTRACE]|2004054|750|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674050954252|START|Phase: Write Bitstream|ROLLUP_AUTO",
+      "[OPTRACE]|2004054|751|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674050954252|START|write_bitstream setup|",
+      "[OPTRACE]|2004054|752|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674050954253|START|Write Bitstream: pre hook|",
+      "[OPTRACE]|2004054|753|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674050978045|END|Write Bitstream: pre hook|",
+      "[OPTRACE]|2004054|754|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674050978045|START|read constraints: write_bitstream|",
+      "[OPTRACE]|2004054|755|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674050978045|END|read constraints: write_bitstream|",
+      "[OPTRACE]|2004054|756|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674050978046|END|write_bitstream setup|",
+      "[OPTRACE]|2004054|757|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674050978047|START|write_bitstream|",
+      "[OPTRACE]|2004054|758|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674051206947|END|write_bitstream|",
+      "[OPTRACE]|2004054|759|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674051206947|START|write_bitstream misc|",
+      "[OPTRACE]|2004054|760|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674051206948|START|read constraints: write_bitstream_post|",
+      "[OPTRACE]|2004054|761|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674051206948|END|read constraints: write_bitstream_post|",
+      "[OPTRACE]|2004054|762|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674051206948|START|Write Bitstream: post hook|",
+      "[OPTRACE]|2004054|763|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674051206949|END|Write Bitstream: post hook|",
+      "[OPTRACE]|2004054|764|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674051206955|END|write_bitstream misc|",
+      "[OPTRACE]|2004054|765|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674051206955|END|Phase: Write Bitstream|",
+      "[OPTRACE]|2004054|766|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl|vivado_impl|1674051206955|END|impl_1|",
+      "[OPTRACE]|2008660|682|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/.Xil/Vivado-2004054-escad-smartnic-000/dc_drv.0/dc/prj_ip.runs/xsdbm_synth_1/xsdbm.tcl|vivado_synth|1674037969438|START|xsdbm_synth_1|ROLLUP_AUTO",
+      "[OPTRACE]|2008660|683|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/.Xil/Vivado-2004054-escad-smartnic-000/dc_drv.0/dc/prj_ip.runs/xsdbm_synth_1/xsdbm.tcl|vivado_synth|1674037969439|START|Creating in-memory project|",
+      "[OPTRACE]|2008660|684|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/.Xil/Vivado-2004054-escad-smartnic-000/dc_drv.0/dc/prj_ip.runs/xsdbm_synth_1/xsdbm.tcl|vivado_synth|1674037970551|END|Creating in-memory project|",
+      "[OPTRACE]|2008660|685|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/.Xil/Vivado-2004054-escad-smartnic-000/dc_drv.0/dc/prj_ip.runs/xsdbm_synth_1/xsdbm.tcl|vivado_synth|1674037970551|START|Adding files|",
+      "[OPTRACE]|2008660|686|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/.Xil/Vivado-2004054-escad-smartnic-000/dc_drv.0/dc/prj_ip.runs/xsdbm_synth_1/xsdbm.tcl|vivado_synth|1674037970709|END|Adding files|",
+      "[OPTRACE]|2008660|687|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/.Xil/Vivado-2004054-escad-smartnic-000/dc_drv.0/dc/prj_ip.runs/xsdbm_synth_1/xsdbm.tcl|vivado_synth|1674037970710|START|Configure IP Cache|",
+      "[OPTRACE]|2008660|688|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/.Xil/Vivado-2004054-escad-smartnic-000/dc_drv.0/dc/prj_ip.runs/xsdbm_synth_1/xsdbm.tcl|vivado_synth|1674037970737|END|Configure IP Cache|",
+      "[OPTRACE]|2008660|689|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/.Xil/Vivado-2004054-escad-smartnic-000/dc_drv.0/dc/prj_ip.runs/xsdbm_synth_1/xsdbm.tcl|vivado_synth|1674037970737|START|synth_design|",
+      "[OPTRACE]|2008660|690|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/.Xil/Vivado-2004054-escad-smartnic-000/dc_drv.0/dc/prj_ip.runs/xsdbm_synth_1/xsdbm.tcl|vivado_synth|1674037994710|END|synth_design|",
+      "[OPTRACE]|2008660|691|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/.Xil/Vivado-2004054-escad-smartnic-000/dc_drv.0/dc/prj_ip.runs/xsdbm_synth_1/xsdbm.tcl|vivado_synth|1674037994710|START|Write IP Cache|",
+      "[OPTRACE]|2008660|692|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/.Xil/Vivado-2004054-escad-smartnic-000/dc_drv.0/dc/prj_ip.runs/xsdbm_synth_1/xsdbm.tcl|vivado_synth|1674037995736|END|Write IP Cache|",
+      "[OPTRACE]|2008660|693|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/.Xil/Vivado-2004054-escad-smartnic-000/dc_drv.0/dc/prj_ip.runs/xsdbm_synth_1/xsdbm.tcl|vivado_synth|1674037995737|START|write_checkpoint|CHECKPOINT",
+      "[OPTRACE]|2008660|694|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/.Xil/Vivado-2004054-escad-smartnic-000/dc_drv.0/dc/prj_ip.runs/xsdbm_synth_1/xsdbm.tcl|vivado_synth|1674037996095|END|write_checkpoint|",
+      "[OPTRACE]|2008660|695|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/.Xil/Vivado-2004054-escad-smartnic-000/dc_drv.0/dc/prj_ip.runs/xsdbm_synth_1/xsdbm.tcl|vivado_synth|1674037996095|START|synth reports|REPORT",
+      "[OPTRACE]|2008660|696|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/.Xil/Vivado-2004054-escad-smartnic-000/dc_drv.0/dc/prj_ip.runs/xsdbm_synth_1/xsdbm.tcl|vivado_synth|1674037996095|END|synth reports|",
+      "[OPTRACE]|2008660|697|/home/billdai2/kernels/example_plugins/ctr-00/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/.Xil/Vivado-2004054-escad-smartnic-000/dc_drv.0/dc/prj_ip.runs/xsdbm_synth_1/xsdbm.tcl|vivado_synth|1674037996740|END|xsdbm_synth_1|"
+      ];
+
+  var legendData = [
+  { "title": "Report Generation",
+    "color": "#b9783f"
+  }, {
+    "title": "Write Checkpoint",
+    "color": "#cd82ad"
+  },
+  {
+    "title": "Incomplete Data",
+    "color": "#cc4748"
+  } ];
+
+  // -- Convert Raw data into something we can use ---------------------------
+  console.log("Convert log data (%s entries) to Javascript 'JSON' objects...", csvData.length);
+  var jsonData = csvArrayToJSON(header, csvData, "|");
+
+  // -- Clean up the JSON objects --------------------------------------------
+  for (var i = 0; i < jsonData.length; i++) {
+    jsonData[i].Action = jsonData[i].Action.toUpperCase();
+    jsonData[i].Tags = jsonData[i].Tags.toUpperCase();
+    jsonData[i].Tags = jsonData[i].Tags.trim();
+    jsonData[i].TimeStampMSec = parseInt(jsonData[i].TimeStampMSec, 10);
+    jsonData[i].pid = parseInt(jsonData[i].pid, 10);
+  }
+
+  // -- Sort JSON array ------------------------------------------------------
+  console.log("Sorting JSON objects (%s objects) according to timestamps...", jsonData.length);
+  jsonData.sort(compareByTimeStamp);
+
+  // Record the PID grouping order
+  var pidOrder = new Map();
+  for (var i = 0; i < jsonData.length; i++) {
+    if (pidOrder.has(jsonData[i].pid) == false) {
+      pidOrder.set(jsonData[i].pid, i);    // Simple ordering (lower is first)
+    }
+  }
+
+  // -- Create secondary data array for the chart data array -----------------
+  console.log("Preparing graph data...");
+
+  // Task limits
+  var m_startTS = 0;      // Earliest Timestamp
+  var m_endTS = 0;        // Latest Timestamp
+
+  if (jsonData.length > 0) {
+    m_startTS = jsonData[0].TimeStampMSec;
+    m_endTS = jsonData[jsonData.length - 1].TimeStampMSec;
+  }
+
+
+  var chartData = [ ];   // Empty JSON array
+
+
+  populateChartData();
+  tableCreate( chartData );
+
+  filterChartEntries();
+
+  // -- Search for "holes"
+  // -- Sort by common PID
+  // -- Create groupings by process
+
+  console.log("done");
+
+  var chart = AmCharts.makeChart("chartdiv", {
+    "type": "gantt",
+    "theme": "light",
+    "titles": [
+    { "text": "OPTrace", "size": 15}],
+    "marginRight": 70,
+    "period": "fff",                                     // X-Axis
+    "balloonDateFormat": "JJ:NN:SS",
+    "columnWidth": 0.5,                                 // Bar thickness
+    "valueAxis": {
+      "type": "numeric",
+      "title": "Time [HH:MM:SS]",
+      "duration": "ss",
+      "durationUnits": { DD: 'd. ', hh: ':', mm: ':', ss: '' },
+    },
+    "brightnessStep": 10,
+    "graph": {
+      "fillAlphas": 1,
+      "labelFunction": barLabelCallBack,
+      "labelText": " ",
+      "labelPosition": "right",
+      "balloonFunction": ballonLabelCallBack,
+      "balloonText": "<p align='left'> Task: [[task]]<br/>Start:[[start]]<br/>End:[[end]]<br/>Duration:[[duration]]</p>",
+      "bulletField": "bullet",
+      "bulletSize": 8
+    },
+    "rotate": true,
+    "categoryField": "category",
+    "segmentsField": "segments",
+    "colorField": "color",
+    "startDate": "2015-01-01 00:00:00",
+    "startField": "start",
+    "endField": "end",
+    "durationField": "duration",
+    "dataProvider": chartData,
+    "valueScrollbar": {
+      "autoGridCount": true
+    },
+    "chartScrollbar": {
+      "enable": true
+    },
+    "chartCursor": {
+      "cursorColor": "#55bb76",
+      "valueBalloonsEnabled": false,
+      "cursorAlpha": 0.1,
+      "valueLineAlpha": 0.5,
+      "valueLineBalloonEnabled": true,
+      "valueLineEnabled": true,
+      "zoomable": true,
+      "valueZoomable": true,
+      "fullWidth": true
+    },
+    "legend": {
+      "data": legendData,
+    },
+    "export": {
+      "enabled": true
+    }
+  });
+
+  // =========================================================================
+  // Call back methods
+  // =========================================================================
+function ballonLabelCallBack( _graphDataItem )
+{
+  var start = _graphDataItem.values.open;
+  var end = _graphDataItem.values.value;
+  var duration = end - start;
+
+  var result = "<p align='left'>Task: " + _graphDataItem.category + "<br/>Start: " + secondsToHHMMSS(start) + "<br/>End: " + secondsToHHMMSS( end ) + "<br/>Duration: " + secondsToHHMMSS( duration ) + "</p>";
+  return result;
+}
+
+
+function barLabelCallBack( _graphDataItem )
+{
+   var duration = _graphDataItem.values.value - _graphDataItem.values.open;
+
+   return secondsToHHMMSS( duration);
+}
+
+
+function userInputFormCallback()
+{
+  // Second filter
+  m_secondFilter = document.getElementById("userDurationFilterSecInput").value;
+  console.log("Setting second filter to: " + m_secondFilter + " seconds");
+
+  // Group PID Sort
+  m_groupPidSort = document.getElementById("userGroupPidSortSelected").checked;
+  console.log("Group PID filter is set to: " + m_groupPidSort);
+
+  // Rollup filter
+  m_showRollup = document.getElementById("userRollupSelected").checked;
+  console.log("Rollup filter is set to: " + m_showRollup);
+
+  // Individual filter
+  m_showIndividualEntry = document.getElementById("userIndividualEntrySelected").checked;
+  console.log("Individual filter is set to: " + m_showIndividualEntry);
+
+  // Checkpoint Report Entries filter
+  m_showCheckpointEntry = document.getElementById("userCheckpointEntrySelected").checked;
+  console.log("Checkpoint Entry filter is set to: " + m_showCheckpointEntry);
+
+  // Checkpoint Report Entries filter
+  m_showReportEntry = document.getElementById("userReportEntrySelected").checked;
+  console.log("Report Entry filter is set to: " + m_showReportEntry);
+
+  populateChartData();
+  filterChartEntries()
+  chart.dataProvider = chartData;
+  chart.validateData();
+}
+
+  // =========================================================================
+  // Utilities
+  // =========================================================================
+
+
+function populateChartData()
+{
+  chartData = [ ];
+  if (m_groupPidSort == false) {
+    jsonData.sort(compareByTimeStamp);
+  } else {
+    jsonData.sort(compareByGroupTimeStamp);
+  }
+
+  for (var i = 0; i < jsonData.length; i++) {
+    var timestamp = parseInt(jsonData[0].TimeStampMSec, 10);
+
+    if (m_startTS > timestamp) m_startTS = timestamp;
+    if (m_endTS < timestamp) m_endTS = timestamp;
+
+    for (var i = 0; i < jsonData.length; i++) {
+      switch (jsonData[i].Action) {
+      case "START":
+        var categoryEntry = { };
+        categoryEntry["category"] = jsonData[i].Task;
+        categoryEntry["pid"] = jsonData[i].pid;
+
+        var segmentEntry = { };
+        // Normalize entry and convert to seconds
+        segmentEntry["start"] = (jsonData[i].TimeStampMSec - m_startTS) / 1000;
+        segmentEntry["color"] = getTaskBarColor(jsonData[i].Tags)
+        segmentEntry["task"] = jsonData[i].Task;
+        segmentEntry["tags"] = jsonData[i].Tags;
+        segmentEntry["duration"] = -1;
+
+        categoryEntry["segments"] = [ ];
+        categoryEntry["segments"].push(segmentEntry);
+        chartData.push(categoryEntry);
+        break;
+
+      case "END":
+        var catagory = findCatagory(jsonData[i].pid, jsonData[i].Task, chartData);
+        if (catagory != null) {
+          var segmentsEntry = catagory.segments[0];
+          segmentsEntry["end"] = (jsonData[i].TimeStampMSec - m_startTS) / 1000;
+          segmentsEntry["duration"] = segmentsEntry.end - segmentsEntry.start;
+        } else {
+          console.log("Null entry found: pid:%s, Task: %s", jsonData[i].pid, jsonData[i].Task);
+        }
+
+        break;
+
+      default:
+        console.log("Default");
+        break;
+      }
+    }
+  }
+}
+
+function filterChartEntries()
+{
+  for(var i = chartData.length - 1; i >= 0; i--) {
+    var segment = chartData[i].segments[0];
+
+    // -- Remove entries less than 1 seconds
+    if ( segment["duration"] == -1) {
+      segment["bullet"] = "xError";
+      segment["color"] = "#cc4748";
+      segment["duration"] = ((m_endTS - m_startTS) / 1000) - segment["start"];
+    } else if (segment["duration"] <  m_secondFilter) {
+      chartData.splice(i, 1);
+      continue;
+    }
+  
+
+    // Filter by tags
+    var bHasRollup = false;
+    var bHasCheckpoint = false;
+    var bHasReport = false;
+
+    var tags = segment["tags"];
+    console.log("Tag: " + tags);
+    if (tags.search(/ROLLUP_/i) != -1) { bHasRollup = true; }
+    if (tags.search(/CHECKPOINT/i) != -1) { bHasCheckpoint = true; }
+    if (tags.search(/REPORT/i) != -1) { bHasReport = true; }
+
+    var bRemoveEntry = false;
+
+    // Remove rollups
+    if ((m_showRollup == false) && (bHasRollup == true)) {
+      bRemoveEntry = true;
+    }
+    
+    // Remove checkpoints    
+    if ((m_showCheckpointEntry == false) && (bHasCheckpoint == true)) {
+      bRemoveEntry = true;
+    }
+
+    // Remove reports
+    if ((m_showReportEntry == false) && (bHasReport == true)) {
+      bRemoveEntry = true;
+    }
+
+    // Remove individual entry
+    if (((m_showIndividualEntry == false) && 
+         ((bHasRollup == false) &&
+          (bHasCheckpoint == false) &&
+          (bHasReport == false)))) {
+      bRemoveEntry = true;
+    }
+
+    if (bRemoveEntry == true) {
+      chartData.splice(i, 1);
+      continue;
+    }
+  }
+
+  console.log("ChartData.length: " + chartData.length);
+}
+
+
+function getTaskBarColor( _tags )
+{
+  if (_tags == null)
+    return "#8dc49f";
+
+  if (_tags.search(/ROLLUP_AUTO/i) != -1){ return "#0099ff"; }
+  if (_tags.search(/ROLLUP_0/i) != -1)   { return "#006699"; }
+  if (_tags.search(/ROLLUP_1/i) != -1)   { return "#009933"; }
+  if (_tags.search(/ROLLUP_2/i) != -1)   { return "#66ccff"; }
+  if (_tags.search(/REPORT/i) != -1)     { return "#b9783f"; }
+  if (_tags.search(/CHECKPOINT/i) != -1) { return "#cd82ad"; }
+
+  return "#8dc49f"
+}
+
+
+function tableCreate( _chartData ){
+    var myTableDiv = document.getElementById("myDynamicTable");
+
+
+    for ( var i = 0; i < _chartData.length; i++) {
+      var tr = myTableDiv.insertRow();
+
+      var td_task = tr.insertCell();
+      td_task.appendChild(document.createTextNode( _chartData[i].category ));
+
+      var segmentEntry = _chartData[i].segments;
+      var td_start = tr.insertCell();
+      td_start.appendChild(document.createTextNode( secondsToHHMMSS(segmentEntry[0].start) ));
+
+      var td_duration = tr.insertCell();
+      td_duration.appendChild(document.createTextNode( secondsToHHMMSS(segmentEntry[0].duration) ));
+
+    }
+}
+
+function secondsToHHMMSS( _seconds )
+{
+  var hours = Math.floor(_seconds / 3600);
+  var minutes = Math.floor(_seconds % 3600 / 60);
+  var seconds = Math.floor(_seconds % 3600 % 60);
+
+  var result = hours + ":" + (minutes < 10 ? "0" : "") + minutes + ":" + (seconds < 10 ? "0" : "") + seconds; 
+
+  return result;
+}
+
+
+  function findCatagory(_pid, _category, _catagoryArray) {
+    for (var i = (_catagoryArray.length - 1); i >= 0; i--) {
+      if (_pid == _catagoryArray[i].pid) {
+        if (_catagoryArray[i].category == _category) {
+          return  _catagoryArray[i];
+        }
+      }
+    }
+    return null;
+  }
+
+
+  // Compares the timestamps between to JSON objects
+  function compareByTimeStamp(_a, _b) {
+    if (_a.TimeStampMSec < _b.TimeStampMSec) return -1;
+    if (_a.TimeStampMSec > _b.TimeStampMSec) return 1;
+
+    if (_a.pid == _b.pid) {
+      if ((_a.Action == "START") && (_b.Action == "END")) return -1;
+      if ((_a.Action == "END") && (_b.Action == "START")) return 1;
+
+      if(_a.Entry < _b.Entry) return -1;
+      if(_a.Entry > _b.Entry) return 1;
+    }
+
+    return 0;
+  }
+
+
+  // Compares the timestamps between to JSON objects
+  function compareByGroupTimeStamp(_a, _b) {
+    if (pidOrder.get(_a.pid) < pidOrder.get(_b.pid)) return -1;
+
+    if (pidOrder.get(_a.pid) > pidOrder.get(_b.pid)) return 1;
+
+    return compareByTimeStamp(_a, _b);
+  }
+
+
+  // Return array of string values, or NULL if CSV string not well formed.
+  function CSVtoArray(_text, _sep) {
+    // Regex expressions
+    var re_valid_default = /^\s*(?:'[^'\\]*(?:\\[\S\s][^'\\]*)*'|"[^"\\]*(?:\\[\S\s][^"\\]*)*"|[^,'"\s\\]*(?:\s+[^,'"\s\\]+)*)\s*(?:,\s*(?:'[^'\\]*(?:\\[\S\s][^'\\]*)*'|"[^"\\]*(?:\\[\S\s][^"\\]*)*"|[^,'"\s\\]*(?:\s+[^,'"\s\\]+)*)\s*)*$/;
+    var re_value_default = /(?!\s*$)\s*(?:'([^'\\]*(?:\\[\S\s][^'\\]*)*)'|"([^"\\]*(?:\\[\S\s][^"\\]*)*)"|([^,'"\s\\]*(?:\s+[^,'"\s\\]+)*))\s*(?:,|$)/g;
+    var re_special_default = /,\s*$/;
+
+    // Algorithm:
+    //   1) Convert regex expression to a string.
+    //   2) Remove leading regex escape character (e.g., '\')
+    //   3) Remove training regex escape character(s) (e.g., '\' or "\g")
+    //   4) Replace the comma (',') character witht he new delimiter character
+    //   5) Build the regex command
+
+    // Check delimiter, if special insert escapes
+    if (_sep == "|") _sep = "\\|";
+
+    var re_valid = new RegExp(re_valid_default.toString().substr(1).slice(0, -1).replace(/,/g, _sep));
+    var re_value = new RegExp(re_value_default.toString().substr(1).slice(0, -2).replace(/,/g, _sep), 'g');
+    var re_special = new RegExp(re_special_default.toString().substr(1).slice(0, -1).replace(/,/g, _sep));
+
+    // Validate the input string to determine if it is well formed
+    if (!re_valid.test(_text)) return null;
+
+    var a = [ ];                     // Initialize array to receive values.
+    _text.replace(re_value,           // "Walk" the string using replace with callback.
+                  function(m0, m1, m2, m3) {
+                      // Remove backslash from \' in single quoted values.
+                      if      (m1 !== undefined) a.push(m1.replace(/\\'/g, "'"));
+                      // Remove backslash from \" in double quoted values.
+                      else if (m2 !== undefined) a.push(m2.replace(/\\"/g, '"'));
+                      else if (m3 !== undefined) a.push(m3);
+                      return ''; // Return empty string.
+                  });
+
+    // Handle special case of empty last value.
+    if (re_special.test(_text)) a.push('');
+
+    return a;
+  };
+
+
+  // Converts the given CSV array & header into a JSON array
+  function csvArrayToJSON(_header, _csvArray, _sep) {
+    var result = [ ];
+    var headers = CSVtoArray(_header, _sep);
+
+    for (var i = 0; i < _csvArray.length; i++) {
+
+      var obj = { };
+      var currentline = CSVtoArray(_csvArray[i], _sep);
+
+      for (var j = 0; j < headers.length; j++) {
+        obj[headers[j]] = currentline[j];
+      }
+
+      result.push(obj);
+
+    }
+
+    return result; //JavaScript object
+  }
+
+
+</script>
+</body>
+
+</html>
+

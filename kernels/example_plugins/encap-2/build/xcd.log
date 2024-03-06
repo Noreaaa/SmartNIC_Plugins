@@ -1,0 +1,42 @@
+Mon Apr 10 02:09:36 2023: Running xcd server. This server was built by gradle.
+Mon Apr 10 02:09:36 2023: Server was asked to start on port: '36439'
+Mon Apr 10 02:09:36 2023: Server is using token UUID: '774ed4d6-bfeb-47c8-8116-1f04611d1235'
+Mon Apr 10 02:09:36 2023: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Mon Apr 10 02:09:36 2023: Attempting to start server on port '36439'
+Mon Apr 10 02:09:36 2023: XCD main fifo: created main fifo '/tmp/xcdmain774ed4d6-bfeb-47c8-8116-1f04611d1235', fd read = 13
+Mon Apr 10 02:09:36 2023: Running Dispatch Server
+Mon Apr 10 02:09:36 2023: Version 2.2.0
+Mon Apr 10 02:09:45 2023: Dispatch Server: Accepted socket connection from client
+Mon Apr 10 02:09:45 2023: Starting Socket connection
+Mon Apr 10 02:09:45 2023: EXCHANGE_TOKEN received, server token: 774ed4d6-bfeb-47c8-8116-1f04611d1235, passed token: 774ed4d6-bfeb-47c8-8116-1f04611d1235
+Mon Apr 10 02:09:46 2023: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Mon Apr 10 02:09:46 2023: SESSION_MGR: creating session with session uuid: 'e06e4f14-c56e-423d-b9be-8873edf2136c' and name 'v++_link_encap-2.raw'
+Mon Apr 10 02:09:46 2023: KERNEL_SVC: creating session with uuid: 'e06e4f14-c56e-423d-b9be-8873edf2136c' and name 'v++_link_encap-2.raw'
+Mon Apr 10 02:09:46 2023: GUIDANCE_SMGR: creating guidance session with uuid: 'e06e4f14-c56e-423d-b9be-8873edf2136c' and name 'v++_link_encap-2.raw'
+Mon Apr 10 02:09:46 2023: SYSTEM_DIAGRAM_SMGR: creating diagram session with uuid: 'e06e4f14-c56e-423d-b9be-8873edf2136c' and name 'v++_link_encap-2.raw'
+Mon Apr 10 02:10:05 2023: Dispatch Server: Accepted socket connection from client
+Mon Apr 10 02:10:05 2023: Starting Socket connection
+Mon Apr 10 02:10:24 2023: Dispatch Server: Accepted socket connection from client
+Mon Apr 10 02:10:24 2023: Starting Socket connection
+Mon Apr 10 02:10:53 2023: Dispatch Server: Accepted socket connection from client
+Mon Apr 10 02:10:53 2023: Starting Socket connection
+Mon Apr 10 02:10:53 2023: Dispatch Server: Accepted socket connection from client
+Mon Apr 10 02:10:53 2023: Starting Socket connection
+Mon Apr 10 02:10:53 2023: Dispatch Server: Accepted socket connection from client
+Mon Apr 10 02:10:53 2023: Starting Socket connection
+Mon Apr 10 02:10:54 2023: Dispatch Server: Accepted socket connection from client
+Mon Apr 10 02:10:54 2023: Starting Socket connection
+Mon Apr 10 02:10:54 2023: Dispatch Server: Accepted socket connection from client
+Mon Apr 10 02:10:54 2023: Starting Socket connection
+Mon Apr 10 02:10:54 2023: Dispatch Server: Accepted socket connection from client
+Mon Apr 10 02:10:54 2023: Starting Socket connection
+Mon Apr 10 02:10:54 2023: Dispatch Server: Accepted socket connection from client
+Mon Apr 10 02:10:54 2023: Starting Socket connection
+Mon Apr 10 02:11:59 2023: Dispatch Server: Accepted socket connection from client
+Mon Apr 10 02:11:59 2023: Starting Socket connection
+Mon Apr 10 02:12:42 2023: Dispatch Server: Accepted socket connection from client
+Mon Apr 10 02:12:42 2023: Starting Socket connection
+Mon Apr 10 04:32:02 2023: SESSION_MGR: closing session for UUID 'e06e4f14-c56e-423d-b9be-8873edf2136c' with name 'v++_link_encap-2.raw'
+Mon Apr 10 04:32:02 2023: KERNEL_SVC: closing session for UUID 'e06e4f14-c56e-423d-b9be-8873edf2136c' with name 'v++_link_encap-2.raw'
+Mon Apr 10 04:32:02 2023: GUIDANCE_SMGR: closing session for UUID 'e06e4f14-c56e-423d-b9be-8873edf2136c' with name 'v++_link_encap-2.raw'
+Mon Apr 10 04:32:02 2023: SYSTEM_DIAGRAM_SMGR: closing session for UUID 'e06e4f14-c56e-423d-b9be-8873edf2136c' with name 'v++_link_encap-2.raw'

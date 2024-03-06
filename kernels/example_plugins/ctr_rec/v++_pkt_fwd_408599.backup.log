@@ -1,0 +1,13 @@
+INFO: [v++ 60-1306] Additional information associated with this v++ compile can be found at:
+	Reports: /home/billdai2/tmp/example_plugins/single_cipher/_x/reports/pkt_fwd
+	Log files: /home/billdai2/tmp/example_plugins/single_cipher/_x/logs/pkt_fwd
+INFO: [v++ 60-1548] Creating build summary session with primary output /home/billdai2/tmp/example_plugins/single_cipher/pkt_fwd.xo.compile_summary, at Fri Dec  9 00:43:40 2022
+INFO: [v++ 60-1316] Initiating connection to rulecheck server, at Fri Dec  9 00:43:40 2022
+INFO: [v++ 60-1315] Creating rulecheck session with output '/home/billdai2/tmp/example_plugins/single_cipher/_x/reports/pkt_fwd/v++_compile_pkt_fwd_guidance.html', at Fri Dec  9 00:43:41 2022
+ERROR: [v++ 60-1258] No valid platform was found that matches '/home/billdai2/license/xilinx_u26z_snic-sf-iep-21v_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm'. Please make sure that the platform is specified correctly, and the platform has the right version number. The platform repo paths are:
+	/tools/Xilinx/Vitis/2021.1/platforms
+The valid platforms found from the above repo paths are:
+
+ERROR: [v++ 60-587] Failed to add a platform: specified platform /home/billdai2/license/xilinx_u26z_snic-sf-iep-21v_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm is not found or is not valid
+ERROR: [v++ 60-592] Failed to finish compilation
+INFO: [v++ 60-1653] Closing dispatch client.

@@ -1,0 +1,20 @@
+Wed Jan 18 09:41:32 2023: Running xcd server. This server was built by gradle.
+Wed Jan 18 09:41:32 2023: Server was asked to start on port: '37019'
+Wed Jan 18 09:41:32 2023: Server is using token UUID: '21df92a1-f627-4d34-8100-a356d1c4ce2e'
+Wed Jan 18 09:41:32 2023: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Wed Jan 18 09:41:32 2023: Attempting to start server on port '37019'
+Wed Jan 18 09:41:32 2023: XCD main fifo: created main fifo '/tmp/xcdmain21df92a1-f627-4d34-8100-a356d1c4ce2e', fd read = 13
+Wed Jan 18 09:41:32 2023: Running Dispatch Server
+Wed Jan 18 09:41:32 2023: Version 2.2.0
+Wed Jan 18 09:41:41 2023: Dispatch Server: Accepted socket connection from client
+Wed Jan 18 09:41:41 2023: Starting Socket connection
+Wed Jan 18 09:41:41 2023: EXCHANGE_TOKEN received, server token: 21df92a1-f627-4d34-8100-a356d1c4ce2e, passed token: 21df92a1-f627-4d34-8100-a356d1c4ce2e
+Wed Jan 18 09:41:42 2023: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Wed Jan 18 09:41:42 2023: SESSION_MGR: creating session with session uuid: 'b872e7e4-896a-4f70-948b-7b65b3a51f9a' and name 'v++_compile_pkt_fwd'
+Wed Jan 18 09:41:42 2023: KERNEL_SVC: creating session with uuid: 'b872e7e4-896a-4f70-948b-7b65b3a51f9a' and name 'v++_compile_pkt_fwd'
+Wed Jan 18 09:41:42 2023: GUIDANCE_SMGR: creating guidance session with uuid: 'b872e7e4-896a-4f70-948b-7b65b3a51f9a' and name 'v++_compile_pkt_fwd'
+Wed Jan 18 09:41:42 2023: SYSTEM_DIAGRAM_SMGR: creating diagram session with uuid: 'b872e7e4-896a-4f70-948b-7b65b3a51f9a' and name 'v++_compile_pkt_fwd'
+Wed Jan 18 09:44:02 2023: SESSION_MGR: closing session for UUID 'b872e7e4-896a-4f70-948b-7b65b3a51f9a' with name 'v++_compile_pkt_fwd'
+Wed Jan 18 09:44:02 2023: KERNEL_SVC: closing session for UUID 'b872e7e4-896a-4f70-948b-7b65b3a51f9a' with name 'v++_compile_pkt_fwd'
+Wed Jan 18 09:44:02 2023: GUIDANCE_SMGR: closing session for UUID 'b872e7e4-896a-4f70-948b-7b65b3a51f9a' with name 'v++_compile_pkt_fwd'
+Wed Jan 18 09:44:02 2023: SYSTEM_DIAGRAM_SMGR: closing session for UUID 'b872e7e4-896a-4f70-948b-7b65b3a51f9a' with name 'v++_compile_pkt_fwd'

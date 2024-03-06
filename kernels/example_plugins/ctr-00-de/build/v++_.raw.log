@@ -1,0 +1,319 @@
+INFO: [v++ 60-1306] Additional information associated with this v++ link can be found at:
+	Reports: /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/reports/link
+	Log files: /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/logs/link
+INFO: [v++ 60-1548] Creating build summary session with primary output /home/billdai2/kernels/example_plugins/ctr-00-de/build/.raw.xclbin.link_summary, at Wed Jan 18 09:44:14 2023
+INFO: [v++ 60-1316] Initiating connection to rulecheck server, at Wed Jan 18 09:44:14 2023
+INFO: [v++ 60-1315] Creating rulecheck session with output '/home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/reports/link/v++_link_.raw_guidance.html', at Wed Jan 18 09:44:15 2023
+INFO: [v++ 60-895]   Target platform: /home/billdai2/license/xilinx_u26z_snic-sf-iep-2lv_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm
+INFO: [v++ 60-1578]   This platform contains Xilinx Shell Archive '/home/billdai2/license/xilinx_u26z_snic-sf-iep-2lv_202022_71311/hw/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xsa'
+INFO: [v++ 74-78] Compiler Version string: 2021.1
+INFO: [v++ 60-629] Linking for hardware target
+INFO: [v++ 60-423]   Target device: xilinx_u26z_snic-sf-iep-2lv_202022_71311
+INFO: [v++ 60-1332] Run 'run_link' status: Not started
+INFO: [v++ 60-1443] [09:44:25] Run run_link: Step system_link: Started
+INFO: [v++ 60-1453] Command Line: system_link --xo /home/billdai2/kernels/example_plugins/ctr-00-de/build/pkt_fwd.xo -keep --config /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/syslinkConfig.ini --xpfm /home/billdai2/license/xilinx_u26z_snic-sf-iep-2lv_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm --target hw --output_dir /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int --temp_dir /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/sys_link
+INFO: [v++ 60-1454] Run Directory: /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/run_link
+INFO: [SYSTEM_LINK 60-1316] Initiating connection to rulecheck server, at Wed Jan 18 09:44:26 2023
+INFO: [SYSTEM_LINK 82-70] Extracting xo v3 file /home/billdai2/kernels/example_plugins/ctr-00-de/build/pkt_fwd.xo
+INFO: [SYSTEM_LINK 82-53] Creating IP database /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml
+INFO: [SYSTEM_LINK 82-38] [09:44:27] build_xd_ip_db started: /tools/Xilinx/Vitis/2021.1/bin/build_xd_ip_db -ip_search 0  -sds-pf /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/sys_link/xilinx_u26z_snic-sf-iep-2lv_202022_71311.hpfm -clkid 0 -ip /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/sys_link/iprepo/xilinx_com_hls_pkt_fwd_1_0,pkt_fwd -o /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml
+INFO: [SYSTEM_LINK 82-37] [09:44:30] build_xd_ip_db finished successfully
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:03 . Memory (MB): peak = 1940.984 ; gain = 0.000 ; free physical = 99512 ; free virtual = 129701
+INFO: [SYSTEM_LINK 82-51] Create system connectivity graph
+INFO: [SYSTEM_LINK 82-102] Applying explicit connections to the system connectivity graph: /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml
+INFO: [SYSTEM_LINK 82-38] [09:44:30] cfgen started: /tools/Xilinx/Vitis/2021.1/bin/cfgen  -nk pkt_fwd:1:pkt_fwd -sc mae2p_kernel0:pkt_fwd.inStrm -sc pkt_fwd.outStrm:p2vnr_kernel0 -dmclkid 0 -r /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml -o /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml
+INFO: [CFGEN 83-0] Kernel Specs: 
+INFO: [CFGEN 83-0]   kernel: pkt_fwd, num: 1  {pkt_fwd}
+INFO: [CFGEN 83-0] Stream Specs: 
+INFO: [CFGEN 83-0]   xilinx_u26z_snic-sf-iep-2lv_202022_71311.mae2p_kernel0 => pkt_fwd.inStrm
+INFO: [CFGEN 83-0]   pkt_fwd.outStrm => xilinx_u26z_snic-sf-iep-2lv_202022_71311.p2vnr_kernel0
+INFO: [SYSTEM_LINK 82-37] [09:44:31] cfgen finished successfully
+Time (s): cpu = 00:00:00.95 ; elapsed = 00:00:00.97 . Memory (MB): peak = 1940.984 ; gain = 0.000 ; free physical = 99481 ; free virtual = 129671
+INFO: [SYSTEM_LINK 82-52] Create top-level block diagram
+INFO: [SYSTEM_LINK 82-38] [09:44:31] cf2bd started: /tools/Xilinx/Vitis/2021.1/bin/cf2bd  --linux --trace_buffer 1024 --input_file /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml --ip_db /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml --cf_name dr --working_dir /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/sys_link/_sysl/.xsd --temp_dir /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/sys_link --output_dir /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int --target_bd pfm_dynamic.bd
+INFO: [CF2BD 82-31] Launching cf2xd: cf2xd -linux -trace-buffer 1024 -i /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml -r /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml -o dr.xml
+INFO: [CF2BD 82-28] cf2xd finished successfully
+INFO: [CF2BD 82-31] Launching cf_xsd: cf_xsd -disable-address-gen -bd pfm_dynamic.bd -dn dr -dp /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/sys_link/_sysl/.xsd
+INFO: [CF2BD 82-28] cf_xsd finished successfully
+INFO: [SYSTEM_LINK 82-37] [09:44:32] cf2bd finished successfully
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1940.984 ; gain = 0.000 ; free physical = 99459 ; free virtual = 129653
+INFO: [v++ 60-1441] [09:44:32] Run run_link: Step system_link: Completed
+Time (s): cpu = 00:00:08 ; elapsed = 00:00:07 . Memory (MB): peak = 1899.258 ; gain = 0.000 ; free physical = 99506 ; free virtual = 129700
+INFO: [v++ 60-1443] [09:44:32] Run run_link: Step cf2sw: Started
+INFO: [v++ 60-1453] Command Line: cf2sw -sdsl /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/sdsl.dat -rtd /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/cf2sw.rtd -nofilter /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/cf2sw_full.rtd -xclbin /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/xclbin_orig.xml -o /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/xclbin_orig.1.xml
+INFO: [v++ 60-1454] Run Directory: /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/run_link
+INFO: [v++ 60-1441] [09:44:33] Run run_link: Step cf2sw: Completed
+Time (s): cpu = 00:00:00.98 ; elapsed = 00:00:01 . Memory (MB): peak = 1899.258 ; gain = 0.000 ; free physical = 99502 ; free virtual = 129696
+INFO: [v++ 60-1443] [09:44:33] Run run_link: Step rtd2_system_diagram: Started
+INFO: [v++ 60-1453] Command Line: rtd2SystemDiagram
+INFO: [v++ 60-1454] Run Directory: /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/run_link
+INFO: [v++ 60-1441] [09:44:33] Run run_link: Step rtd2_system_diagram: Completed
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.13 . Memory (MB): peak = 1899.258 ; gain = 0.000 ; free physical = 99257 ; free virtual = 129451
+INFO: [v++ 60-1443] [09:44:33] Run run_link: Step vpl: Started
+INFO: [v++ 60-1453] Command Line: vpl -t hw -f /home/billdai2/license/xilinx_u26z_snic-sf-iep-2lv_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm --remote_ip_cache /home/billdai2/kernels/example_plugins/ctr-00-de/build/.ipcache -s --output_dir /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int --log_dir /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/logs/link --report_dir /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/reports/link --config /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/vplConfig.ini -k /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/kernel_info.dat --webtalk_flag Vitis --temp_dir /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link --no-info --iprepo /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/xo/ip_repo/xilinx_com_hls_pkt_fwd_1_0 --messageDb /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/run_link/vpl.pb /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/dr.bd.tcl
+INFO: [v++ 60-1454] Run Directory: /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/run_link
+
+****** vpl v2021.1 (64-bit)
+  **** SW Build 3246112 on 2021-06-09-14:19:56
+    ** Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+
+INFO: [VPL 60-839] Read in kernel information from file '/home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/kernel_info.dat'.
+INFO: [VPL 74-78] Compiler Version string: 2021.1
+INFO: [VPL 60-423]   Target device: xilinx_u26z_snic-sf-iep-2lv_202022_71311
+INFO: [VPL 60-1032] Extracting hardware platform to /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/vivado/vpl/.local/hw_platform
+[09:44:54] Run vpl: Step create_project: Started
+Creating Vivado project.
+[09:44:55] Run vpl: Step create_project: Completed
+[09:44:55] Run vpl: Step create_bd: Started
+[09:45:04] Run vpl: Step create_bd: Completed
+[09:45:04] Run vpl: Step update_bd: Started
+[09:45:04] Run vpl: Step update_bd: Completed
+[09:45:04] Run vpl: Step generate_target: Started
+[09:45:13] Run vpl: Step generate_target: Completed
+[09:45:13] Run vpl: Step config_hw_runs: Started
+[09:45:16] Run vpl: Step config_hw_runs: Completed
+[09:45:16] Run vpl: Step synth: Started
+[09:45:47] Block-level synthesis in progress, 3 of 38 jobs complete, 5 jobs running.
+[09:46:17] Block-level synthesis in progress, 9 of 38 jobs complete, 5 jobs running.
+[09:46:47] Block-level synthesis in progress, 14 of 38 jobs complete, 5 jobs running.
+[09:47:17] Block-level synthesis in progress, 19 of 38 jobs complete, 6 jobs running.
+[09:47:47] Block-level synthesis in progress, 26 of 38 jobs complete, 5 jobs running.
+[09:48:17] Block-level synthesis in progress, 33 of 38 jobs complete, 2 jobs running.
+[09:48:47] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[09:49:17] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[09:49:47] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[09:50:17] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[09:50:47] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[09:51:17] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[09:51:47] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[09:52:18] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[09:52:48] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[09:53:18] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[09:53:48] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[09:54:18] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[09:54:48] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[09:55:18] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[09:55:48] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[09:56:18] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[09:56:48] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[09:57:18] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[09:57:48] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[09:58:19] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[09:58:49] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[09:59:19] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[09:59:49] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:00:19] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:00:49] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:01:19] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:01:49] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:02:19] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:02:49] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:03:19] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:03:49] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:04:20] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:04:50] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:05:20] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:05:50] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:06:20] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:06:50] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:07:20] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:07:50] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:08:20] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:08:50] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:09:20] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:09:50] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:10:20] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:10:51] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:11:21] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:11:51] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:12:21] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:12:51] Block-level synthesis in progress, 37 of 38 jobs complete, 1 job running.
+[10:13:21] Top-level synthesis in progress.
+[10:13:57] Run vpl: Step synth: Completed
+[10:13:57] Run vpl: Step impl: Started
+[10:31:30] Finished 2nd of 6 tasks (FPGA linking synthesized kernels to platform). Elapsed time: 00h 46m 56s 
+
+[10:31:30] Starting logic optimization..
+[10:33:01] Phase 1 Generate And Synthesize Debug Cores
+[10:38:02] Phase 2 Retarget
+[10:39:32] Phase 3 Constant propagation
+[10:40:02] Phase 4 Sweep
+[10:41:32] Phase 5 BUFG optimization
+[10:42:33] Phase 6 Shift Register Optimization
+[10:43:03] Phase 7 Post Processing Netlist
+[10:48:34] Finished 3rd of 6 tasks (FPGA logic optimization). Elapsed time: 00h 17m 03s 
+
+[10:48:34] Starting logic placement..
+[10:49:34] Phase 1 Placer Initialization
+[10:49:34] Phase 1.1 Placer Initialization Netlist Sorting
+[10:51:34] Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+[10:52:35] Phase 1.3 Build Placer Netlist Model
+[10:57:06] Phase 1.4 Constrain Clocks/Macros
+[10:57:36] Phase 2 Global Placement
+[10:57:36] Phase 2.1 Floorplanning
+[10:58:36] Phase 2.1.1 Partition Driven Placement
+[10:58:36] Phase 2.1.1.1 PBP: Partition Driven Placement
+[10:59:36] Phase 2.1.1.2 PBP: Clock Region Placement
+[11:00:36] Phase 2.1.1.3 PBP: Compute Congestion
+[11:00:36] Phase 2.1.1.4 PBP: UpdateTiming
+[11:01:37] Phase 2.1.1.5 PBP: Add part constraints
+[11:01:37] Phase 2.2 Update Timing before SLR Path Opt
+[11:02:07] Phase 2.3 Post-Processing in Floorplanning
+[11:02:07] Phase 2.4 Global Placement Core
+[11:10:39] Phase 2.4.1 Physical Synthesis In Placer
+[11:14:40] Phase 3 Detail Placement
+[11:14:40] Phase 3.1 Commit Multi Column Macros
+[11:14:40] Phase 3.2 Commit Most Macros & LUTRAMs
+[11:16:10] Phase 3.3 Small Shape DP
+[11:16:10] Phase 3.3.1 Small Shape Clustering
+[11:16:40] Phase 3.3.2 Flow Legalize Slice Clusters
+[11:16:40] Phase 3.3.3 Slice Area Swap
+[11:17:40] Phase 3.4 Place Remaining
+[11:18:11] Phase 3.5 Re-assign LUT pins
+[11:18:11] Phase 3.6 Pipeline Register Optimization
+[11:18:11] Phase 3.7 Fast Optimization
+[11:20:11] Phase 4 Post Placement Optimization and Clean-Up
+[11:20:11] Phase 4.1 Post Commit Optimization
+[11:23:42] Phase 4.1.1 Post Placement Optimization
+[11:23:42] Phase 4.1.1.1 BUFG Insertion
+[11:23:42] Phase 1 Physical Synthesis Initialization
+[11:25:12] Phase 4.1.1.2 Post Placement Timing Optimization
+[11:36:45] Phase 4.2 Post Placement Cleanup
+[11:37:15] Phase 4.3 Placer Reporting
+[11:37:15] Phase 4.3.1 Print Estimated Congestion
+[11:38:16] Phase 4.4 Final Placement Cleanup
+[12:00:22] Finished 4th of 6 tasks (FPGA logic placement). Elapsed time: 01h 11m 48s 
+
+[12:00:22] Starting logic routing..
+[12:01:52] Phase 1 Build RT Design
+[12:05:23] Phase 2 Router Initialization
+[12:05:23] Phase 2.1 Fix Topology Constraints
+[12:05:23] Phase 2.2 Pre Route Cleanup
+[12:05:23] Phase 2.3 Global Clock Net Routing
+[12:06:23] Phase 2.4 Update Timing
+[12:11:55] Phase 2.5 Update Timing for Bus Skew
+[12:11:55] Phase 2.5.1 Update Timing
+[12:13:25] Phase 3 Initial Routing
+[12:13:25] Phase 3.1 Global Routing
+[12:14:56] Phase 4 Rip-up And Reroute
+[12:14:56] Phase 4.1 Global Iteration 0
+[12:14:56] Phase 4.1.1 Update Timing
+[12:17:56] Phase 4.2 Global Iteration 1
+[12:37:31] Phase 4.3 Global Iteration 2
+[12:43:33] Phase 4.4 Global Iteration 3
+[12:50:05] Phase 4.5 Global Iteration 4
+[12:54:06] Phase 5 Delay and Skew Optimization
+[12:54:06] Phase 5.1 Delay CleanUp
+[12:54:06] Phase 5.1.1 Update Timing
+[12:56:06] Phase 5.1.2 Update Timing
+[12:57:37] Phase 5.2 Clock Skew Optimization
+[12:57:37] Phase 6 Post Hold Fix
+[12:57:37] Phase 6.1 Hold Fix Iter
+[12:57:37] Phase 6.1.1 Update Timing
+[12:59:37] Phase 7 Leaf Clock Prog Delay Opt
+[13:13:41] Phase 7.1 Delay CleanUp
+[13:13:41] Phase 7.1.1 Update Timing
+[13:15:41] Phase 7.1.2 Update Timing
+[13:17:12] Phase 7.2 Hold Fix Iter
+[13:17:12] Phase 7.2.1 Update Timing
+[13:21:43] Phase 8 Route finalize
+[13:22:13] Phase 9 Verifying routed nets
+[13:22:13] Phase 10 Depositing Routes
+[13:23:13] Phase 11 Post Router Timing
+[13:25:14] Phase 12 Physical Synthesis in Router
+[13:25:14] Phase 12.1 Physical Synthesis Initialization
+[13:28:15] Phase 12.2 Critical Path Optimization
+[13:29:15] Finished 5th of 6 tasks (FPGA routing). Elapsed time: 01h 28m 52s 
+
+[13:29:15] Starting bitstream generation..
+[13:44:49] Creating bitmap...
+[13:45:19] Writing bitstream ./smartnic_platform_i_stage2_dynamic_dynamic_region_my_rm_partial.bit...
+[13:45:19] Finished 6th of 6 tasks (FPGA bitstream generation). Elapsed time: 00h 16m 04s 
+[13:45:40] Run vpl: Step impl: Completed
+[13:45:40] Run vpl: FINISHED. Run Status: impl Complete!
+INFO: [v++ 60-1441] [13:45:40] Run run_link: Step vpl: Completed
+Time (s): cpu = 00:01:01 ; elapsed = 04:01:07 . Memory (MB): peak = 1899.258 ; gain = 0.000 ; free physical = 64370 ; free virtual = 99183
+INFO: [v++ 60-1443] [13:45:40] Run run_link: Step rtdgen: Started
+INFO: [v++ 60-1453] Command Line: rtdgen
+INFO: [v++ 60-1454] Run Directory: /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/run_link
+INFO: [v++ 60-991] clock name 'clkwiz_kernel_clk_out1' (clock ID '0') is being mapped to clock name 'DATA_CLK' in the xclbin
+INFO: [v++ 60-1230] The compiler selected the following frequencies for the runtime controllable kernel clock(s) and scalable system clock(s): Kernel (DATA) clock: clkwiz_kernel_clk_out1 = 150
+INFO: [v++ 60-1453] Command Line: cf2sw -a /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/address_map.xml -sdsl /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/sdsl.dat -xclbin /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/xclbin_orig.xml -rtd /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/.raw.rtd -o /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/.raw.xml
+INFO: [v++ 60-1652] Cf2sw returned exit code: 0
+INFO: [v++ 60-1441] [13:45:41] Run run_link: Step rtdgen: Completed
+Time (s): cpu = 00:00:00.95 ; elapsed = 00:00:01 . Memory (MB): peak = 1899.258 ; gain = 0.000 ; free physical = 64391 ; free virtual = 99205
+INFO: [v++ 60-1443] [13:45:41] Run run_link: Step xclbinutil: Started
+INFO: [v++ 60-1453] Command Line: xclbinutil --add-section BITSTREAM:RAW:/home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/partial.bit --force --target hw --key-value SYS:dfx_enable:true --add-section :JSON:/home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/.raw.rtd --add-section CLOCK_FREQ_TOPOLOGY:JSON:/home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/.raw_xml.rtd --add-section BUILD_METADATA:JSON:/home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/.raw_build.rtd --add-section EMBEDDED_METADATA:RAW:/home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/.raw.xml --add-section SYSTEM_METADATA:RAW:/home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/systemDiagramModelSlrBaseAddress.json --output /home/billdai2/kernels/example_plugins/ctr-00-de/build/.raw.xclbin
+INFO: [v++ 60-1454] Run Directory: /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/run_link
+XRT Build Version: 2.11.0 (Vitis)
+       Build Date: 2021-05-09 10:44:26
+          Hash ID: bd505ed07a214de4e81766cde606efa4f8eb1bbb
+Creating a default 'in-memory' xclbin image.
+
+Section: 'BITSTREAM'(0) was successfully added.
+Size   : 7096081 bytes
+Format : RAW
+File   : '/home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/partial.bit'
+
+Section: 'MEM_TOPOLOGY'(6) was successfully added.
+Format : JSON
+File   : 'mem_topology'
+
+Section: 'IP_LAYOUT'(8) was successfully added.
+Format : JSON
+File   : 'ip_layout'
+WARNING: Skipping CONNECTIVITY section for count size is zero.
+WARNING: Section 'CONNECTIVITY' content is empty.  No data in the given JSON file.
+
+Section: 'CONNECTIVITY'(7) was empty.  No action taken.
+Format : JSON
+File   : 'connectivity'
+
+Section: 'CLOCK_FREQ_TOPOLOGY'(11) was successfully added.
+Size   : 138 bytes
+Format : JSON
+File   : '/home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/.raw_xml.rtd'
+
+Section: 'BUILD_METADATA'(14) was successfully added.
+Size   : 5828 bytes
+Format : JSON
+File   : '/home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/.raw_build.rtd'
+
+Section: 'EMBEDDED_METADATA'(2) was successfully added.
+Size   : 240591 bytes
+Format : RAW
+File   : '/home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/.raw.xml'
+
+Section: 'SYSTEM_METADATA'(22) was successfully added.
+Size   : 10323 bytes
+Format : RAW
+File   : '/home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/int/systemDiagramModelSlrBaseAddress.json'
+Successfully wrote (7362290 bytes) to the output file: /home/billdai2/kernels/example_plugins/ctr-00-de/build/.raw.xclbin
+Leaving xclbinutil.
+INFO: [v++ 60-1441] [13:45:42] Run run_link: Step xclbinutil: Completed
+Time (s): cpu = 00:00:00.68 ; elapsed = 00:00:00.74 . Memory (MB): peak = 1899.258 ; gain = 0.000 ; free physical = 64385 ; free virtual = 99206
+INFO: [v++ 60-1443] [13:45:42] Run run_link: Step xclbinutilinfo: Started
+INFO: [v++ 60-1453] Command Line: xclbinutil --quiet --force --info /home/billdai2/kernels/example_plugins/ctr-00-de/build/.raw.xclbin.info --input /home/billdai2/kernels/example_plugins/ctr-00-de/build/.raw.xclbin
+INFO: [v++ 60-1454] Run Directory: /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/run_link
+INFO: [v++ 60-1441] [13:45:43] Run run_link: Step xclbinutilinfo: Completed
+Time (s): cpu = 00:00:00.73 ; elapsed = 00:00:00.78 . Memory (MB): peak = 1899.258 ; gain = 0.000 ; free physical = 64386 ; free virtual = 99207
+INFO: [v++ 60-1443] [13:45:43] Run run_link: Step generate_sc_driver: Started
+INFO: [v++ 60-1453] Command Line: 
+INFO: [v++ 60-1454] Run Directory: /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/link/run_link
+INFO: [v++ 60-1441] [13:45:43] Run run_link: Step generate_sc_driver: Completed
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1899.258 ; gain = 0.000 ; free physical = 64386 ; free virtual = 99207
+WARNING: [v++ 60-2336] Parameter compiler.enableSlrComputeUnitDrc was set to true, but no SLRs were specified via the command line.
+INFO: [v++ 60-244] Generating system estimate report...
+INFO: [v++ 60-1092] Generated system estimate report: /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/reports/link/system_estimate_.raw.xtxt
+INFO: [v++ 60-586] Created /home/billdai2/kernels/example_plugins/ctr-00-de/build/.raw.ltx
+INFO: [v++ 60-586] Created /home/billdai2/kernels/example_plugins/ctr-00-de/build/.raw.xclbin
+INFO: [v++ 60-1307] Run completed. Additional information can be found in:
+	Guidance: /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/reports/link/v++_link_.raw_guidance.html
+	Timing Report: /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/reports/link/imp/impl_1_xilinx_u26z_snic-sf-iep-2lv_202022_71311_bb_locked_timing_summary_routed.rpt
+	Vivado Log: /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/logs/link/vivado.log
+	Steps Log File: /home/billdai2/kernels/example_plugins/ctr-00-de/build/_x/logs/link/link.steps.log
+
+INFO: [v++ 60-2343] Use the vitis_analyzer tool to visualize and navigate the relevant reports. Run the following command. 
+    vitis_analyzer /home/billdai2/kernels/example_plugins/ctr-00-de/build/.raw.xclbin.link_summary 
+INFO: [v++ 60-791] Total elapsed time: 4h 1m 39s
+INFO: [v++ 60-1653] Closing dispatch client.

@@ -1,0 +1,13 @@
+Thu Mar  2 21:11:35 2023: Server was asked to start on port: '44063'
+Thu Mar  2 21:11:35 2023: Server is using token UUID: 'a03e3c15-1a4d-47a2-85e0-4ae536b23c3b'
+Thu Mar  2 21:11:35 2023: Attempting to start server on port '44063'
+Thu Mar  2 21:11:35 2023: XRC main fifo: created main fifo '/tmp/xrcmaina03e3c15-1a4d-47a2-85e0-4ae536b23c3b', fd read = 13
+Thu Mar  2 21:11:35 2023: Running Rule Check Server
+Thu Mar  2 21:11:35 2023: Version 1.6.1
+Thu Mar  2 21:11:36 2023: Rule Check Server: Accepted socket connection from client
+Thu Mar  2 21:11:36 2023: EXCHANGE_TOKEN received, server token: a03e3c15-1a4d-47a2-85e0-4ae536b23c3b, passed token: a03e3c15-1a4d-47a2-85e0-4ae536b23c3b
+Thu Mar  2 21:11:36 2023: SESSION_MGR: creating session with session uuid: 'abb1c6c6-79ad-4405-aae8-043358235d7b' and name 'v++_link_.raw'
+Thu Mar  2 21:11:47 2023: Rule Check Server: Accepted socket connection from client
+Thu Mar  2 21:12:17 2023: Rule Check Server: Accepted socket connection from client
+Thu Mar  2 21:41:53 2023: Rule Check Server: Accepted socket connection from client
+Fri Mar  3 01:18:14 2023: SESSION_MGR: closing session for UUID 'abb1c6c6-79ad-4405-aae8-043358235d7b' with name 'v++_link_.raw'

@@ -1,0 +1,57 @@
+===============================================================================
+Version:    v++ v2021.1 (64-bit)
+Build:      SW Build 3246112 on 2021-06-09-14:19:56
+Copyright:  Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+Created:    Fri Mar  3 01:18:14 2023
+===============================================================================
+
+-------------------------------------------------------------------------------
+Design Name:             .raw
+Target Device:           xilinx:u26z:snic-sf-iep-2lv:202022.71311
+Target Clock:            250.000000MHz
+Total number of kernels: 1
+-------------------------------------------------------------------------------
+
+Kernel Summary
+Kernel Name  Type  Target              OpenCL Library  Compute Units
+-----------  ----  ------------------  --------------  -------------
+ctr_rec      c     fpga0:OCL_REGION_0  .raw            1
+
+
+-------------------------------------------------------------------------------
+OpenCL Binary:     .raw
+Kernels mapped to: clc_region
+
+Timing Information (MHz)
+Compute Unit  Kernel Name  Module Name                       Target Frequency  Estimated Frequency
+------------  -----------  --------------------------------  ----------------  -------------------
+ctr_rec       ctr_rec      dupStrm                           250               684.931519
+ctr_rec       ctr_rec      updateKey                         250               523.012573
+ctr_rec       ctr_rec      process_r                         250               638.162109
+ctr_rec       ctr_rec      writePacket_Pipeline_PACKET_EMIT  250               313.479614
+ctr_rec       ctr_rec      writePacket                       250               313.479614
+ctr_rec       ctr_rec      storeLast                         250               684.931519
+ctr_rec       ctr_rec      ctr_rec                           250               313.479614
+
+Latency Information
+Compute Unit  Kernel Name  Module Name                       Start Interval  Best (cycles)  Avg (cycles)  Worst (cycles)  Best (absolute)  Avg (absolute)  Worst (absolute)
+------------  -----------  --------------------------------  --------------  -------------  ------------  --------------  ---------------  --------------  ----------------
+ctr_rec       ctr_rec      dupStrm                           undef           undef          undef         undef           undef            undef           undef
+ctr_rec       ctr_rec      updateKey                         12              12             12            12              48.000 ns        48.000 ns       48.000 ns
+ctr_rec       ctr_rec      process_r                         1               19             19            19              76.000 ns        76.000 ns       76.000 ns
+ctr_rec       ctr_rec      writePacket_Pipeline_PACKET_EMIT  undef           undef          undef         undef           undef            undef           undef
+ctr_rec       ctr_rec      writePacket                       undef           undef          undef         undef           undef            undef           undef
+ctr_rec       ctr_rec      storeLast                         undef           undef          undef         undef           undef            undef           undef
+ctr_rec       ctr_rec      ctr_rec                           undef           undef          undef         undef           undef            undef           undef
+
+Area Information
+Compute Unit  Kernel Name  Module Name                       FF     LUT     DSP  BRAM  URAM
+------------  -----------  --------------------------------  -----  ------  ---  ----  ----
+ctr_rec       ctr_rec      dupStrm                           583    69      0    0     0
+ctr_rec       ctr_rec      updateKey                         1652   324     0    0     0
+ctr_rec       ctr_rec      process_r                         3156   5154    0    0     0
+ctr_rec       ctr_rec      writePacket_Pipeline_PACKET_EMIT  44857  139085  0    0     0
+ctr_rec       ctr_rec      writePacket                       52234  145796  0    0     0
+ctr_rec       ctr_rec      storeLast                         2      16      0    0     0
+ctr_rec       ctr_rec      ctr_rec                           53644  149257  0    1     0
+-------------------------------------------------------------------------------

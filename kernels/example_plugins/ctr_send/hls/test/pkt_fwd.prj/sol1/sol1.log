@@ -1,0 +1,190 @@
+==============================================================
+Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2021.1 (64-bit)
+Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
+==============================================================
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+INFO: [HLS 200-1510] Running: set_part xcvu23p-vsva1365-2LV-e 
+INFO: [HLS 200-1611] Setting target device to 'xcvu23p-vsva1365-2LV-e'
+INFO: [HLS 200-1510] Running: create_clock -period 2.5 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 2.5ns.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch GCC as the compiler.
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-111] Finished Command csim_design CPU user time: 4.77 seconds. CPU system time: 0.55 seconds. Elapsed time: 4.48 seconds; current allocated memory: 250.316 MB.
+INFO: [HLS 200-1510] Running: csynth_design 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 250.520 MB.
+INFO: [HLS 200-10] Analyzing design file '../ctr_send.cpp' ... 
+WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: ../ctr_send.cpp:692:9
+WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: ../ctr_send.cpp:695:9
+WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: ../ctr_send.cpp:698:9
+WARNING: [HLS 207-5528] Ignore interface attribute or pragma which is not used in top function: ../ctr_send.cpp:676:9
+WARNING: [HLS 207-5301] unused parameter 'print': /tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_int_base.h:792:16
+WARNING: [HLS 207-5301] unused parameter 'cipherkey': .././aes.hpp:143:31
+WARNING: [HLS 207-5301] unused parameter 'plaintext': .././aes.hpp:151:31
+WARNING: [HLS 207-5301] unused parameter 'cipherkey': .././aes.hpp:151:53
+WARNING: [HLS 207-5301] unused parameter 'ciphertext': .././aes.hpp:151:78
+WARNING: [HLS 207-5301] unused parameter 'cipherkey': .././aes.hpp:206:55
+WARNING: [HLS 207-5301] unused parameter 'cipherkey': .././aes.hpp:362:55
+WARNING: [HLS 207-5301] unused parameter 'cipherkey': .././aes.hpp:469:55
+WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: ../ctr_send.cpp:692:9
+WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: ../ctr_send.cpp:695:9
+WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: ../ctr_send.cpp:698:9
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 3.95 seconds. CPU system time: 0.44 seconds. Elapsed time: 4.37 seconds; current allocated memory: 252.770 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
+INFO: [HLS 214-279] Initial Interval estimation mode is set into default.
+INFO: [HLS 214-284] Auto array partition mode is set into default.
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_user_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:314:57)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_dest_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:317:61)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_id_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:317:43)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_user_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:316:54)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_dest_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:315:46)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_id_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:315:30)
+INFO: [HLS 214-131] Inlining function 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&)' (../ctr_send.cpp:46:20)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<64>, 0>::write(ap_uint<64> const&)' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&)' (../ctr_send.cpp:53:22)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::write(ap_uint<513> const&)' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&)' (../ctr_send.cpp:52:22)
+INFO: [HLS 214-131] Inlining function 'xf::security::aesTable::aesTable()' into 'xf::security::aesEnc<128>::aesEnc()' (.././aes.hpp:439:5)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::read(ap_uint<513>&)' into 'hls::stream<ap_uint<513>, 0>::read()' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:156:9)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<64>, 0>::read(ap_uint<64>&)' into 'hls::stream<ap_uint<64>, 0>::read()' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:156:9)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_user_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:304:51)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_dest_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:307:26)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_id_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:306:68)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_user_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:306:37)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_dest_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:305:40)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_id_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:305:24)
+INFO: [HLS 214-131] Inlining function 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_send.cpp:642:17)
+INFO: [HLS 214-131] Inlining function 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_send.cpp:619:29)
+INFO: [HLS 214-131] Inlining function 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_send.cpp:537:29)
+INFO: [HLS 214-131] Inlining function 'xf::security::aesEnc<128>::aesEnc()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_send.cpp:338:31)
+INFO: [HLS 214-131] Inlining function 'xf::security::aesEnc<128>::aesEnc()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_send.cpp:339:31)
+INFO: [HLS 214-131] Inlining function 'xf::security::aesEnc<128>::aesEnc()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_send.cpp:340:31)
+INFO: [HLS 214-131] Inlining function 'xf::security::aesEnc<128>::aesEnc()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_send.cpp:341:31)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::read()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_send.cpp:385:43)
+INFO: [HLS 214-131] Inlining function 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_send.cpp:449:29)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<64>, 0>::read()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_send.cpp:387:27)
+INFO: [HLS 214-131] Inlining function 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_send.cpp:423:17)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::stream(char const*)' into 'ctr_send' (../ctr_send.cpp:690:33)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::stream(char const*)' into 'ctr_send' (../ctr_send.cpp:693:33)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<64>, 0>::stream(char const*)' into 'ctr_send' (../ctr_send.cpp:696:35)
+INFO: [HLS 214-210] Disaggregating variable 'cipher_3' (../ctr_send.cpp:341:31)
+INFO: [HLS 214-210] Disaggregating variable 'cipher_2' (../ctr_send.cpp:340:31)
+INFO: [HLS 214-210] Disaggregating variable 'cipher_1' (../ctr_send.cpp:339:31)
+INFO: [HLS 214-210] Disaggregating variable 'cipher_0' (../ctr_send.cpp:338:31)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_480_2' (.././aes.hpp:480:31) in function 'xf::security::aesEnc<128>::process' completely with a factor of 16 (.././aes.hpp:469:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_506_3' (.././aes.hpp:506:31) in function 'xf::security::aesEnc<128>::process' completely with a factor of 16 (.././aes.hpp:469:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_516_4' (.././aes.hpp:516:35) in function 'xf::security::aesEnc<128>::process' completely with a factor of 4 (.././aes.hpp:469:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_125_1' (../ctr_send.cpp:125:27) in function 'getUnsigned<352, 16, 512>' completely with a factor of 2 (../ctr_send.cpp:116:0)
+INFO: [HLS 214-178] Inlining function 'ap_uint<16> getUnsigned<352, 16, 512>(ap_uint<512>&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_send.cpp:317:0)
+INFO: [HLS 214-248] Applying array_partition to 'latch': Complete partitioning on dimension 1. (../ctr_send.cpp:671:0)
+INFO: [HLS 214-270] Starting automatic array partition analysis...
+INFO: [HLS 214-131] Inlining function '_llvm.fpga.pack.none.i513.s_struct.ap_uints' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&) (.1)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:174:9)
+INFO: [HLS 214-131] Inlining function '_llvm.fpga.pack.none.i64.s_struct.ap_uint.14s' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&) (.1)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:174:9)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 5.75 seconds. CPU system time: 0.32 seconds. Elapsed time: 6.08 seconds; current allocated memory: 256.587 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 256.589 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.13 seconds. CPU system time: 0 seconds. Elapsed time: 0.12 seconds; current allocated memory: 276.977 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+WARNING: [SYNCHK 200-23] /tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_int_ref.h:674: variable-indexed range selection may cause suboptimal QoR.
+INFO: [SYNCHK 200-10] 0 error(s), 1 warning(s).
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.21 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.22 seconds; current allocated memory: 307.217 MB.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_0' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_1' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_2' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_3' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_4' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_5' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_6' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_7' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_8' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_9' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_10' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_11' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_12' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_13' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_14' as it is incompatible with its interface mode 's_axilite'.
+WARNING: [XFORM 203-803] Dropped interface mode 'ap_auto' on 'latch_15' as it is incompatible with its interface mode 's_axilite'.
+INFO: [XFORM 203-502] Unrolling all loops for pipelining in function 'xf::security::aesEnc<128>::process' (.././aes.hpp:470:13).
+INFO: [HLS 200-489] Unrolling loop 'VITIS_LOOP_478_1' (.././aes.hpp:470) in function 'xf::security::aesEnc<128>::process' completely with a factor of 10.
+INFO: [XFORM 203-101] Partitioning array 'cipher_0.key_list.V' (../ctr_send.cpp:338) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'cipher_1.key_list.V' (../ctr_send.cpp:339) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'cipher_2.key_list.V' (../ctr_send.cpp:340) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'cipher_3.key_list.V' (../ctr_send.cpp:341) in dimension 1 completely.
+WARNING: [HLS 200-786] Detected dataflow-on-top in function  'ctr_send' (../ctr_send.cpp:693:1)  with default interface mode 'ap_ctrl_hs'. Overlapped execution of successive kernel calls will not happen unless interface mode 'ap_ctrl_chain' is used (or 'ap_ctrl_none' for a purely data-driven design).
+INFO: [XFORM 203-712] Applying dataflow to function 'ctr_send' (../ctr_send.cpp:693:1), detected/extracted 2 process function(s): 
+	 'dupStrm'
+	 'writePacket'.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (../ctr_send.cpp:425:7) in function 'writePacket'... converting 7 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (../ctr_send.cpp:544:79) to (../ctr_send.cpp:555:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (../ctr_send.cpp:571:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (../ctr_send.cpp:590:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (../ctr_send.cpp:612:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (../ctr_send.cpp:458:80) to (../ctr_send.cpp:470:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (../ctr_send.cpp:487:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (../ctr_send.cpp:507:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (../ctr_send.cpp:530:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-11] Balancing expressions in function 'xf::security::aesEnc<128>::process' (.././aes.hpp:509:5)...432 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 1.18 seconds. CPU system time: 0.02 seconds. Elapsed time: 1.2 seconds; current allocated memory: 360.385 MB.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.74 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.75 seconds; current allocated memory: 427.958 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'ctr_send' ...
+WARNING: [SYN 201-103] Legalizing function name 'process' to 'process_r'.
+WARNING: [SYN 201-107] Renaming port name 'ctr_send/table' to 'ctr_send/table_r' to avoid the conflict with HDL keywords or other object names.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dupStrm' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'LOOP_DUP_STRM'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'LOOP_DUP_STRM'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.1 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.11 seconds; current allocated memory: 429.230 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 429.371 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'updateKey' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_449_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'VITIS_LOOP_449_1'
+WARNING: [HLS 200-871] Estimated clock period (2.416ns) exceeds the target (target clock period: 2.5ns, clock uncertainty: 0.675ns, effective delay budget: 1.825ns).
+WARNING: [HLS 200-1016] The critical path in module 'updateKey' consists of the following:	'load' operation ('lhs.V') on array 'this_0_ssbox' [36]  (1.17 ns)
+	'xor' operation ('ret') [38]  (0 ns)
+	'xor' operation ('xor_ln1529') [52]  (0.228 ns)
+	'xor' operation ('xor_ln1529_1') [54]  (0.21 ns)
+	'xor' operation ('xor_ln1529_2') [56]  (0.21 ns)
+	'xor' operation ('xor_ln1529_3') [57]  (0.21 ns)
+	'store' operation ('p_Val2_s_write_ln414') of variable '__Result__' on local variable '__Val2__' [93]  (0.387 ns)
+
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 429.695 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 430.134 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'process_r' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining function 'process'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 0, Final II = 1, Depth = 38, function 'process'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.97 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.98 seconds; current allocated memory: 437.261 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1.57 seconds. CPU system time: 0 seconds. Elapsed time: 1.57 seconds; current allocated memory: 444.019 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'writePacket_Pipeline_PACKET_EMIT' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'PACKET_EMIT'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 42, loop 'PACKET_EMIT'
+WARNING: [HLS 200-871] Estimated clock period (2.23ns) exceeds the target (target clock period: 2.5ns, clock uncertainty: 0.675ns, effective delay budget: 1.825ns).

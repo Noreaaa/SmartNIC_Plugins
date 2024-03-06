@@ -1,0 +1,69 @@
+===============================================================================
+Version:    v++ v2021.1 (64-bit)
+Build:      SW Build 3246112 on 2021-06-09-14:19:56
+Copyright:  Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+Created:    Sun Jan  8 12:04:39 2023
+===============================================================================
+
+-------------------------------------------------------------------------------
+Design Name:             pkt_fwd
+Target Device:           xilinx:u26z:snic-sf-iep-2lv:202022.71311
+Target Clock:            250.000000MHz
+Total number of kernels: 1
+-------------------------------------------------------------------------------
+
+Kernel Summary
+Kernel Name  Type  Target              OpenCL Library  Compute Units
+-----------  ----  ------------------  --------------  -------------
+pkt_fwd      c     fpga0:OCL_REGION_0  pkt_fwd         1
+
+
+-------------------------------------------------------------------------------
+OpenCL Binary:     pkt_fwd
+Kernels mapped to: clc_region
+
+Timing Information (MHz)
+Compute Unit  Kernel Name  Module Name                                 Target Frequency  Estimated Frequency
+------------  -----------  ------------------------------------------  ----------------  -------------------
+pkt_fwd_1     pkt_fwd      dupStrm                                     250               684.931519
+pkt_fwd_1     pkt_fwd      analyzeHeader_Pipeline_RESET_REG            250               564.971741
+pkt_fwd_1     pkt_fwd      analyzeHeader_Pipeline_LOOP_ANALYZE_HEADER  250               386.697601
+pkt_fwd_1     pkt_fwd      analyzeHeader                               250               386.697601
+pkt_fwd_1     pkt_fwd      updateKey                                   250               523.012573
+pkt_fwd_1     pkt_fwd      process_1                                   250               638.162109
+pkt_fwd_1     pkt_fwd      process_r                                   250               668.896301
+pkt_fwd_1     pkt_fwd      writePacket_Pipeline_PACKET_EMIT            250               638.162109
+pkt_fwd_1     pkt_fwd      writePacket                                 250               523.012573
+pkt_fwd_1     pkt_fwd      storeLast                                   250               684.931519
+pkt_fwd_1     pkt_fwd      pkt_fwd                                     250               386.697601
+
+Latency Information
+Compute Unit  Kernel Name  Module Name                                 Start Interval  Best (cycles)  Avg (cycles)  Worst (cycles)  Best (absolute)  Avg (absolute)  Worst (absolute)
+------------  -----------  ------------------------------------------  --------------  -------------  ------------  --------------  ---------------  --------------  ----------------
+pkt_fwd_1     pkt_fwd      dupStrm                                     undef           undef          undef         undef           undef            undef           undef
+pkt_fwd_1     pkt_fwd      analyzeHeader_Pipeline_RESET_REG            258             258            258           258             1.032 us         1.032 us        1.032 us
+pkt_fwd_1     pkt_fwd      analyzeHeader_Pipeline_LOOP_ANALYZE_HEADER  undef           undef          undef         undef           undef            undef           undef
+pkt_fwd_1     pkt_fwd      analyzeHeader                               undef           undef          undef         undef           undef            undef           undef
+pkt_fwd_1     pkt_fwd      updateKey                                   12              12             12            12              48.000 ns        48.000 ns       48.000 ns
+pkt_fwd_1     pkt_fwd      process_1                                   1               19             19            19              76.000 ns        76.000 ns       76.000 ns
+pkt_fwd_1     pkt_fwd      process_r                                   1               19             19            19              76.000 ns        76.000 ns       76.000 ns
+pkt_fwd_1     pkt_fwd      writePacket_Pipeline_PACKET_EMIT            undef           undef          undef         undef           undef            undef           undef
+pkt_fwd_1     pkt_fwd      writePacket                                 undef           undef          undef         undef           undef            undef           undef
+pkt_fwd_1     pkt_fwd      storeLast                                   undef           undef          undef         undef           undef            undef           undef
+pkt_fwd_1     pkt_fwd      pkt_fwd                                     undef           undef          undef         undef           undef            undef           undef
+
+Area Information
+Compute Unit  Kernel Name  Module Name                                 FF     LUT    DSP  BRAM  URAM
+------------  -----------  ------------------------------------------  -----  -----  ---  ----  ----
+pkt_fwd_1     pkt_fwd      dupStrm                                     583    78     0    0     0
+pkt_fwd_1     pkt_fwd      analyzeHeader_Pipeline_RESET_REG            12     65     0    0     0
+pkt_fwd_1     pkt_fwd      analyzeHeader_Pipeline_LOOP_ANALYZE_HEADER  678    219    0    0     0
+pkt_fwd_1     pkt_fwd      analyzeHeader                               697    404    0    0     0
+pkt_fwd_1     pkt_fwd      updateKey                                   1660   357    0    0     0
+pkt_fwd_1     pkt_fwd      process_1                                   3180   5252   0    0     0
+pkt_fwd_1     pkt_fwd      process_r                                   1172   3458   0    0     0
+pkt_fwd_1     pkt_fwd      writePacket_Pipeline_PACKET_EMIT            8258   16296  0    0     0
+pkt_fwd_1     pkt_fwd      writePacket                                 11205  16715  0    0     0
+pkt_fwd_1     pkt_fwd      storeLast                                   2      16     0    0     0
+pkt_fwd_1     pkt_fwd      pkt_fwd                                     13328  21682  0    1     0
+-------------------------------------------------------------------------------

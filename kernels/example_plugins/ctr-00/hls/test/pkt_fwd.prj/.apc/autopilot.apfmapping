@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<autopilotfilemapping:AutoPilotFileMapping xmlns:autopilotfilemapping="www.autoesl.com/autopilotfilemapping">
+  <source>
+    <originFiles name="pkt_fwd.cpp" path="/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-4.213/example_plugins/hls_pkt_fwd_mae2p_p2vnr_orig/hls/pkt_fwd.cpp"/>
+  </source>
+  <testbench>
+    <originFiles name="test.cpp" path="/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-4.213/example_plugins/hls_pkt_fwd_mae2p_p2vnr_orig/hls/test/test.cpp"/>
+    <originFiles name="test_nop.bin" path="/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-4.213/example_plugins/hls_pkt_fwd_mae2p_p2vnr_orig/hls/test/test_nop.bin"/>
+    <originFiles name="test_drop.bin" path="/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-4.213/example_plugins/hls_pkt_fwd_mae2p_p2vnr_orig/hls/test/test_drop.bin"/>
+  </testbench>
+</autopilotfilemapping:AutoPilotFileMapping>

@@ -1,0 +1,10 @@
+INFO: [v++ 60-1306] Additional information associated with this v++ compile can be found at:
+	Reports: /home/billdai2/tmp/example_plugins/single_cipher/_x/reports/pkt_fwd
+	Log files: /home/billdai2/tmp/example_plugins/single_cipher/_x/logs/pkt_fwd
+INFO: [v++ 60-1548] Creating build summary session with primary output /home/billdai2/tmp/example_plugins/single_cipher/pkt_fwd.xo.compile_summary, at Fri Dec  9 00:14:32 2022
+INFO: [v++ 60-1316] Initiating connection to rulecheck server, at Fri Dec  9 00:14:32 2022
+INFO: [v++ 60-1315] Creating rulecheck session with output '/home/billdai2/tmp/example_plugins/single_cipher/_x/reports/pkt_fwd/v++_compile_pkt_fwd_guidance.html', at Fri Dec  9 00:14:33 2022
+CRITICAL WARNING: [v++ 74-60] Exception parsing platform: hardware platform file '/home/billdai2/hw/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xsa' does not exist
+ERROR: [v++ 60-587] Failed to add a platform: 
+ERROR: [v++ 60-592] Failed to finish compilation
+INFO: [v++ 60-1653] Closing dispatch client.

@@ -1,0 +1,17 @@
+comment:
+exclude_exts:
+  - md
+  - pyc
+  - json
+  - yaml
+  - cfg
+  - xci
+  - xml
+  - ini
+exclude_files:
+  - LICENSE
+  - example_plugins/rfc781demo/distfiles/README
+  - example_plugins/rfc781demo/host/README
+license: |
+  SPDX-License-Identifier: Apache-2.0
+  X-SPDX-Copyright-Text: (c) Copyright {{year}} Xilinx, Inc.

@@ -1,0 +1,1014 @@
+
+****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2021.1 (64-bit)
+  **** SW Build 3247384 on Thu Jun 10 19:36:07 MDT 2021
+  **** IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
+    ** Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
+
+source /tools/Xilinx/Vitis_HLS/2021.1/scripts/vitis_hls/hls.tcl -notrace
+INFO: Applying HLS Y2K22 patch v1.2 for IP revision
+INFO: [HLS 200-10] Running '/tools/Xilinx/Vitis_HLS/2021.1/bin/unwrapped/lnx64.o/vitis_hls'
+INFO: [HLS 200-10] For user 'billdai2' on host 'escad-smartnic-000' (Linux_x86_64 version 5.4.0-137-generic) on Wed Mar 22 00:27:21 UTC 2023
+INFO: [HLS 200-10] On os Ubuntu 20.04.5 LTS
+INFO: [HLS 200-10] In directory '/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test'
+Sourcing Tcl script 'run_hls.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset pkt_fwd.prj 
+INFO: [HLS 200-10] Opening and resetting project '/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj'.
+WARNING: [HLS 200-40] No /home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sol1.aps file found.
+INFO: [HLS 200-1510] Running: add_files ../ctr_unified_send.cpp -cflags -I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5 
+INFO: [HLS 200-10] Adding design file '../ctr_unified_send.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb test.cpp test_nop.bin test_drop.bin -cflags -I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1 
+INFO: [HLS 200-10] Adding test bench file 'test.cpp' to the project
+INFO: [HLS 200-10] Adding test bench file 'test_nop.bin' to the project
+INFO: [HLS 200-10] Adding test bench file 'test_drop.bin' to the project
+INFO: [HLS 200-1510] Running: set_top ctr_unified_send 
+INFO: [HLS 200-1510] Running: open_solution -reset sol1 
+INFO: [HLS 200-10] Creating and opening solution '/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+WARNING: [HLS 200-40] No /home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sol1.aps file found.
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-1505.html
+INFO: [HLS 200-1510] Running: set_part xcvu23p-vsva1365-2LV-e 
+INFO: [HLS 200-1611] Setting target device to 'xcvu23p-vsva1365-2LV-e'
+INFO: [HLS 200-1510] Running: create_clock -period 2.5 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 2.5ns.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch GCC as the compiler.
+   Compiling ../../../../test.cpp in debug mode
+   Compiling ../../../../../ctr_unified_send.cpp in debug mode
+   Generating csim.exe
+OFFSET_PACKET_META    = 0
+OFFSET_META_CH_LEN    = 24
+OFFSET_ETHER_TYPE     = 320
+OFFSET_IP_VERSION     = 340
+OFFSET_IP_HEADER_LEN  = 336
+OFFSET_IP_TOTAL_LEN   = 352
+OFFSET_IP_PROTOCOL    = 408
+OFFSET_UDP_DEST_PORT  = 16
+OFFSET_UDP_LEN        = 32
+OFFSET_UDP_CHECKSUM   = 48
+OFFSET_CMD_ACT_ID     = 64
+OFFSET_CMD_TABLE_KEY  = 72
+OFFSET_PAYLOAD        = 48
+-------------------- input ---------------------
+total_xfer: 3
+packet 0:
+ 00 00 00 be 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 94 00 00 00 00 00 11 ba 5a 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f 20 21 22 23 24 25 26 27 28 29 2a 2b 2c 2d 2e 2f 30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0
+total_xfer: 3
+packet 1:
+ 00 00 00 81 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 57 00 00 00 00 00 11 ba 97 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f 20 21 22 23 24 25 26 27 28 29 2a 2b 2c 2d 2e 2f 30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f
+  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+total_xfer: 3
+packet 2:
+ 00 00 00 91 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 67 00 00 00 00 00 11 ba 87 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f 20 21 22 23 24 25 26 27 28 29 2a 2b 2c 2d 2e 2f 30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+total_xfer: 3
+packet 3:
+ 00 00 00 a1 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 77 00 00 00 00 00 11 ba 77 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f 20 21 22 23 24 25 26 27 28 29 2a 2b 2c 2d 2e 2f 30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+total_xfer: 3
+packet 4:
+ 00 00 00 b1 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 87 00 00 00 00 00 11 ba 67 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f 20 21 22 23 24 25 26 27 28 29 2a 2b 2c 2d 2e 2f 30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+-------------------- output --------------------
+packet 0:
+ip header:0x05ABA11000000000094000045
+checksum:0x5aba
+correct checksum
+ 00 00 00 be 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 94 00 00 00 00 00 11 ba 5a 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 43 ea ad 92 96 0e 37 71 56 79 3a 05 06 7a 90 e7 fe c4 77 10 01 0f 7a 67 5e be aa 96 d8 c6 32 16 05 92 4c bb ce 2f 95 2c 67 b5 3e 57 94 73 dc 48 bd 12 2c aa 6e 50 47 7b e4 36
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ df ee 30 95 05 a4 81 b9 35 cc f2 03 7a db f5 f6 1f e2 42 3e 09 2c 0d ab 79 d5 0d 2b c1 ba 39 4f d5 e9 69 29 e2 66 9d fd 8f d8 ea 8a a4 31 3d fa 02 15 1a 16 03 6f 5b cc 00 a9 ae e6 1e c7 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0
+packet 1:
+ip header:0x097BA11000000000057000045
+checksum:0x97ba
+correct checksum
+ 00 00 00 81 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 57 00 00 00 00 00 11 ba 97 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 43 ea ad 92 96 0e 37 71 56 79 3a 05 06 7a 90 e7 fe c4 77 10 01 0f 7a 67 5e be aa 96 d8 c6 32 16 05 92 4c bb ce 2f 95 2c 67 b5 3e 57 94 73 dc 48 bd 12 2c aa 6e 50 47 7b e4 36
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ df 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+packet 2:
+ip header:0x087BA11000000000067000045
+checksum:0x87ba
+correct checksum
+ 00 00 00 91 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 67 00 00 00 00 00 11 ba 87 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 43 ea ad 92 96 0e 37 71 56 79 3a 05 06 7a 90 e7 fe c4 77 10 01 0f 7a 67 5e be aa 96 d8 c6 32 16 05 92 4c bb ce 2f 95 2c 67 b5 3e 57 94 73 dc 48 bd 12 2c aa 6e 50 47 7b e4 36
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ df ee 30 95 05 a4 81 b9 35 cc f2 03 7a db f5 f6 1f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+packet 3:
+ip header:0x077BA11000000000077000045
+checksum:0x77ba
+correct checksum
+ 00 00 00 a1 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 77 00 00 00 00 00 11 ba 77 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 43 ea ad 92 96 0e 37 71 56 79 3a 05 06 7a 90 e7 fe c4 77 10 01 0f 7a 67 5e be aa 96 d8 c6 32 16 05 92 4c bb ce 2f 95 2c 67 b5 3e 57 94 73 dc 48 bd 12 2c aa 6e 50 47 7b e4 36
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ df ee 30 95 05 a4 81 b9 35 cc f2 03 7a db f5 f6 1f e2 42 3e 09 2c 0d ab 79 d5 0d 2b c1 ba 39 4f d5 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+packet 4:
+ip header:0x067BA11000000000087000045
+checksum:0x67ba
+correct checksum
+ 00 00 00 b1 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 87 00 00 00 00 00 11 ba 67 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 43 ea ad 92 96 0e 37 71 56 79 3a 05 06 7a 90 e7 fe c4 77 10 01 0f 7a 67 5e be aa 96 d8 c6 32 16 05 92 4c bb ce 2f 95 2c 67 b5 3e 57 94 73 dc 48 bd 12 2c aa 6e 50 47 7b e4 36
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ df ee 30 95 05 a4 81 b9 35 cc f2 03 7a db f5 f6 1f e2 42 3e 09 2c 0d ab 79 d5 0d 2b c1 ba 39 4f d5 e9 69 29 e2 66 9d fd 8f d8 ea 8a a4 31 3d fa 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+------------------------------------------------
+INFO: tests pass!
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-111] Finished Command csim_design CPU user time: 4.65 seconds. CPU system time: 0.57 seconds. Elapsed time: 4.38 seconds; current allocated memory: 250.318 MB.
+INFO: [HLS 200-1510] Running: csynth_design 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.01 seconds; current allocated memory: 250.521 MB.
+INFO: [HLS 200-10] Analyzing design file '../ctr_unified_send.cpp' ... 
+WARNING: [HLS 207-5301] unused parameter 'print': /tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_int_base.h:792:16
+WARNING: [HLS 207-5301] unused parameter 'plaintext': .././aes.hpp:151:31
+WARNING: [HLS 207-5301] unused parameter 'cipherkey': .././aes.hpp:151:53
+WARNING: [HLS 207-5301] unused parameter 'ciphertext': .././aes.hpp:151:78
+WARNING: [HLS 207-5301] unused parameter 'cipherkey': .././aes.hpp:511:55
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 3.46 seconds. CPU system time: 0.39 seconds. Elapsed time: 3.85 seconds; current allocated memory: 252.516 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
+INFO: [HLS 214-279] Initial Interval estimation mode is set into default.
+INFO: [HLS 214-284] Auto array partition mode is set into default.
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_user_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:314:57)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_dest_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:317:61)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_id_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:317:43)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_user_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:316:54)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_dest_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:315:46)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_id_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:315:30)
+INFO: [HLS 214-131] Inlining function 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&)' (../ctr_unified_send.cpp:48:20)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<64>, 0>::write(ap_uint<64> const&)' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&)' (../ctr_unified_send.cpp:55:22)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::write(ap_uint<513> const&)' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&)' (../ctr_unified_send.cpp:54:22)
+INFO: [HLS 214-131] Inlining function 'xf::security::aesTable::aesTable()' into 'xf::security::aesEnc<128>::aesEnc()' (.././aes.hpp:481:5)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::read(ap_uint<513>&)' into 'hls::stream<ap_uint<513>, 0>::read()' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:156:9)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<64>, 0>::read(ap_uint<64>&)' into 'hls::stream<ap_uint<64>, 0>::read()' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:156:9)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_user_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:304:51)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_dest_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:307:26)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_id_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:306:68)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_user_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:306:37)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_dest_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:305:40)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_id_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:305:24)
+INFO: [HLS 214-131] Inlining function 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:648:17)
+INFO: [HLS 214-131] Inlining function 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:625:29)
+INFO: [HLS 214-131] Inlining function 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:543:29)
+INFO: [HLS 214-131] Inlining function 'xf::security::aesEnc<128>::aesEnc()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:340:31)
+INFO: [HLS 214-131] Inlining function 'xf::security::aesEnc<128>::aesEnc()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:341:31)
+INFO: [HLS 214-131] Inlining function 'xf::security::aesEnc<128>::aesEnc()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:342:31)
+INFO: [HLS 214-131] Inlining function 'xf::security::aesEnc<128>::aesEnc()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:343:31)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::read()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:393:43)
+INFO: [HLS 214-131] Inlining function 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:455:29)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<64>, 0>::read()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:395:27)
+INFO: [HLS 214-131] Inlining function 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:429:17)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::stream(char const*)' into 'ctr_unified_send' (../ctr_unified_send.cpp:686:33)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::stream(char const*)' into 'ctr_unified_send' (../ctr_unified_send.cpp:689:33)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<64>, 0>::stream(char const*)' into 'ctr_unified_send' (../ctr_unified_send.cpp:692:35)
+INFO: [HLS 214-210] Disaggregating variable 'state_2' (.././aes.hpp:514:22)
+INFO: [HLS 214-210] Disaggregating variable 'tmp1' (.././aes.hpp:513:22)
+INFO: [HLS 214-210] Disaggregating variable 'state' (.././aes.hpp:512:22)
+INFO: [HLS 214-210] Disaggregating variable 'cipher_3' (../ctr_unified_send.cpp:343:31)
+INFO: [HLS 214-210] Disaggregating variable 'cipher_2' (../ctr_unified_send.cpp:342:31)
+INFO: [HLS 214-210] Disaggregating variable 'cipher_1' (../ctr_unified_send.cpp:341:31)
+INFO: [HLS 214-210] Disaggregating variable 'cipher_0' (../ctr_unified_send.cpp:340:31)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_527_2' (.././aes.hpp:527:31) in function 'xf::security::aesEnc<128>::process' completely with a factor of 16 (.././aes.hpp:511:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_561_3' (.././aes.hpp:561:31) in function 'xf::security::aesEnc<128>::process' completely with a factor of 16 (.././aes.hpp:511:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_568_4' (.././aes.hpp:568:31) in function 'xf::security::aesEnc<128>::process' completely with a factor of 16 (.././aes.hpp:511:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_577_5' (.././aes.hpp:577:35) in function 'xf::security::aesEnc<128>::process' completely with a factor of 4 (.././aes.hpp:511:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_127_1' (../ctr_unified_send.cpp:127:27) in function 'getUnsigned<352, 16, 512>' completely with a factor of 2 (../ctr_unified_send.cpp:118:0)
+INFO: [HLS 214-178] Inlining function 'ap_uint<16> getUnsigned<352, 16, 512>(ap_uint<512>&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:319:0)
+INFO: [HLS 214-270] Starting automatic array partition analysis...
+INFO: [HLS 214-131] Inlining function '_llvm.fpga.pack.none.i513.s_struct.ap_uint.12s' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&) (.1)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:174:9)
+INFO: [HLS 214-131] Inlining function '_llvm.fpga.pack.none.i64.s_struct.ap_uint.30s' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&) (.1)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:174:9)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 4.96 seconds. CPU system time: 0.31 seconds. Elapsed time: 5.27 seconds; current allocated memory: 256.180 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 256.182 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.11 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.13 seconds; current allocated memory: 273.325 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+WARNING: [SYNCHK 200-23] /tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_int_ref.h:674: variable-indexed range selection may cause suboptimal QoR.
+INFO: [SYNCHK 200-10] 0 error(s), 1 warning(s).
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.17 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.19 seconds; current allocated memory: 295.291 MB.
+INFO: [XFORM 203-510] Pipelining loop 'VITIS_LOOP_345_1' (../ctr_unified_send.cpp:345) in function 'writePacket' automatically.
+INFO: [XFORM 203-502] Unrolling all loops for pipelining in function 'xf::security::aesEnc<128>::process' (.././aes.hpp:512:13).
+INFO: [HLS 200-489] Unrolling loop 'VITIS_LOOP_525_1' (.././aes.hpp:512) in function 'xf::security::aesEnc<128>::process' completely with a factor of 10.
+INFO: [XFORM 203-101] Partitioning array 'cipher_0.key_list.V' (../ctr_unified_send.cpp:340) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'cipher_1.key_list.V' (../ctr_unified_send.cpp:341) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'cipher_2.key_list.V' (../ctr_unified_send.cpp:342) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'cipher_3.key_list.V' (../ctr_unified_send.cpp:343) in dimension 1 completely.
+WARNING: [HLS 200-786] Detected dataflow-on-top in function  'ctr_unified_send' (../ctr_unified_send.cpp:689:1)  with default interface mode 'ap_ctrl_hs'. Overlapped execution of successive kernel calls will not happen unless interface mode 'ap_ctrl_chain' is used (or 'ap_ctrl_none' for a purely data-driven design).
+Resolution: For help on HLS 200-786 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-786.html
+INFO: [XFORM 203-712] Applying dataflow to function 'ctr_unified_send' (../ctr_unified_send.cpp:689:1), detected/extracted 2 process function(s): 
+	 'dupStrm'
+	 'writePacket'.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (.././aes.hpp:599:5) in function 'xf::security::aesEnc<128>::process'... converting 289 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (../ctr_unified_send.cpp:431:7) in function 'writePacket'... converting 7 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (../ctr_unified_send.cpp:550:79) to (../ctr_unified_send.cpp:561:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (../ctr_unified_send.cpp:577:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (../ctr_unified_send.cpp:596:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (../ctr_unified_send.cpp:618:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (../ctr_unified_send.cpp:464:80) to (../ctr_unified_send.cpp:476:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (../ctr_unified_send.cpp:493:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (../ctr_unified_send.cpp:513:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (../ctr_unified_send.cpp:536:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-11] Balancing expressions in function 'xf::security::aesEnc<128>::process' (.././aes.hpp:599:5)...432 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 1.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 1.03 seconds; current allocated memory: 344.188 MB.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 1.01 seconds. CPU system time: 0.01 seconds. Elapsed time: 1.02 seconds; current allocated memory: 411.993 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'ctr_unified_send' ...
+WARNING: [SYN 201-103] Legalizing function name 'process' to 'process_r'.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dupStrm' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'LOOP_DUP_STRM'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'LOOP_DUP_STRM'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.08 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.11 seconds; current allocated memory: 413.552 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 413.696 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'writePacket_Pipeline_VITIS_LOOP_345_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_345_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_345_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.04 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.05 seconds; current allocated memory: 414.404 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 415.264 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'process_r' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining function 'process'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 0, Final II = 1, Depth = 47, function 'process'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1.46 seconds. CPU system time: 0 seconds. Elapsed time: 1.47 seconds; current allocated memory: 424.480 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1.39 seconds. CPU system time: 0.02 seconds. Elapsed time: 1.4 seconds; current allocated memory: 434.442 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'writePacket_Pipeline_PACKET_EMIT' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'PACKET_EMIT'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 51, loop 'PACKET_EMIT'
+WARNING: [HLS 200-871] Estimated clock period (2.23ns) exceeds the target (target clock period: 2.5ns, clock uncertainty: 0.675ns, effective delay budget: 1.825ns).
+Resolution: For help on HLS 200-871 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'writePacket_Pipeline_PACKET_EMIT' consists of the following:	'load' operation ('num_pkt_V_1_load') on local variable 'num_pkt.V' [920]  (0 ns)
+	'add' operation ('add_ln870') [921]  (1.5 ns)
+	'select' operation ('num_pkt.V', ../ctr_unified_send.cpp:651) [922]  (0.346 ns)
+	'store' operation ('num_pkt_V_1_write_ln375', ../ctr_unified_send.cpp:375) of variable 'num_pkt.V', ../ctr_unified_send.cpp:651 on local variable 'num_pkt.V' [925]  (0.387 ns)
+
+Resolution: For help on HLS 200-1016 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 2.47 seconds. CPU system time: 0.01 seconds. Elapsed time: 2.49 seconds; current allocated memory: 438.668 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 3.57 seconds. CPU system time: 0.01 seconds. Elapsed time: 3.58 seconds; current allocated memory: 449.694 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'writePacket' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 8.04 seconds. CPU system time: 0 seconds. Elapsed time: 8.04 seconds; current allocated memory: 450.044 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 2.6 seconds. CPU system time: 0 seconds. Elapsed time: 2.6 seconds; current allocated memory: 450.624 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'ctr_unified_send' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 7.8 seconds. CPU system time: 0 seconds. Elapsed time: 7.8 seconds; current allocated memory: 450.702 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 2.61 seconds. CPU system time: 0 seconds. Elapsed time: 2.61 seconds; current allocated memory: 450.849 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dupStrm' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dupStrm' pipeline 'LOOP_DUP_STRM' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dupStrm'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 7.76 seconds. CPU system time: 0 seconds. Elapsed time: 7.76 seconds; current allocated memory: 451.247 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'writePacket_Pipeline_VITIS_LOOP_345_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'writePacket_Pipeline_VITIS_LOOP_345_1' pipeline 'VITIS_LOOP_345_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-104] Estimated max fanout for 'writePacket_Pipeline_VITIS_LOOP_345_1' is 5632 from HDL expression: ((icmp_ln345_fu_643_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_01001) & (1'b1 == ap_CS_fsm_pp0_stage0))
+INFO: [RTGEN 206-100] Finished creating RTL model for 'writePacket_Pipeline_VITIS_LOOP_345_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 452.653 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'process_r' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'process_r' pipeline 'process' pipeline type 'function pipeline'
+INFO: [RTGEN 206-104] Estimated max fanout for 'process_r' is 40192 from HDL expression: ((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_ce))
+INFO: [RTGEN 206-100] Finished creating RTL model for 'process_r'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.43 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.45 seconds; current allocated memory: 475.898 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'writePacket_Pipeline_PACKET_EMIT' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'writePacket_Pipeline_PACKET_EMIT' pipeline 'PACKET_EMIT' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-104] Estimated max fanout for 'writePacket_Pipeline_PACKET_EMIT' is 55885 from HDL expression: (1'b0 == ap_block_pp0_stage0_11001)
+INFO: [RTGEN 206-100] Finished creating RTL model for 'writePacket_Pipeline_PACKET_EMIT'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 21.81 seconds. CPU system time: 0.08 seconds. Elapsed time: 21.91 seconds; current allocated memory: 562.602 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'writePacket' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'writePacket'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 11.89 seconds. CPU system time: 0.06 seconds. Elapsed time: 11.94 seconds; current allocated memory: 590.507 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'ctr_unified_send' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'ctr_unified_send/inStrm_V_data_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'ctr_unified_send/inStrm_V_keep_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'ctr_unified_send/inStrm_V_strb_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'ctr_unified_send/inStrm_V_last_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'ctr_unified_send/outStrm_V_data_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'ctr_unified_send/outStrm_V_keep_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'ctr_unified_send/outStrm_V_strb_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'ctr_unified_send/outStrm_V_last_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on function 'ctr_unified_send' to 'ap_ctrl_hs'.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'ctr_unified_send'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 7.77 seconds. CPU system time: 0 seconds. Elapsed time: 7.77 seconds; current allocated memory: 592.326 MB.
+WARNING: [RTMG 210-274] Memory 'ctr_unified_send_writePacket_Pipeline_VITIS_LOOP_345_1_xf_security_key_list_V' is read-only, switch it to a ROM.
+INFO: [RTMG 210-279] Implementing memory 'ctr_unified_send_writePacket_Pipeline_VITIS_LOOP_345_1_xf_security_key_list_V' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'ctr_unified_send_writePacket_Pipeline_PACKET_EMIT_cipher_0_0' using block ROMs.
+INFO: [RTMG 210-285] Implementing FIFO 'dup2Strm_U(ctr_unified_send_fifo_w513_d32_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'keepStrm_U(ctr_unified_send_fifo_w64_d32_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_writePacket_U0_U(ctr_unified_send_start_for_writePacket_U0)' using Shift Registers.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 12.44 seconds. CPU system time: 0.07 seconds. Elapsed time: 12.51 seconds; current allocated memory: 594.882 MB.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.31 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.33 seconds; current allocated memory: 601.042 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for ctr_unified_send.
+INFO: [VLOG 209-307] Generating Verilog RTL for ctr_unified_send.
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 448.43 MHz
+INFO: [HLS 200-111] Finished Command csynth_design CPU user time: 103.35 seconds. CPU system time: 1.07 seconds. Elapsed time: 104.45 seconds; current allocated memory: 601.028 MB.
+INFO: [HLS 200-1510] Running: cosim_design 
+WARNING: [COSIM 212-384] This design has internal non-blocking FIFO/Stream accesses, which may result in mismatches or simulation hanging.
+INFO: [COSIM 212-47] Using XSIM for RTL simulation.
+INFO: [COSIM 212-14] Instrumenting C test bench ...
+   Build using "/tools/Xilinx/Vitis_HLS/2021.1/tps/lnx64/gcc-6.2.0/bin/g++"
+   Compiling apatb_ctr_unified_send_util.cpp
+   Compiling test.cpp_pre.cpp.tb.cpp
+   Compiling apatb_ctr_unified_send.cpp
+   Compiling ctr_unified_send.cpp_pre.cpp.tb.cpp
+   Compiling apatb_ctr_unified_send_ir.ll
+   Generating cosim.tv.exe
+INFO: [COSIM 212-302] Starting C TB testing ... 
+OFFSET_PACKET_META    = 0
+OFFSET_META_CH_LEN    = 24
+OFFSET_ETHER_TYPE     = 320
+OFFSET_IP_VERSION     = 340
+OFFSET_IP_HEADER_LEN  = 336
+OFFSET_IP_TOTAL_LEN   = 352
+OFFSET_IP_PROTOCOL    = 408
+OFFSET_UDP_DEST_PORT  = 16
+OFFSET_UDP_LEN        = 32
+OFFSET_UDP_CHECKSUM   = 48
+OFFSET_CMD_ACT_ID     = 64
+OFFSET_CMD_TABLE_KEY  = 72
+OFFSET_PAYLOAD        = 48
+-------------------- input ---------------------
+total_xfer: 3
+packet 0:
+ 00 00 00 be 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 94 00 00 00 00 00 11 ba 5a 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f 20 21 22 23 24 25 26 27 28 29 2a 2b 2c 2d 2e 2f 30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0
+total_xfer: 3
+packet 1:
+ 00 00 00 81 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 57 00 00 00 00 00 11 ba 97 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f 20 21 22 23 24 25 26 27 28 29 2a 2b 2c 2d 2e 2f 30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f
+  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+total_xfer: 3
+packet 2:
+ 00 00 00 91 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 67 00 00 00 00 00 11 ba 87 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f 20 21 22 23 24 25 26 27 28 29 2a 2b 2c 2d 2e 2f 30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+total_xfer: 3
+packet 3:
+ 00 00 00 a1 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 77 00 00 00 00 00 11 ba 77 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f 20 21 22 23 24 25 26 27 28 29 2a 2b 2c 2d 2e 2f 30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+total_xfer: 3
+packet 4:
+ 00 00 00 b1 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 87 00 00 00 00 00 11 ba 67 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f 20 21 22 23 24 25 26 27 28 29 2a 2b 2c 2d 2e 2f 30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+-------------------- output --------------------
+packet 0:
+ip header:0x05ABA11000000000094000045
+checksum:0x5aba
+correct checksum
+ 00 00 00 be 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 94 00 00 00 00 00 11 ba 5a 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 43 ea ad 92 96 0e 37 71 56 79 3a 05 06 7a 90 e7 fe c4 77 10 01 0f 7a 67 5e be aa 96 d8 c6 32 16 05 92 4c bb ce 2f 95 2c 67 b5 3e 57 94 73 dc 48 bd 12 2c aa 6e 50 47 7b e4 36
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ df ee 30 95 05 a4 81 b9 35 cc f2 03 7a db f5 f6 1f e2 42 3e 09 2c 0d ab 79 d5 0d 2b c1 ba 39 4f d5 e9 69 29 e2 66 9d fd 8f d8 ea 8a a4 31 3d fa 02 15 1a 16 03 6f 5b cc 00 a9 ae e6 1e c7 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0
+packet 1:
+ip header:0x097BA11000000000057000045
+checksum:0x97ba
+correct checksum
+ 00 00 00 81 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 57 00 00 00 00 00 11 ba 97 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 43 ea ad 92 96 0e 37 71 56 79 3a 05 06 7a 90 e7 fe c4 77 10 01 0f 7a 67 5e be aa 96 d8 c6 32 16 05 92 4c bb ce 2f 95 2c 67 b5 3e 57 94 73 dc 48 bd 12 2c aa 6e 50 47 7b e4 36
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ df 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+packet 2:
+ip header:0x087BA11000000000067000045
+checksum:0x87ba
+correct checksum
+ 00 00 00 91 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 67 00 00 00 00 00 11 ba 87 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 43 ea ad 92 96 0e 37 71 56 79 3a 05 06 7a 90 e7 fe c4 77 10 01 0f 7a 67 5e be aa 96 d8 c6 32 16 05 92 4c bb ce 2f 95 2c 67 b5 3e 57 94 73 dc 48 bd 12 2c aa 6e 50 47 7b e4 36
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ df ee 30 95 05 a4 81 b9 35 cc f2 03 7a db f5 f6 1f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+packet 3:
+ip header:0x077BA11000000000077000045
+checksum:0x77ba
+correct checksum
+ 00 00 00 a1 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 77 00 00 00 00 00 11 ba 77 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 43 ea ad 92 96 0e 37 71 56 79 3a 05 06 7a 90 e7 fe c4 77 10 01 0f 7a 67 5e be aa 96 d8 c6 32 16 05 92 4c bb ce 2f 95 2c 67 b5 3e 57 94 73 dc 48 bd 12 2c aa 6e 50 47 7b e4 36
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ df ee 30 95 05 a4 81 b9 35 cc f2 03 7a db f5 f6 1f e2 42 3e 09 2c 0d ab 79 d5 0d 2b c1 ba 39 4f d5 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+packet 4:
+ip header:0x067BA11000000000087000045
+checksum:0x67ba
+correct checksum
+ 00 00 00 b1 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 87 00 00 00 00 00 11 ba 67 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 43 ea ad 92 96 0e 37 71 56 79 3a 05 06 7a 90 e7 fe c4 77 10 01 0f 7a 67 5e be aa 96 d8 c6 32 16 05 92 4c bb ce 2f 95 2c 67 b5 3e 57 94 73 dc 48 bd 12 2c aa 6e 50 47 7b e4 36
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ df ee 30 95 05 a4 81 b9 35 cc f2 03 7a db f5 f6 1f e2 42 3e 09 2c 0d ab 79 d5 0d 2b c1 ba 39 4f d5 e9 69 29 e2 66 9d fd 8f d8 ea 8a a4 31 3d fa 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+------------------------------------------------
+INFO: tests pass!
+INFO: [COSIM 212-333] Generating C post check test bench ...
+INFO: [COSIM 212-12] Generating RTL test bench ...
+INFO: [COSIM 212-1] *** C/RTL co-simulation file generation completed. ***
+INFO: [COSIM 212-323] Starting verilog simulation. 
+INFO: [COSIM 212-15] Starting XSIM ...
+Vivado Simulator v2021.1
+Copyright 1986-1999, 2001-2021 Xilinx, Inc. All Rights Reserved.
+Running: /tools/Xilinx/Vivado/2021.1/bin/unwrapped/lnx64.o/xelab xil_defaultlib.apatb_ctr_unified_send_top glbl -Oenable_linking_all_libraries -prj ctr_unified_send.prj -L smartconnect_v1_0 -L axi_protocol_checker_v1_1_12 -L axi_protocol_checker_v1_1_13 -L axis_protocol_checker_v1_1_11 -L axis_protocol_checker_v1_1_12 -L xil_defaultlib -L unisims_ver -L xpm -L floating_point_v7_0_19 -L floating_point_v7_1_12 --lib ieee_proposed=./ieee_proposed -s ctr_unified_send 
+Multi-threading is on. Using 14 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by Xilinx, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/glbl.v" into library work
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/ctr_unified_send_flow_control_loop_pipe_sequential_init.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ctr_unified_send_flow_control_loop_pipe_sequential_init
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/ctr_unified_send_regslice_both.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ctr_unified_send_regslice_both
+INFO: [VRFC 10-311] analyzing module ctr_unified_send_regslice_both_w1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/ctr_unified_send_start_for_writePacket_U0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ctr_unified_send_start_for_writePacket_U0_shiftReg
+INFO: [VRFC 10-311] analyzing module ctr_unified_send_start_for_writePacket_U0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/AESL_deadlock_idx0_monitor.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_idx0_monitor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/ctr_unified_send_fifo_w64_d32_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ctr_unified_send_fifo_w64_d32_S_shiftReg
+INFO: [VRFC 10-311] analyzing module ctr_unified_send_fifo_w64_d32_S
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/ctr_unified_send.autotb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module apatb_ctr_unified_send_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/AESL_axi_s_outStrm.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_s_outStrm
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/AESL_fifo.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/AESL_deadlock_detector.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_detector
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/ctr_unified_send_flow_control_loop_pipe.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ctr_unified_send_flow_control_loop_pipe
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/ctr_unified_send_fifo_w513_d32_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ctr_unified_send_fifo_w513_d32_S_shiftReg
+INFO: [VRFC 10-311] analyzing module ctr_unified_send_fifo_w513_d32_S
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/ctr_unified_send_process_r.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ctr_unified_send_process_r
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/ctr_unified_send_writePacket.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ctr_unified_send_writePacket
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/ctr_unified_send_writePacket_Pipeline_VITIS_LOOP_345_1_xf_security_key_list_V.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ctr_unified_send_writePacket_Pipeline_VITIS_LOOP_345_1_xf_security_key_list_V
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/AESL_deadlock_report_unit.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_report_unit
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/ctr_unified_send_writePacket_Pipeline_PACKET_EMIT.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ctr_unified_send_writePacket_Pipeline_PACKET_EMIT
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/ctr_unified_send.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ctr_unified_send
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/ctr_unified_send_dupStrm.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ctr_unified_send_dupStrm
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/AESL_deadlock_kernel_monitor_top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_kernel_monitor_top
+WARNING: [VRFC 10-3824] variable 'block_delay' must explicitly be declared as automatic or static [/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/AESL_deadlock_kernel_monitor_top.v:33]
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/ctr_unified_send_writePacket_Pipeline_VITIS_LOOP_345_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ctr_unified_send_writePacket_Pipeline_VITIS_LOOP_345_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/ctr_unified_send_writePacket_Pipeline_PACKET_EMIT_cipher_0_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ctr_unified_send_writePacket_Pipeline_PACKET_EMIT_cipher_0_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/AESL_deadlock_detection_unit.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_detect_unit
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/AESL_axi_s_inStrm.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_s_inStrm
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/dataflow_monitor.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module dataflow_monitor
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3645] port 'axis_block_info' remains unconnected for this instance [/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/AESL_deadlock_kernel_monitor_top.v:23]
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package xil_defaultlib.$unit_dataflow_monitor_sv
+Compiling module xil_defaultlib.ctr_unified_send_flow_control_lo...
+Compiling module xil_defaultlib.ctr_unified_send_regslice_both(D...
+Compiling module xil_defaultlib.ctr_unified_send_regslice_both(D...
+Compiling module xil_defaultlib.ctr_unified_send_regslice_both(D...
+Compiling module xil_defaultlib.ctr_unified_send_dupStrm
+Compiling module xil_defaultlib.ctr_unified_send_writePacket_Pip...
+Compiling module xil_defaultlib.ctr_unified_send_flow_control_lo...
+Compiling module xil_defaultlib.ctr_unified_send_writePacket_Pip...
+Compiling module xil_defaultlib.ctr_unified_send_writePacket_Pip...
+Compiling module xil_defaultlib.ctr_unified_send_process_r
+Compiling module xil_defaultlib.ctr_unified_send_writePacket_Pip...
+Compiling module xil_defaultlib.ctr_unified_send_writePacket
+Compiling module xil_defaultlib.ctr_unified_send_fifo_w513_d32_S...
+Compiling module xil_defaultlib.ctr_unified_send_fifo_w513_d32_S
+Compiling module xil_defaultlib.ctr_unified_send_fifo_w64_d32_S_...
+Compiling module xil_defaultlib.ctr_unified_send_fifo_w64_d32_S
+Compiling module xil_defaultlib.ctr_unified_send_start_for_write...
+Compiling module xil_defaultlib.ctr_unified_send_start_for_write...
+Compiling module xil_defaultlib.ctr_unified_send
+Compiling module xil_defaultlib.fifo(DEPTH=15,WIDTH=512)
+Compiling module xil_defaultlib.fifo(DEPTH=15,WIDTH=64)
+Compiling module xil_defaultlib.fifo(DEPTH=15,WIDTH=1)
+Compiling module xil_defaultlib.AESL_axi_s_inStrm
+Compiling module xil_defaultlib.AESL_axi_s_outStrm
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_report_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detector_1
+Compiling module xil_defaultlib.AESL_deadlock_idx0_monitor
+Compiling module xil_defaultlib.AESL_deadlock_kernel_monitor_top...
+Compiling module xil_defaultlib.df_fifo_intf
+Compiling module xil_defaultlib.df_process_intf
+Compiling module xil_defaultlib.nodf_module_intf
+Compiling module xil_defaultlib.seq_loop_intf(FSM_WIDTH=8)
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=1)
+Compiling module xil_defaultlib.dataflow_monitor_1
+Compiling module xil_defaultlib.apatb_ctr_unified_send_top
+Compiling module work.glbl
+Built simulation snapshot ctr_unified_send
+
+****** Webtalk v2021.1 (64-bit)
+  **** SW Build 3247384 on Thu Jun 10 19:36:07 MDT 2021
+  **** IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
+    ** Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
+
+source /home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/xsim.dir/ctr_unified_send/webtalk/xsim_webtalk.tcl -notrace
+INFO: [Common 17-206] Exiting Webtalk at Wed Mar 22 00:31:20 2023...
+
+****** xsim v2021.1 (64-bit)
+  **** SW Build 3247384 on Thu Jun 10 19:36:07 MDT 2021
+  **** IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
+    ** Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/ctr_unified_send/xsim_script.tcl
+# xsim {ctr_unified_send} -autoloadwcfg -tclbatch {ctr_unified_send.tcl}
+Time resolution is 1 ps
+source ctr_unified_send.tcl
+## run all
+////////////////////////////////////////////////////////////////////////////////////
+// Inter-Transaction Progress: Completed Transaction / Total Transaction
+// Intra-Transaction Progress: Measured Latency / Latency Estimation * 100%
+//
+// RTL Simulation : "Inter-Transaction Progress" ["Intra-Transaction Progress"] @ "Simulation Time"
+////////////////////////////////////////////////////////////////////////////////////
+// RTL Simulation : 0 / 1 [n/a] @ "106000"
+// RTL Simulation : 1 / 1 [n/a] @ "851000"
+////////////////////////////////////////////////////////////////////////////////////
+$finish called at time : 866250 ps : File "/home/billdai2/kernels/example_plugins/cp2_ctr_unified/hls/test/pkt_fwd.prj/sol1/sim/verilog/ctr_unified_send.autotb.v" Line 301
+## quit
+INFO: [Common 17-206] Exiting xsim at Wed Mar 22 00:31:30 2023...
+INFO: [COSIM 212-316] Starting C post checking ...
+OFFSET_PACKET_META    = 0
+OFFSET_META_CH_LEN    = 24
+OFFSET_ETHER_TYPE     = 320
+OFFSET_IP_VERSION     = 340
+OFFSET_IP_HEADER_LEN  = 336
+OFFSET_IP_TOTAL_LEN   = 352
+OFFSET_IP_PROTOCOL    = 408
+OFFSET_UDP_DEST_PORT  = 16
+OFFSET_UDP_LEN        = 32
+OFFSET_UDP_CHECKSUM   = 48
+OFFSET_CMD_ACT_ID     = 64
+OFFSET_CMD_TABLE_KEY  = 72
+OFFSET_PAYLOAD        = 48
+-------------------- input ---------------------
+total_xfer: 3
+packet 0:
+ 00 00 00 be 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 94 00 00 00 00 00 11 ba 5a 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f 20 21 22 23 24 25 26 27 28 29 2a 2b 2c 2d 2e 2f 30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0
+total_xfer: 3
+packet 1:
+ 00 00 00 81 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 57 00 00 00 00 00 11 ba 97 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f 20 21 22 23 24 25 26 27 28 29 2a 2b 2c 2d 2e 2f 30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f
+  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+total_xfer: 3
+packet 2:
+ 00 00 00 91 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 67 00 00 00 00 00 11 ba 87 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f 20 21 22 23 24 25 26 27 28 29 2a 2b 2c 2d 2e 2f 30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+total_xfer: 3
+packet 3:
+ 00 00 00 a1 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 77 00 00 00 00 00 11 ba 77 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f 20 21 22 23 24 25 26 27 28 29 2a 2b 2c 2d 2e 2f 30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+total_xfer: 3
+packet 4:
+ 00 00 00 b1 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 87 00 00 00 00 00 11 ba 67 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f 20 21 22 23 24 25 26 27 28 29 2a 2b 2c 2d 2e 2f 30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+-------------------- output --------------------
+packet 0:
+ip header:0x05ABA11000000000094000045
+checksum:0x5aba
+correct checksum
+ 00 00 00 be 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 94 00 00 00 00 00 11 ba 5a 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 43 ea ad 92 96 0e 37 71 56 79 3a 05 06 7a 90 e7 fe c4 77 10 01 0f 7a 67 5e be aa 96 d8 c6 32 16 05 92 4c bb ce 2f 95 2c 67 b5 3e 57 94 73 dc 48 bd 12 2c aa 6e 50 47 7b e4 36
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ df ee 30 95 05 a4 81 b9 35 cc f2 03 7a db f5 f6 1f e2 42 3e 09 2c 0d ab 79 d5 0d 2b c1 ba 39 4f d5 e9 69 29 e2 66 9d fd 8f d8 ea 8a a4 31 3d fa 02 15 1a 16 03 6f 5b cc 00 a9 ae e6 1e c7 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0
+packet 1:
+ip header:0x097BA11000000000057000045
+checksum:0x97ba
+correct checksum
+ 00 00 00 81 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 57 00 00 00 00 00 11 ba 97 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 43 ea ad 92 96 0e 37 71 56 79 3a 05 06 7a 90 e7 fe c4 77 10 01 0f 7a 67 5e be aa 96 d8 c6 32 16 05 92 4c bb ce 2f 95 2c 67 b5 3e 57 94 73 dc 48 bd 12 2c aa 6e 50 47 7b e4 36
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ df 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+packet 2:
+ip header:0x087BA11000000000067000045
+checksum:0x87ba
+correct checksum
+ 00 00 00 91 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 67 00 00 00 00 00 11 ba 87 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 43 ea ad 92 96 0e 37 71 56 79 3a 05 06 7a 90 e7 fe c4 77 10 01 0f 7a 67 5e be aa 96 d8 c6 32 16 05 92 4c bb ce 2f 95 2c 67 b5 3e 57 94 73 dc 48 bd 12 2c aa 6e 50 47 7b e4 36
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ df ee 30 95 05 a4 81 b9 35 cc f2 03 7a db f5 f6 1f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+packet 3:
+ip header:0x077BA11000000000077000045
+checksum:0x77ba
+correct checksum
+ 00 00 00 a1 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 77 00 00 00 00 00 11 ba 77 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 43 ea ad 92 96 0e 37 71 56 79 3a 05 06 7a 90 e7 fe c4 77 10 01 0f 7a 67 5e be aa 96 d8 c6 32 16 05 92 4c bb ce 2f 95 2c 67 b5 3e 57 94 73 dc 48 bd 12 2c aa 6e 50 47 7b e4 36
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ df ee 30 95 05 a4 81 b9 35 cc f2 03 7a db f5 f6 1f e2 42 3e 09 2c 0d ab 79 d5 0d 2b c1 ba 39 4f d5 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+packet 4:
+ip header:0x067BA11000000000087000045
+checksum:0x67ba
+correct checksum
+ 00 00 00 b1 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00 00 87 00 00 00 00 00 11 ba 67 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 00 00 12 34 00 00 43 ea ad 92 96 0e 37 71 56 79 3a 05 06 7a 90 e7 fe c4 77 10 01 0f 7a 67 5e be aa 96 d8 c6 32 16 05 92 4c bb ce 2f 95 2c 67 b5 3e 57 94 73 dc 48 bd 12 2c aa 6e 50 47 7b e4 36
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ df ee 30 95 05 a4 81 b9 35 cc f2 03 7a db f5 f6 1f e2 42 3e 09 2c 0d ab 79 d5 0d 2b c1 ba 39 4f d5 e9 69 29 e2 66 9d fd 8f d8 ea 8a a4 31 3d fa 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+------------------------------------------------
+INFO: tests pass!
+INFO: [COSIM 212-1000] *** C/RTL co-simulation finished: PASS ***
+INFO: [COSIM 212-211] II is measurable only when transaction number is greater than 1 in RTL simulation. Otherwise, they will be marked as all NA. If user wants to calculate them, please make sure there are at least 2 transactions in RTL simulation.
+INFO: [HLS 200-111] Finished Command cosim_design CPU user time: 940.23 seconds. CPU system time: 6.03 seconds. Elapsed time: 139.32 seconds; current allocated memory: 605.182 MB.
+INFO: [HLS 200-1510] Running: csynth_design 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.02 seconds; current allocated memory: 605.323 MB.
+INFO: [HLS 200-10] Analyzing design file '../ctr_unified_send.cpp' ... 
+WARNING: [HLS 207-5301] unused parameter 'print': /tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_int_base.h:792:16
+WARNING: [HLS 207-5301] unused parameter 'plaintext': .././aes.hpp:151:31
+WARNING: [HLS 207-5301] unused parameter 'cipherkey': .././aes.hpp:151:53
+WARNING: [HLS 207-5301] unused parameter 'ciphertext': .././aes.hpp:151:78
+WARNING: [HLS 207-5301] unused parameter 'cipherkey': .././aes.hpp:511:55
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 3.42 seconds. CPU system time: 0.52 seconds. Elapsed time: 3.94 seconds; current allocated memory: 605.943 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
+INFO: [HLS 214-279] Initial Interval estimation mode is set into default.
+INFO: [HLS 214-284] Auto array partition mode is set into default.
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_user_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:314:57)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_dest_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:317:61)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_id_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:317:43)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_user_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:316:54)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_dest_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:315:46)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_id_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:315:30)
+INFO: [HLS 214-131] Inlining function 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::read_nb(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>&)' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&)' (../ctr_unified_send.cpp:48:20)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<64>, 0>::write(ap_uint<64> const&)' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&)' (../ctr_unified_send.cpp:55:22)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::write(ap_uint<513> const&)' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&)' (../ctr_unified_send.cpp:54:22)
+INFO: [HLS 214-131] Inlining function 'xf::security::aesTable::aesTable()' into 'xf::security::aesEnc<128>::aesEnc()' (.././aes.hpp:481:5)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::read(ap_uint<513>&)' into 'hls::stream<ap_uint<513>, 0>::read()' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:156:9)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<64>, 0>::read(ap_uint<64>&)' into 'hls::stream<ap_uint<64>, 0>::read()' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:156:9)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_user_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:304:51)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_dest_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:307:26)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_id_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:306:68)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_user_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:306:37)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_dest_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:305:40)
+INFO: [HLS 214-131] Inlining function 'hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>::get_id_ptr()' into 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_axi_sdata.h:305:24)
+INFO: [HLS 214-131] Inlining function 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:648:17)
+INFO: [HLS 214-131] Inlining function 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:625:29)
+INFO: [HLS 214-131] Inlining function 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:543:29)
+INFO: [HLS 214-131] Inlining function 'xf::security::aesEnc<128>::aesEnc()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:340:31)
+INFO: [HLS 214-131] Inlining function 'xf::security::aesEnc<128>::aesEnc()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:341:31)
+INFO: [HLS 214-131] Inlining function 'xf::security::aesEnc<128>::aesEnc()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:342:31)
+INFO: [HLS 214-131] Inlining function 'xf::security::aesEnc<128>::aesEnc()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:343:31)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::read()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:393:43)
+INFO: [HLS 214-131] Inlining function 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:455:29)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<64>, 0>::read()' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:395:27)
+INFO: [HLS 214-131] Inlining function 'hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>::write(hls::axis<ap_uint<512>, 0ul, 0ul, 0ul> const&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:429:17)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::stream(char const*)' into 'ctr_unified_send' (../ctr_unified_send.cpp:686:33)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<513>, 0>::stream(char const*)' into 'ctr_unified_send' (../ctr_unified_send.cpp:689:33)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<64>, 0>::stream(char const*)' into 'ctr_unified_send' (../ctr_unified_send.cpp:692:35)
+INFO: [HLS 214-210] Disaggregating variable 'state_2' (.././aes.hpp:514:22)
+INFO: [HLS 214-210] Disaggregating variable 'tmp1' (.././aes.hpp:513:22)
+INFO: [HLS 214-210] Disaggregating variable 'state' (.././aes.hpp:512:22)
+INFO: [HLS 214-210] Disaggregating variable 'cipher_3' (../ctr_unified_send.cpp:343:31)
+INFO: [HLS 214-210] Disaggregating variable 'cipher_2' (../ctr_unified_send.cpp:342:31)
+INFO: [HLS 214-210] Disaggregating variable 'cipher_1' (../ctr_unified_send.cpp:341:31)
+INFO: [HLS 214-210] Disaggregating variable 'cipher_0' (../ctr_unified_send.cpp:340:31)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_527_2' (.././aes.hpp:527:31) in function 'xf::security::aesEnc<128>::process' completely with a factor of 16 (.././aes.hpp:511:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_561_3' (.././aes.hpp:561:31) in function 'xf::security::aesEnc<128>::process' completely with a factor of 16 (.././aes.hpp:511:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_568_4' (.././aes.hpp:568:31) in function 'xf::security::aesEnc<128>::process' completely with a factor of 16 (.././aes.hpp:511:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_577_5' (.././aes.hpp:577:35) in function 'xf::security::aesEnc<128>::process' completely with a factor of 4 (.././aes.hpp:511:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_127_1' (../ctr_unified_send.cpp:127:27) in function 'getUnsigned<352, 16, 512>' completely with a factor of 2 (../ctr_unified_send.cpp:118:0)
+INFO: [HLS 214-178] Inlining function 'ap_uint<16> getUnsigned<352, 16, 512>(ap_uint<512>&)' into 'writePacket(hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&)' (../ctr_unified_send.cpp:319:0)
+INFO: [HLS 214-270] Starting automatic array partition analysis...
+INFO: [HLS 214-131] Inlining function '_llvm.fpga.pack.none.i513.s_struct.ap_uint.12s' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&) (.1)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:174:9)
+INFO: [HLS 214-131] Inlining function '_llvm.fpga.pack.none.i64.s_struct.ap_uint.30s' into 'dupStrm(hls::stream<hls::axis<ap_uint<512>, 0ul, 0ul, 0ul>, 0>&, hls::stream<ap_uint<513>, 0>&, hls::stream<ap_uint<64>, 0>&) (.1)' (/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:174:9)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 4.91 seconds. CPU system time: 0.44 seconds. Elapsed time: 5.35 seconds; current allocated memory: 608.866 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 608.867 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.23 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.26 seconds; current allocated memory: 428.364 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+WARNING: [SYNCHK 200-23] /tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_int_ref.h:674: variable-indexed range selection may cause suboptimal QoR.
+INFO: [SYNCHK 200-10] 0 error(s), 1 warning(s).
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.22 seconds. CPU system time: 0 seconds. Elapsed time: 0.23 seconds; current allocated memory: 452.851 MB.
+INFO: [XFORM 203-510] Pipelining loop 'VITIS_LOOP_345_1' (../ctr_unified_send.cpp:345) in function 'writePacket' automatically.
+INFO: [XFORM 203-502] Unrolling all loops for pipelining in function 'xf::security::aesEnc<128>::process' (.././aes.hpp:512:13).
+INFO: [HLS 200-489] Unrolling loop 'VITIS_LOOP_525_1' (.././aes.hpp:512) in function 'xf::security::aesEnc<128>::process' completely with a factor of 10.
+INFO: [XFORM 203-101] Partitioning array 'cipher_0.key_list.V' (../ctr_unified_send.cpp:340) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'cipher_1.key_list.V' (../ctr_unified_send.cpp:341) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'cipher_2.key_list.V' (../ctr_unified_send.cpp:342) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'cipher_3.key_list.V' (../ctr_unified_send.cpp:343) in dimension 1 completely.
+WARNING: [HLS 200-786] Detected dataflow-on-top in function  'ctr_unified_send' (../ctr_unified_send.cpp:689:1)  with default interface mode 'ap_ctrl_hs'. Overlapped execution of successive kernel calls will not happen unless interface mode 'ap_ctrl_chain' is used (or 'ap_ctrl_none' for a purely data-driven design).
+Resolution: For help on HLS 200-786 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-786.html
+INFO: [XFORM 203-712] Applying dataflow to function 'ctr_unified_send' (../ctr_unified_send.cpp:689:1), detected/extracted 2 process function(s): 
+	 'dupStrm'
+	 'writePacket'.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (.././aes.hpp:599:5) in function 'xf::security::aesEnc<128>::process'... converting 289 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (../ctr_unified_send.cpp:431:7) in function 'writePacket'... converting 7 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (../ctr_unified_send.cpp:550:79) to (../ctr_unified_send.cpp:561:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (../ctr_unified_send.cpp:577:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (../ctr_unified_send.cpp:596:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (../ctr_unified_send.cpp:618:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (../ctr_unified_send.cpp:464:80) to (../ctr_unified_send.cpp:476:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (../ctr_unified_send.cpp:493:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (../ctr_unified_send.cpp:513:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (../ctr_unified_send.cpp:536:29) in function 'writePacket'... converting 5 basic blocks.
+INFO: [XFORM 203-11] Balancing expressions in function 'xf::security::aesEnc<128>::process' (.././aes.hpp:599:5)...432 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 1.14 seconds. CPU system time: 0.01 seconds. Elapsed time: 1.15 seconds; current allocated memory: 500.646 MB.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 1.04 seconds. CPU system time: 0 seconds. Elapsed time: 1.04 seconds; current allocated memory: 567.006 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'ctr_unified_send' ...
+WARNING: [SYN 201-103] Legalizing function name 'process' to 'process_r'.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dupStrm' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'LOOP_DUP_STRM'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'LOOP_DUP_STRM'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.08 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.12 seconds; current allocated memory: 568.566 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 568.704 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'writePacket_Pipeline_VITIS_LOOP_345_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_345_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_345_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.06 seconds; current allocated memory: 569.396 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 570.253 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'process_r' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining function 'process'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 0, Final II = 1, Depth = 47, function 'process'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1.46 seconds. CPU system time: 0 seconds. Elapsed time: 1.46 seconds; current allocated memory: 579.457 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1.4 seconds. CPU system time: 0.01 seconds. Elapsed time: 1.41 seconds; current allocated memory: 589.417 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'writePacket_Pipeline_PACKET_EMIT' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'PACKET_EMIT'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 51, loop 'PACKET_EMIT'
+WARNING: [HLS 200-871] Estimated clock period (2.23ns) exceeds the target (target clock period: 2.5ns, clock uncertainty: 0.675ns, effective delay budget: 1.825ns).
+Resolution: For help on HLS 200-871 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'writePacket_Pipeline_PACKET_EMIT' consists of the following:	'load' operation ('num_pkt_V_1_load') on local variable 'num_pkt.V' [920]  (0 ns)
+	'add' operation ('add_ln870') [921]  (1.5 ns)
+	'select' operation ('num_pkt.V', ../ctr_unified_send.cpp:651) [922]  (0.346 ns)
+	'store' operation ('num_pkt_V_1_write_ln375', ../ctr_unified_send.cpp:375) of variable 'num_pkt.V', ../ctr_unified_send.cpp:651 on local variable 'num_pkt.V' [925]  (0.387 ns)
+
+Resolution: For help on HLS 200-1016 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 2.47 seconds. CPU system time: 0 seconds. Elapsed time: 2.48 seconds; current allocated memory: 593.643 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 3.58 seconds. CPU system time: 0.01 seconds. Elapsed time: 3.58 seconds; current allocated memory: 604.655 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'writePacket' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 8.04 seconds. CPU system time: 0.01 seconds. Elapsed time: 8.05 seconds; current allocated memory: 604.978 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 2.61 seconds. CPU system time: 0 seconds. Elapsed time: 2.6 seconds; current allocated memory: 605.556 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'ctr_unified_send' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 7.71 seconds. CPU system time: 0 seconds. Elapsed time: 7.72 seconds; current allocated memory: 605.635 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 2.61 seconds. CPU system time: 0 seconds. Elapsed time: 2.6 seconds; current allocated memory: 605.784 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dupStrm' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dupStrm' pipeline 'LOOP_DUP_STRM' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dupStrm'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 7.74 seconds. CPU system time: 0 seconds. Elapsed time: 7.76 seconds; current allocated memory: 606.027 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'writePacket_Pipeline_VITIS_LOOP_345_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'writePacket_Pipeline_VITIS_LOOP_345_1' pipeline 'VITIS_LOOP_345_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-104] Estimated max fanout for 'writePacket_Pipeline_VITIS_LOOP_345_1' is 5632 from HDL expression: ((icmp_ln345_fu_643_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_01001) & (1'b1 == ap_CS_fsm_pp0_stage0))
+INFO: [RTGEN 206-100] Finished creating RTL model for 'writePacket_Pipeline_VITIS_LOOP_345_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 607.443 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'process_r' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'process_r' pipeline 'process' pipeline type 'function pipeline'
+INFO: [RTGEN 206-104] Estimated max fanout for 'process_r' is 40192 from HDL expression: ((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_ce))
+INFO: [RTGEN 206-100] Finished creating RTL model for 'process_r'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.43 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.44 seconds; current allocated memory: 630.659 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'writePacket_Pipeline_PACKET_EMIT' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'writePacket_Pipeline_PACKET_EMIT' pipeline 'PACKET_EMIT' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-104] Estimated max fanout for 'writePacket_Pipeline_PACKET_EMIT' is 55885 from HDL expression: (1'b0 == ap_block_pp0_stage0_11001)
+INFO: [RTGEN 206-100] Finished creating RTL model for 'writePacket_Pipeline_PACKET_EMIT'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 21.91 seconds. CPU system time: 0.07 seconds. Elapsed time: 21.98 seconds; current allocated memory: 717.157 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'writePacket' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'writePacket'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 11.88 seconds. CPU system time: 0.05 seconds. Elapsed time: 11.94 seconds; current allocated memory: 745.094 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'ctr_unified_send' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'ctr_unified_send/inStrm_V_data_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'ctr_unified_send/inStrm_V_keep_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'ctr_unified_send/inStrm_V_strb_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'ctr_unified_send/inStrm_V_last_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'ctr_unified_send/outStrm_V_data_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'ctr_unified_send/outStrm_V_keep_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'ctr_unified_send/outStrm_V_strb_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'ctr_unified_send/outStrm_V_last_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on function 'ctr_unified_send' to 'ap_ctrl_hs'.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'ctr_unified_send'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 7.77 seconds. CPU system time: 0 seconds. Elapsed time: 7.77 seconds; current allocated memory: 746.893 MB.
+WARNING: [RTMG 210-274] Memory 'ctr_unified_send_writePacket_Pipeline_VITIS_LOOP_345_1_xf_security_key_list_V' is read-only, switch it to a ROM.
+INFO: [RTMG 210-279] Implementing memory 'ctr_unified_send_writePacket_Pipeline_VITIS_LOOP_345_1_xf_security_key_list_V' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'ctr_unified_send_writePacket_Pipeline_PACKET_EMIT_cipher_0_0' using block ROMs.
+INFO: [RTMG 210-285] Implementing FIFO 'dup2Strm_U(ctr_unified_send_fifo_w513_d32_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'keepStrm_U(ctr_unified_send_fifo_w64_d32_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_writePacket_U0_U(ctr_unified_send_start_for_writePacket_U0)' using Shift Registers.
+WARNING: [RTMG 210-274] Memory 'ctr_unified_send_writePacket_Pipeline_VITIS_LOOP_345_1_xf_security_key_list_V' is read-only, switch it to a ROM.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 12.77 seconds. CPU system time: 0.02 seconds. Elapsed time: 12.79 seconds; current allocated memory: 748.500 MB.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.43 seconds. CPU system time: 0 seconds. Elapsed time: 0.43 seconds; current allocated memory: 755.153 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for ctr_unified_send.
+INFO: [VLOG 209-307] Generating Verilog RTL for ctr_unified_send.
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 448.43 MHz
+INFO: [HLS 200-111] Finished Command csynth_design CPU user time: 104.04 seconds. CPU system time: 1.23 seconds. Elapsed time: 105.31 seconds; current allocated memory: 755.135 MB.
+INFO: [HLS 200-112] Total CPU user time: 1153.79 seconds. Total CPU system time: 9.27 seconds. Total elapsed time: 354.68 seconds; peak allocated memory: 755.153 MB.
+INFO: [Common 17-206] Exiting vitis_hls at Wed Mar 22 00:33:16 2023...

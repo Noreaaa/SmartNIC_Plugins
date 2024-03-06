@@ -1,0 +1,1589 @@
+<ENTRY>
+{
+ "thisFile": "/home/billdai2/kernels/example_plugins/encap-03/build/encap-03.raw.xclbin.link_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Thu Apr  6 23:52:22 2023",
+ "timestampMillis": "1680825142091",
+ "buildStep": {
+  "cmdId": "d7bb11d9-c34e-4b7a-8ce6-d18d8390b301",
+  "name": "v++",
+  "logFile": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/link.steps.log",
+  "commandLine": "/tools/Xilinx/Vitis/2021.1/bin/unwrapped/lnx64.o/v++  --vivado.prop \"run.__KERNEL__.{STEPS.SYNTH_DESIGN.ARGS.MORE OPTIONS}={-directive sdx_optimization_effort_high}\" --advanced.misc \"report=type report_timing_summary name impl_report_timing_summary_route_design_summary steps {route_design} runs {impl_1} options {-max_paths 10}\" --advanced.misc \"report=type report_timing_summary name impl_report_timing_summary_post_route_phys_opt_design_summary steps {post_route_phys_opt_design} runs {impl_1} options {-max_paths 10}\" -s -t hw --platform /home/billdai2/license/xilinx_u26z_snic-sf-iep-2lv_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm --config ./vitis_opts.ini -l -o /home/billdai2/kernels/example_plugins/encap-03/build/encap-03.raw.xclbin pkt_fwd.xo ",
+  "args": [
+   "-s",
+   "-t",
+   "hw",
+   "--platform",
+   "/home/billdai2/license/xilinx_u26z_snic-sf-iep-2lv_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm",
+   "--config",
+   "./vitis_opts.ini",
+   "-l",
+   "-o",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/encap-03.raw.xclbin",
+   "pkt_fwd.xo"
+  ],
+  "iniFiles": [
+   {
+    "path": "/home/billdai2/kernels/example_plugins/encap-03/build/vitis_opts.ini",
+    "content": "[connectivity]\nnk=pkt_fwd:1:pkt_fwd\n\nsc=vnt2p_kernel0:pkt_fwd.inStrm\nsc=pkt_fwd.outStrm:p2mae_kernel0\n[advanced]\nparam=compiler.worstNegativeSlack=-0.200\n"
+   }
+  ],
+  "cwd": "/home/billdai2/kernels/example_plugins/encap-03/build"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Apr  6 23:52:22 2023",
+ "timestampMillis": "1680825142091",
+ "status": {
+  "cmdId": "d7bb11d9-c34e-4b7a-8ce6-d18d8390b301",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Thu Apr  6 23:52:33 2023",
+ "timestampMillis": "1680825153112",
+ "buildSummary": {
+  "hardwarePlatform": "xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm",
+  "hardwareDsa": "xilinx_u26z_snic-sf-iep-2lv_202022_71311.xsa",
+  "platformDirectory": "/home/billdai2/license/xilinx_u26z_snic-sf-iep-2lv_202022_71311",
+  "runtime": "OpenCL",
+  "systemConfig": "Linux",
+  "flow": "BF_LINK",
+  "target": "TT_HW",
+  "binaryContainer": {
+   "base": {
+    "type": "BT_UKNOWN",
+    "name": "encap-03.raw",
+    "file": "/home/billdai2/kernels/example_plugins/encap-03/build/encap-03.raw.xclbin",
+    "reports": [],
+    "uuid": ""
+   },
+   "kernels": []
+  },
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "pkt_fwd",
+     "file": "/home/billdai2/kernels/example_plugins/encap-03/build/pkt_fwd.xo",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/xo/pkt_fwd/pkt_fwd/cpu_sources/pkt_fwd.cpp"
+    ],
+    "psSources": [],
+    "cuNames": [
+     "pkt_fwd"
+    ],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "Vitis V++ Compiler Release 2021.1. SW Build 3246112 on 2021-06-09-14:19:56"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Thu Apr  6 23:52:33 2023",
+ "timestampMillis": "1680825153150",
+ "buildStep": {
+  "cmdId": "4688c45b-4759-4195-a4d7-8667ea330c90",
+  "name": "system_link",
+  "logFile": "",
+  "commandLine": "system_link --xo /home/billdai2/kernels/example_plugins/encap-03/build/pkt_fwd.xo -keep --config /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/syslinkConfig.ini --xpfm /home/billdai2/license/xilinx_u26z_snic-sf-iep-2lv_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm --target hw --output_dir /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int --temp_dir /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/sys_link",
+  "args": [
+   "--xo",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/pkt_fwd.xo",
+   "-keep",
+   "--config",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/syslinkConfig.ini",
+   "--xpfm",
+   "/home/billdai2/license/xilinx_u26z_snic-sf-iep-2lv_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm",
+   "--target",
+   "hw",
+   "--output_dir",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int",
+   "--temp_dir",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/sys_link"
+  ],
+  "iniFiles": [
+   {
+    "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/syslinkConfig.ini",
+    "content": "nk=pkt_fwd:1:pkt_fwd\nsc=vnt2p_kernel0:pkt_fwd.inStrm\nsc=pkt_fwd.outStrm:p2mae_kernel0\n\n"
+   }
+  ],
+  "cwd": "/home/billdai2/kernels/example_plugins/encap-03/build"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Apr  6 23:52:33 2023",
+ "timestampMillis": "1680825153150",
+ "status": {
+  "cmdId": "4688c45b-4759-4195-a4d7-8667ea330c90",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Apr  6 23:52:39 2023",
+ "timestampMillis": "1680825159738",
+ "status": {
+  "cmdId": "4688c45b-4759-4195-a4d7-8667ea330c90",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Thu Apr  6 23:52:39 2023",
+ "timestampMillis": "1680825159741",
+ "buildStep": {
+  "cmdId": "60d4f1cc-9410-42d5-a839-b651b6d9fb8e",
+  "name": "cf2sw",
+  "logFile": "",
+  "commandLine": "cf2sw -sdsl /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/sdsl.dat -rtd /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/cf2sw.rtd -nofilter /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/cf2sw_full.rtd -xclbin /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/xclbin_orig.xml -o /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/xclbin_orig.1.xml",
+  "args": [
+   "-sdsl",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/sdsl.dat",
+   "-rtd",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/cf2sw.rtd",
+   "-nofilter",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/cf2sw_full.rtd",
+   "-xclbin",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/xclbin_orig.xml",
+   "-o",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/xclbin_orig.1.xml"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/billdai2/kernels/example_plugins/encap-03/build"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Apr  6 23:52:39 2023",
+ "timestampMillis": "1680825159741",
+ "status": {
+  "cmdId": "60d4f1cc-9410-42d5-a839-b651b6d9fb8e",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Apr  6 23:52:40 2023",
+ "timestampMillis": "1680825160761",
+ "status": {
+  "cmdId": "60d4f1cc-9410-42d5-a839-b651b6d9fb8e",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Thu Apr  6 23:52:40 2023",
+ "timestampMillis": "1680825160763",
+ "buildStep": {
+  "cmdId": "af84dafb-02b6-4fa2-9d40-b1c53d128426",
+  "name": "rtd2_system_diagram",
+  "logFile": "",
+  "commandLine": "rtd2SystemDiagram",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/billdai2/kernels/example_plugins/encap-03/build"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Apr  6 23:52:40 2023",
+ "timestampMillis": "1680825160764",
+ "status": {
+  "cmdId": "af84dafb-02b6-4fa2-9d40-b1c53d128426",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Thu Apr  6 23:52:40 2023",
+ "timestampMillis": "1680825160851",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/systemDiagramModel.json",
+  "name": "",
+  "fileType": "JSON",
+  "reportType": "SYSTEM_DIAGRAM",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Apr  6 23:52:40 2023",
+ "timestampMillis": "1680825160851",
+ "status": {
+  "cmdId": "af84dafb-02b6-4fa2-9d40-b1c53d128426",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Thu Apr  6 23:52:40 2023",
+ "timestampMillis": "1680825160852",
+ "buildStep": {
+  "cmdId": "97de951e-90b7-4f3d-b714-907cd2f54f48",
+  "name": "vpl",
+  "logFile": "",
+  "commandLine": "vpl -t hw -f /home/billdai2/license/xilinx_u26z_snic-sf-iep-2lv_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm --remote_ip_cache /home/billdai2/kernels/example_plugins/encap-03/build/.ipcache -s --output_dir /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int --log_dir /home/billdai2/kernels/example_plugins/encap-03/build/_x/logs/link --report_dir /home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link --config /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/vplConfig.ini -k /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/kernel_info.dat --webtalk_flag Vitis --temp_dir /home/billdai2/kernels/example_plugins/encap-03/build/_x/link --no-info --iprepo /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/xo/ip_repo/xilinx_com_hls_pkt_fwd_1_0 --messageDb /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/run_link/vpl.pb /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/dr.bd.tcl",
+  "args": [
+   "-t",
+   "hw",
+   "-f",
+   "/home/billdai2/license/xilinx_u26z_snic-sf-iep-2lv_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm",
+   "--remote_ip_cache",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/.ipcache",
+   "-s",
+   "--output_dir",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int",
+   "--log_dir",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/logs/link",
+   "--report_dir",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link",
+   "--config",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/vplConfig.ini",
+   "-k",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/kernel_info.dat",
+   "--webtalk_flag",
+   "Vitis",
+   "--temp_dir",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link",
+   "--no-info",
+   "--iprepo",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/xo/ip_repo/xilinx_com_hls_pkt_fwd_1_0",
+   "--messageDb",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/run_link/vpl.pb",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/dr.bd.tcl"
+  ],
+  "iniFiles": [
+   {
+    "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/vplConfig.ini",
+    "content": "[advanced]\nmisc=report=type report_timing_summary name impl_report_timing_summary_route_design_summary steps {route_design} runs {impl_1} options {-max_paths 10}\nmisc=report=type report_timing_summary name impl_report_timing_summary_post_route_phys_opt_design_summary steps {post_route_phys_opt_design} runs {impl_1} options {-max_paths 10}\nparam=compiler.enablePerformanceTrace=1\nparam=compiler.worstNegativeSlack=-0.200\nparam=compiler.vppCurrentWorkingDir=/home/billdai2/kernels/example_plugins/encap-03/build\nmisc=BinaryName=encap-03.raw\n\n[connectivity]\nnk=pkt_fwd:1:pkt_fwd\n\n[vivado]\nprop=run.__KERNEL__.{STEPS.SYNTH_DESIGN.ARGS.MORE OPTIONS}={-directive sdx_optimization_effort_high}\n\n"
+   }
+  ],
+  "cwd": "/home/billdai2/kernels/example_plugins/encap-03/build"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Apr  6 23:52:40 2023",
+ "timestampMillis": "1680825160852",
+ "status": {
+  "cmdId": "97de951e-90b7-4f3d-b714-907cd2f54f48",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Thu Apr  6 23:52:42 2023",
+ "timestampMillis": "1680825162031",
+ "buildStep": {
+  "cmdId": "a7bb380f-0ae8-46eb-93d4-66edd450d54d",
+  "name": "vpl",
+  "logFile": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/link.steps.log",
+  "commandLine": "/tools/Xilinx/Vitis/2021.1/bin/unwrapped/lnx64.o/vpl -t hw -f /home/billdai2/license/xilinx_u26z_snic-sf-iep-2lv_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm --remote_ip_cache /home/billdai2/kernels/example_plugins/encap-03/build/.ipcache -s --output_dir /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int --log_dir /home/billdai2/kernels/example_plugins/encap-03/build/_x/logs/link --report_dir /home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link --config /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/vplConfig.ini -k /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/kernel_info.dat --webtalk_flag Vitis --temp_dir /home/billdai2/kernels/example_plugins/encap-03/build/_x/link --no-info --iprepo /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/xo/ip_repo/xilinx_com_hls_pkt_fwd_1_0 --messageDb /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/run_link/vpl.pb /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/dr.bd.tcl ",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/run_link"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Apr  6 23:52:42 2023",
+ "timestampMillis": "1680825162031",
+ "status": {
+  "cmdId": "a7bb380f-0ae8-46eb-93d4-66edd450d54d",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_VivadoProject",
+ "dateTimestamp": "Thu Apr  6 23:52:54 2023",
+ "timestampMillis": "1680825174878",
+ "vivadoProject": {
+  "openDir": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/vivado/vpl",
+  "openScript": "openprj.tcl",
+  "relativeProject": "prj/prj.xpr"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Thu Apr  6 23:52:54 2023",
+ "timestampMillis": "1680825174879",
+ "buildStep": {
+  "cmdId": "d97b74e7-c9ee-4bd7-8822-4f5aa2fec029",
+  "name": "vivado",
+  "logFile": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/vivado/vpl/vivado.log",
+  "commandLine": "vivado -log vivado.log -applog -m64 -messageDb vivado.pb -mode batch -source vpl.tcl -notrace",
+  "args": [
+   "-log",
+   "vivado.log",
+   "-applog",
+   " -m64",
+   "-messageDb",
+   "vivado.pb",
+   "-mode",
+   "batch",
+   "-source",
+   "vpl.tcl",
+   "-notrace"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/run_link"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Apr  6 23:52:54 2023",
+ "timestampMillis": "1680825174879",
+ "status": {
+  "cmdId": "d97b74e7-c9ee-4bd7-8822-4f5aa2fec029",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Thu Apr  6 23:57:22 2023",
+ "timestampMillis": "1680825442360",
+ "buildStep": {
+  "cmdId": "48bcf0c0-6639-4b09-a831-bd2fa3827e03",
+  "name": "vivado.impl",
+  "logFile": "",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/vivado/vpl"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Apr  6 23:57:22 2023",
+ "timestampMillis": "1680825442360",
+ "status": {
+  "cmdId": "48bcf0c0-6639-4b09-a831-bd2fa3827e03",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Thu Apr  6 23:57:22 2023",
+ "timestampMillis": "1680825442360",
+ "buildStep": {
+  "cmdId": "7f5ce26f-0ee2-46d1-af2b-824fce8a8a86",
+  "name": "vivado.impl.impl_1",
+  "logFile": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/runme.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/vivado/vpl/prj/prj.runs/impl_1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Apr  6 23:57:22 2023",
+ "timestampMillis": "1680825442361",
+ "status": {
+  "cmdId": "7f5ce26f-0ee2-46d1-af2b-824fce8a8a86",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:12:58 2023",
+ "timestampMillis": "1680833578422",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/system_diagram.json",
+  "name": "",
+  "fileType": "JSON",
+  "reportType": "SYSTEM_DIAGRAM_PLUS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:14:45 2023",
+ "timestampMillis": "1680833685991",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/kernel_service.json",
+  "name": "",
+  "fileType": "JSON",
+  "reportType": "KERNEL_SERVICE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:14:45 2023",
+ "timestampMillis": "1680833685993",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/kernel_service.pb",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "KERNEL_SERVICE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335535",
+ "status": {
+  "cmdId": "d97b74e7-c9ee-4bd7-8822-4f5aa2fec029",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335546",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/imp/impl_1_full_util_routed.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_UTILIZATION_ROUTE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335546",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/imp/impl_1_kernel_util_routed.xutil",
+  "name": "",
+  "fileType": "XUTIL",
+  "reportType": "KERNEL_UTILIZATION_ROUTE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335547",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/imp/impl_1_full_util_routed.pb",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_UTILIZATION_ROUTE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335547",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/imp/impl_1_kernel_util_placed.xutil",
+  "name": "",
+  "fileType": "XUTIL",
+  "reportType": "KERNEL_UTILIZATION_PLACEMENT",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335547",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/imp/impl_1_slr_util_placed.pb",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_SLR_UTIL_PLACED",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335547",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/imp/impl_1_slr_util_routed.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_SLR_UTIL_ROUTED",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335548",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/imp/impl_1_kernel_util_synthed.xutil",
+  "name": "",
+  "fileType": "XUTIL",
+  "reportType": "KERNEL_UTILIZATION_SYNTHESIS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335548",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/imp/impl_1_kernel_util_routed.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "KERNEL_UTILIZATION_ROUTE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335548",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/imp/impl_1_slr_util_placed.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_SLR_UTIL_PLACED",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335548",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/imp/impl_1_full_util_synthed.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_UTILIZATION_SYNTHESIS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335548",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/imp/impl_1_kernel_util_synthed.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "KERNEL_UTILIZATION_SYNTHESIS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335549",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/imp/impl_1_kernel_util_placed.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "KERNEL_UTILIZATION_PLACEMENT",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335549",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/imp/impl_1_slr_util_routed.pb",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_SLR_UTIL_ROUTED",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335549",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/imp/impl_1_full_util_synthed.pb",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_UTILIZATION_SYNTHESIS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335557",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_axi_clock_converter_0_0_synth_1_pfm_dynamic_axi_clock_converter_0_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335557",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_axi_vip_2_0_synth_1_pfm_dynamic_axi_vip_2_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335557",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_aximm_master_0_0_synth_1_pfm_dynamic_aximm_master_0_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335557",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_debug_hub_0_synth_1_pfm_dynamic_debug_hub_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335557",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_dummy_ila_0_synth_1_pfm_dynamic_dummy_ila_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335558",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_mae2p_0_synth_1_pfm_dynamic_mae2p_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335558",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_memory_subsystem_0_synth_1_pfm_dynamic_memory_subsystem_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335558",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_p2mae_0_synth_1_pfm_dynamic_p2mae_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335558",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_p2vnr_0_synth_1_pfm_dynamic_p2vnr_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335558",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_p2vnt_0_synth_1_pfm_dynamic_p2vnt_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335558",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_plugin_firewall_0_synth_1_pfm_dynamic_plugin_firewall_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335559",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_psreset_gate_pr_axil_0_synth_1_pfm_dynamic_psreset_gate_pr_axil_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335559",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_psreset_gate_pr_kernel_0_synth_1_pfm_dynamic_psreset_gate_pr_kernel_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335559",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_psreset_gate_pr_shell_ddr_0_synth_1_pfm_dynamic_psreset_gate_pr_shell_ddr_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335559",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_psreset_gate_pr_softhub_0_synth_1_pfm_dynamic_psreset_gate_pr_softhub_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335559",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_shell_ddr_firewall_reg_0_synth_1_pfm_dynamic_shell_ddr_firewall_reg_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335560",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_shell_ddr_reverse_firewall_0_synth_1_pfm_dynamic_shell_ddr_reverse_firewall_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335560",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_util_reduced_logic_0_0_synth_1_pfm_dynamic_util_reduced_logic_0_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335560",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_vnr2p_0_synth_1_pfm_dynamic_vnr2p_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335560",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_vnt2p_0_synth_1_pfm_dynamic_vnt2p_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335560",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/bd_002e_xsdbm_0_synth_1_bd_002e_xsdbm_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335560",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/bd_002e_lut_buffer_0_synth_1_bd_002e_lut_buffer_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335561",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_xbar_0_synth_1_pfm_dynamic_xbar_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335561",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_pkt_fwd_0_synth_1_pfm_dynamic_pkt_fwd_0_utilization_synth.rpt",
+  "name": "pkt_fwd",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335561",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_xbar_1_synth_1_pfm_dynamic_xbar_1_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335561",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_auto_cc_6_synth_1_pfm_dynamic_auto_cc_6_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335561",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_auto_cc_7_synth_1_pfm_dynamic_auto_cc_7_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335562",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/bd_d216_psr_aclk_SLR0_0_synth_1_bd_d216_psr_aclk_SLR0_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335562",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/bd_d216_S00_AXI_mmu_0_synth_1_bd_d216_S00_AXI_mmu_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335562",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_auto_cc_1_synth_1_pfm_dynamic_auto_cc_1_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335562",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_auto_cc_0_synth_1_pfm_dynamic_auto_cc_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335562",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/syn/pfm_dynamic_m01_regslice_0_synth_1_pfm_dynamic_m01_regslice_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335562",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/imp/impl_1_system_diagram.json",
+  "name": "",
+  "fileType": "JSON",
+  "reportType": "SYSTEM_DIAGRAM_PLUS",
+  "cmdId": "7f5ce26f-0ee2-46d1-af2b-824fce8a8a86"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335567",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/imp/impl_1_xilinx_u26z_snic-sf-iep-2lv_202022_71311_bb_locked_timing_summary_routed.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_TIMING_SUMMARY",
+  "cmdId": "7f5ce26f-0ee2-46d1-af2b-824fce8a8a86"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335574",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/imp/impl_1_xilinx_u26z_snic-sf-iep-2lv_202022_71311_bb_locked_timing_summary_routed.rpx",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_REPORT_TIMING_SUMMARY",
+  "cmdId": "7f5ce26f-0ee2-46d1-af2b-824fce8a8a86"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335574",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/imp/impl_1_xilinx_u26z_snic-sf-iep-2lv_202022_71311_bb_locked_timing_summary_routed.rpv",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_REPORT_TIMING_SUMMARY_CONCISE",
+  "cmdId": "7f5ce26f-0ee2-46d1-af2b-824fce8a8a86"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335587",
+ "status": {
+  "cmdId": "a7bb380f-0ae8-46eb-93d4-66edd450d54d",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335600",
+ "status": {
+  "cmdId": "97de951e-90b7-4f3d-b714-907cd2f54f48",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335602",
+ "buildStep": {
+  "cmdId": "46baa02e-5aae-4212-80c9-a5a0451113bc",
+  "name": "rtdgen",
+  "logFile": "",
+  "commandLine": "rtdgen",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/billdai2/kernels/example_plugins/encap-03/build"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335602",
+ "status": {
+  "cmdId": "46baa02e-5aae-4212-80c9-a5a0451113bc",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335605",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/encap-03.raw_xml.rtd",
+  "name": "",
+  "fileType": "JSON",
+  "reportType": "XCLBIN_INFO",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335606",
+ "buildStep": {
+  "cmdId": "dd253972-188b-4109-922d-05c7d8fc0609",
+  "name": "cf2sw",
+  "logFile": "",
+  "commandLine": "cf2sw -a /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/address_map.xml -sdsl /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/sdsl.dat -xclbin /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/xclbin_orig.xml -rtd /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/encap-03.raw.rtd -o /home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/encap-03.raw.xml",
+  "args": [
+   "-a",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/address_map.xml",
+   "-sdsl",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/sdsl.dat",
+   "-xclbin",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/xclbin_orig.xml",
+   "-rtd",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/encap-03.raw.rtd",
+   "-o",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/encap-03.raw.xml"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/billdai2/kernels/example_plugins/encap-03/build"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Fri Apr  7 02:25:35 2023",
+ "timestampMillis": "1680834335606",
+ "status": {
+  "cmdId": "dd253972-188b-4109-922d-05c7d8fc0609",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Fri Apr  7 02:25:36 2023",
+ "timestampMillis": "1680834336606",
+ "status": {
+  "cmdId": "dd253972-188b-4109-922d-05c7d8fc0609",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Fri Apr  7 02:25:36 2023",
+ "timestampMillis": "1680834336607",
+ "buildStep": {
+  "cmdId": "0e4b2227-e0da-4b67-afc7-907646779a2e",
+  "name": "rtdgen",
+  "logFile": "",
+  "commandLine": "writeSystemDiagram",
+  "args": [
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/encap-03.raw.rtd",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/systemDiagramModelSlrBaseAddress.json"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/billdai2/kernels/example_plugins/encap-03/build"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Fri Apr  7 02:25:36 2023",
+ "timestampMillis": "1680834336608",
+ "status": {
+  "cmdId": "0e4b2227-e0da-4b67-afc7-907646779a2e",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:36 2023",
+ "timestampMillis": "1680834336610",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/systemDiagramModelSlrBaseAddress.json",
+  "name": "",
+  "fileType": "JSON",
+  "reportType": "SYSTEM_DIAGRAM_PLUS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Fri Apr  7 02:25:36 2023",
+ "timestampMillis": "1680834336611",
+ "status": {
+  "cmdId": "0e4b2227-e0da-4b67-afc7-907646779a2e",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Fri Apr  7 02:25:36 2023",
+ "timestampMillis": "1680834336611",
+ "status": {
+  "cmdId": "46baa02e-5aae-4212-80c9-a5a0451113bc",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Fri Apr  7 02:25:36 2023",
+ "timestampMillis": "1680834336613",
+ "buildStep": {
+  "cmdId": "2a82d6ad-3614-4bb6-bc63-6689fb8c12a9",
+  "name": "xclbinutil",
+  "logFile": "",
+  "commandLine": "xclbinutil --add-section BITSTREAM:RAW:/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/partial.bit --force --target hw --key-value SYS:dfx_enable:true --add-section :JSON:/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/encap-03.raw.rtd --add-section CLOCK_FREQ_TOPOLOGY:JSON:/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/encap-03.raw_xml.rtd --add-section BUILD_METADATA:JSON:/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/encap-03.raw_build.rtd --add-section EMBEDDED_METADATA:RAW:/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/encap-03.raw.xml --add-section SYSTEM_METADATA:RAW:/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/systemDiagramModelSlrBaseAddress.json --output /home/billdai2/kernels/example_plugins/encap-03/build/encap-03.raw.xclbin",
+  "args": [
+   "--add-section",
+   "BITSTREAM:RAW:/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/partial.bit",
+   "--force",
+   "--target",
+   "hw",
+   "--key-value",
+   "SYS:dfx_enable:true",
+   "--add-section",
+   ":JSON:/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/encap-03.raw.rtd",
+   "--add-section",
+   "CLOCK_FREQ_TOPOLOGY:JSON:/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/encap-03.raw_xml.rtd",
+   "--add-section",
+   "BUILD_METADATA:JSON:/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/encap-03.raw_build.rtd",
+   "--add-section",
+   "EMBEDDED_METADATA:RAW:/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/encap-03.raw.xml",
+   "--add-section",
+   "SYSTEM_METADATA:RAW:/home/billdai2/kernels/example_plugins/encap-03/build/_x/link/int/systemDiagramModelSlrBaseAddress.json",
+   "--output",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/encap-03.raw.xclbin"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/billdai2/kernels/example_plugins/encap-03/build"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Fri Apr  7 02:25:36 2023",
+ "timestampMillis": "1680834336614",
+ "status": {
+  "cmdId": "2a82d6ad-3614-4bb6-bc63-6689fb8c12a9",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Fri Apr  7 02:25:37 2023",
+ "timestampMillis": "1680834337358",
+ "status": {
+  "cmdId": "2a82d6ad-3614-4bb6-bc63-6689fb8c12a9",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Fri Apr  7 02:25:37 2023",
+ "timestampMillis": "1680834337360",
+ "buildStep": {
+  "cmdId": "c7933fdf-58d9-48f8-b74d-54042133913a",
+  "name": "xclbinutilinfo",
+  "logFile": "",
+  "commandLine": "xclbinutil --quiet --force --info /home/billdai2/kernels/example_plugins/encap-03/build/encap-03.raw.xclbin.info --input /home/billdai2/kernels/example_plugins/encap-03/build/encap-03.raw.xclbin",
+  "args": [
+   "--quiet",
+   "--force",
+   "--info",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/encap-03.raw.xclbin.info",
+   "--input",
+   "/home/billdai2/kernels/example_plugins/encap-03/build/encap-03.raw.xclbin"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/billdai2/kernels/example_plugins/encap-03/build"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Fri Apr  7 02:25:37 2023",
+ "timestampMillis": "1680834337360",
+ "status": {
+  "cmdId": "c7933fdf-58d9-48f8-b74d-54042133913a",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Fri Apr  7 02:25:38 2023",
+ "timestampMillis": "1680834338129",
+ "status": {
+  "cmdId": "c7933fdf-58d9-48f8-b74d-54042133913a",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Fri Apr  7 02:25:38 2023",
+ "timestampMillis": "1680834338130",
+ "buildStep": {
+  "cmdId": "0e8d2182-82d8-40ba-a79d-254ffdffb4ab",
+  "name": "generate_sc_driver",
+  "logFile": "",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/billdai2/kernels/example_plugins/encap-03/build"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Fri Apr  7 02:25:38 2023",
+ "timestampMillis": "1680834338130",
+ "status": {
+  "cmdId": "0e8d2182-82d8-40ba-a79d-254ffdffb4ab",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Fri Apr  7 02:25:38 2023",
+ "timestampMillis": "1680834338131",
+ "status": {
+  "cmdId": "0e8d2182-82d8-40ba-a79d-254ffdffb4ab",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:38 2023",
+ "timestampMillis": "1680834338137",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/system_estimate_encap-03.raw.xtxt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_SYSTEM_ESTIMATE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:38 2023",
+ "timestampMillis": "1680834338276",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/reports/link/v++_link_encap-03.raw_guidance.html",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:38 2023",
+ "timestampMillis": "1680834338276",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/v++_link_encap-03.raw_guidance.pb",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Apr  7 02:25:38 2023",
+ "timestampMillis": "1680834338280",
+ "report": {
+  "path": "/home/billdai2/kernels/example_plugins/encap-03/build/_x/logs/optraceViewer.html",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "OPERATION_TRACE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Fri Apr  7 02:25:38 2023",
+ "timestampMillis": "1680834338281",
+ "status": {
+  "cmdId": "d7bb11d9-c34e-4b7a-8ce6-d18d8390b301",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>

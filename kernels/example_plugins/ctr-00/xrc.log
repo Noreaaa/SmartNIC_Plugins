@@ -1,0 +1,11 @@
+Wed Jan 18 09:41:24 2023: Server was asked to start on port: '42395'
+Wed Jan 18 09:41:24 2023: Server is using token UUID: '551bf633-7fb8-401d-bc33-5f3aca08bf4e'
+Wed Jan 18 09:41:24 2023: Attempting to start server on port '42395'
+Wed Jan 18 09:41:24 2023: XRC main fifo: created main fifo '/tmp/xrcmain551bf633-7fb8-401d-bc33-5f3aca08bf4e', fd read = 13
+Wed Jan 18 09:41:24 2023: Running Rule Check Server
+Wed Jan 18 09:41:24 2023: Version 1.6.1
+Wed Jan 18 09:41:24 2023: Rule Check Server: Accepted socket connection from client
+Wed Jan 18 09:41:24 2023: EXCHANGE_TOKEN received, server token: 551bf633-7fb8-401d-bc33-5f3aca08bf4e, passed token: 551bf633-7fb8-401d-bc33-5f3aca08bf4e
+Wed Jan 18 09:41:24 2023: SESSION_MGR: creating session with session uuid: '8090efe2-017b-4195-b299-d091d145292f' and name 'v++_compile_pkt_fwd'
+Wed Jan 18 09:41:51 2023: Rule Check Server: Accepted socket connection from client
+Wed Jan 18 09:43:42 2023: SESSION_MGR: closing session for UUID '8090efe2-017b-4195-b299-d091d145292f' with name 'v++_compile_pkt_fwd'

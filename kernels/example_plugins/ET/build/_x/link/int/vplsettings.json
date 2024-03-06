@@ -1,0 +1,18 @@
+{
+    "kernelContainerValues": [
+        "pkt_fwd:xo"
+    ],
+    "compile": "false",
+    "debug": "false",
+    "exportScript": "false",
+    "gccHostCompile": "false",
+    "generateEstimateRpt": "false",
+    "keepSolution": "false",
+    "link": "false",
+    "logDir": "\/home\/billdai2\/kernels\/example_plugins\/ET\/build\/_x\/logs\/link",
+    "package": "false",
+    "reportDir": "\/home\/billdai2\/kernels\/example_plugins\/ET\/build\/_x\/reports\/link",
+    "saveTemps": "false",
+    "verbose": "false",
+    "vplNoIpCache": "false"
+}

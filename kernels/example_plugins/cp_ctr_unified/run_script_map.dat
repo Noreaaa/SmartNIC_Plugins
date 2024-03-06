@@ -1,0 +1,49 @@
+#
+# Run script mapping file created by Vpl
+#
+# This is the template file for user to use custom script feature
+# Format: <run name>: <custom script>
+# Usage:
+#   User can modify this file directly, to specify a custom script for a particular run,
+#   first find the entry below that matches the run name, uncomment it, replace the default
+#   run script with the *absolute* path to the custom script
+#   note: do NOT use the original (default) run script as the custom script
+# Note: if the custom script doesn't exist, it will be ignored by vivado
+
+# ################
+# Synthesis runs
+# ################
+#
+# top level runs
+# ---------------------------------------
+
+# my_rm_synth_r0: /home/billdai2/kernels/example_plugins/ctr_unified/build/_x/link/vivado/vpl/prj/prj.runs/my_rm_synth_1/pfm_dynamic.tcl
+# my_rm_synth_1: /home/billdai2/kernels/example_plugins/ctr_unified/build/_x/link/vivado/vpl/prj/prj.runs/my_rm_synth_1/my_pfm_dynamic.tcl
+ my_rm_synth_1: /home/billdai2/kernels/example_plugins/ctr_unified/my_pfm_dynamic.tcl
+#
+# supporting ip ooc runs
+# ---------------------------------------
+
+# pfm_dynamic_vnr2p_0_synth_1: /home/billdai2/kernels/example_plugins/ctr_unified/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnr2p_0_synth_1/pfm_dynamic_vnr2p_0.tcl
+
+# pfm_dynamic_vnt2p_0_synth_1: /home/billdai2/kernels/example_plugins/ctr_unified/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnt2p_0_synth_1/pfm_dynamic_vnt2p_0.tcl
+
+# pfm_dynamic_mae2p_0_synth_1: /home/billdai2/kernels/example_plugins/ctr_unified/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_mae2p_0_synth_1/pfm_dynamic_mae2p_0.tcl
+
+# pfm_dynamic_p2mae_0_synth_1: /home/billdai2/kernels/example_plugins/ctr_unified/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2mae_0_synth_1/pfm_dynamic_p2mae_0.tcl
+
+# pfm_dynamic_p2vnr_0_synth_1: /home/billdai2/kernels/example_plugins/ctr_unified/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnr_0_synth_1/pfm_dynamic_p2vnr_0.tcl
+
+# pfm_dynamic_p2vnt_0_synth_1: /home/billdai2/kernels/example_plugins/ctr_unified/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2vnt_0_synth_1/pfm_dynamic_p2vnt_0.tcl
+
+# #################
+# Implmentation runs
+# #################
+#
+# top level runs
+# ---------------------------------------
+
+# impl_1: /home/billdai2/kernels/example_plugins/ctr_unified/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/smartnic_platform_wrapper.tcl
+#
+# supporting ip ooc runs
+# ---------------------------------------
