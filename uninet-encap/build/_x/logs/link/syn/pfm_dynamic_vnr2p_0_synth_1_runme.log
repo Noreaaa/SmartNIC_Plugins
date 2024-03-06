@@ -1,0 +1,263 @@
+
+*** Running vivado
+    with args -log pfm_dynamic_vnr2p_0.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source pfm_dynamic_vnr2p_0.tcl
+
+
+****** Vivado v2021.1 (64-bit)
+  **** SW Build 3247384 on Thu Jun 10 19:36:07 MDT 2021
+  **** IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
+    ** Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
+
+source pfm_dynamic_vnr2p_0.tcl -notrace
+INFO: Dispatch client connection id - 45223
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/int/xo/ip_repo/xilinx_com_user_uninet_1_0'.
+WARNING: [IP_Flow 19-1694] Ignoring duplicate Bus Definition IP file 'xilinx:interface:icsb:1.0' found within IP repository '/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/.local/hw_platform/iprepo'.
+File in use: /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/.local/hw_platform/iprepo/kernel/softhub_egress/interfaces/icsb.xml
+File ignored: /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/.local/hw_platform/iprepo/kernel/softhub_ingress/interfaces/icsb.xml
+WARNING: [IP_Flow 19-1694] Ignoring duplicate Bus Abstraction IP file 'xilinx:interface:icsb_rtl:1.0' found within IP repository '/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/.local/hw_platform/iprepo'.
+File in use: /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/.local/hw_platform/iprepo/kernel/softhub_egress/interfaces/icsb_rtl.xml
+File ignored: /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/.local/hw_platform/iprepo/kernel/softhub_ingress/interfaces/icsb_rtl.xml
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/.local/hw_platform/iprepo'.
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/tools/Xilinx/Vitis/2021.1/data/cache/xilinx'.
+WARNING: [IP_Flow 19-2248] Failed to load user IP repository '/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/.local/hw_platform/ipcache'; Can't find the specified path.
+If this directory should no longer be in your list of user repositories, go to the IP Settings dialog and remove it.
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/tools/Xilinx/Vitis/2021.1/data/ip'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/tools/Xilinx/Vivado/2021.1/data/ip'.
+Command: synth_design -top pfm_dynamic_vnr2p_0 -part xcu26-vsva1365-2LV-e -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xcu26'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcu26'
+INFO: [Device 21-403] Loading part xcu26-vsva1365-2LV-e
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 1 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 971239
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2842.637 ; gain = 229.488 ; free physical = 63833 ; free virtual = 118952
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'pfm_dynamic_vnr2p_0' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ip/pfm_dynamic_vnr2p_0/synth/pfm_dynamic_vnr2p_0.v:58]
+INFO: [Synth 8-6157] synthesizing module 'softhub_egress' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:47]
+INFO: [Synth 8-6157] synthesizing module 'softhub_egress_core' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress_core.sv:70]
+INFO: [Synth 8-6155] done synthesizing module 'softhub_egress_core' (1#1) [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress_core.sv:70]
+WARNING: [Synth 8-7071] port 'kernel1_tready' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel1_tvalid' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel1_tdata' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel1_tkeep' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel1_tlast' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel2_tready' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel2_tvalid' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel2_tdata' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel2_tkeep' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel2_tlast' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel3_tready' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel3_tvalid' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel3_tdata' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel3_tkeep' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel3_tlast' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel4_tready' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel4_tvalid' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel4_tdata' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel4_tkeep' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel4_tlast' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel5_tready' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel5_tvalid' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel5_tdata' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel5_tkeep' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel5_tlast' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel6_tready' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel6_tvalid' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel6_tdata' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel6_tkeep' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel6_tlast' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel7_tready' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel7_tvalid' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel7_tdata' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel7_tkeep' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7071] port 'kernel7_tlast' of module 'softhub_egress_core' is unconnected for instance 'softhub_egress_core_i' [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+WARNING: [Synth 8-7023] instance 'softhub_egress_core_i' of module 'softhub_egress_core' has 79 connections declared, but only 44 given [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:124]
+INFO: [Synth 8-6155] done synthesizing module 'softhub_egress' (2#1) [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ipshared/57b4/hdl/softhub_egress.v:47]
+INFO: [Synth 8-6155] done synthesizing module 'pfm_dynamic_vnr2p_0' (3#1) [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ip/pfm_dynamic_vnr2p_0/synth/pfm_dynamic_vnr2p_0.v:58]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2885.574 ; gain = 272.426 ; free physical = 58543 ; free virtual = 113664
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2903.387 ; gain = 290.238 ; free physical = 58324 ; free virtual = 113475
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2903.387 ; gain = 290.238 ; free physical = 58323 ; free virtual = 113475
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2903.387 ; gain = 0.000 ; free physical = 58264 ; free virtual = 113450
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ip/pfm_dynamic_vnr2p_0/xdc/softhub_kernel_impl.xdc] for cell 'inst'
+WARNING: [Vivado 12-508] No pins matched 'get_pins -hier -filter {NAME=~*/reg_rd_dat_reg[*]/D}'. [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ip/pfm_dynamic_vnr2p_0/xdc/softhub_kernel_impl.xdc:10]
+CRITICAL WARNING: [Vivado 12-4739] set_max_delay:No valid object(s) found for '-to [get_pins -hier -filter {NAME=~*/reg_rd_dat_reg[*]/D}]'. [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ip/pfm_dynamic_vnr2p_0/xdc/softhub_kernel_impl.xdc:10]
+Resolution: Check if the specified object(s) exists in the current design. If it does, ensure that the correct design hierarchy was specified for the object. If you are working with clocks, make sure create_clock was used to create the clock object before it is referenced.
+Finished Parsing XDC File [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ip/pfm_dynamic_vnr2p_0/xdc/softhub_kernel_impl.xdc] for cell 'inst'
+Parsing XDC File [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnr2p_0_synth_1/dont_touch.xdc]
+Finished Parsing XDC File [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnr2p_0_synth_1/dont_touch.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnr2p_0_synth_1/dont_touch.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/pfm_dynamic_vnr2p_0_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/pfm_dynamic_vnr2p_0_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+CRITICAL WARNING: [Designutils 20-1280] Could not find module 'axis_regslice'. The XDC file /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.gen/my_rm/bd/pfm_dynamic/ip/pfm_dynamic_vnr2p_0/ip/axis_regslice/axis_regslice_clocks.xdc will not be read for any cell of this module.
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2929.168 ; gain = 0.000 ; free physical = 62736 ; free virtual = 118299
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 2932.137 ; gain = 2.969 ; free physical = 62673 ; free virtual = 118247
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2932.137 ; gain = 318.988 ; free physical = 62405 ; free virtual = 118547
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xcu26-vsva1365-2LV-e
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2932.137 ; gain = 318.988 ; free physical = 62409 ; free virtual = 118553
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+Applied set_property KEEP_HIERARCHY = SOFT for inst. (constraint file  /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnr2p_0_synth_1/dont_touch.xdc, line 15).
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2932.137 ; gain = 318.988 ; free physical = 62416 ; free virtual = 118561
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2932.137 ; gain = 318.988 ; free physical = 62462 ; free virtual = 118621
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1320 (col length:264)
+BRAMs: 4224 (col length: RAMB18 264 RAMB36 132)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 2932.137 ; gain = 318.988 ; free physical = 62346 ; free virtual = 118624
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 3144.066 ; gain = 530.918 ; free physical = 61685 ; free virtual = 117989
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 3144.066 ; gain = 530.918 ; free physical = 61685 ; free virtual = 117989
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 3163.098 ; gain = 549.949 ; free physical = 61681 ; free virtual = 117986
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 3169.035 ; gain = 555.887 ; free physical = 61629 ; free virtual = 117943
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 3169.035 ; gain = 555.887 ; free physical = 61630 ; free virtual = 117944
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 3169.035 ; gain = 555.887 ; free physical = 61630 ; free virtual = 117944
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 3169.035 ; gain = 555.887 ; free physical = 61630 ; free virtual = 117944
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 3169.035 ; gain = 555.887 ; free physical = 61629 ; free virtual = 117943
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 3169.035 ; gain = 555.887 ; free physical = 61629 ; free virtual = 117943
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++-+-----+------+
+| |Cell |Count |
++-+-----+------+
++-+-----+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 3169.035 ; gain = 555.887 ; free physical = 61629 ; free virtual = 117943
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 3169.035 ; gain = 527.137 ; free physical = 61649 ; free virtual = 117963
+Synthesis Optimization Complete : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 3169.043 ; gain = 555.887 ; free physical = 61649 ; free virtual = 117963
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3169.043 ; gain = 0.000 ; free physical = 61630 ; free virtual = 117944
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3225.895 ; gain = 0.000 ; free physical = 60713 ; free virtual = 117027
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete, checksum: 18062e1f
+INFO: [Common 17-83] Releasing license: Synthesis
+26 Infos, 40 Warnings, 2 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:19 ; elapsed = 00:00:17 . Memory (MB): peak = 3239.832 ; gain = 661.922 ; free physical = 60786 ; free virtual = 117100
+INFO: [Common 17-600] The following parameters have non-default value.
+general.maxThreads
+INFO: [Common 17-1381] The checkpoint '/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnr2p_0_synth_1/pfm_dynamic_vnr2p_0.dcp' has been generated.
+INFO: [runtcl-6] Synthesis results are not added to the cache due to CRITICAL_WARNING
+INFO: [Common 17-1381] The checkpoint '/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnr2p_0_synth_1/pfm_dynamic_vnr2p_0.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_utilization -file pfm_dynamic_vnr2p_0_utilization_synth.rpt -pb pfm_dynamic_vnr2p_0_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Wed Jan 18 02:55:39 2023...

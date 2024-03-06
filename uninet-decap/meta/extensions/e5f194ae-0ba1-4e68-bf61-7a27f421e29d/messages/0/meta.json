@@ -1,0 +1,4 @@
+{
+  "name": "table_op",
+  "mcdi_param_size": "struct xsn_uninet_table_op"
+}

@@ -1,0 +1,1086 @@
+<ENTRY>
+{
+ "thisFile": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/uninet-decap.raw.xclbin.link_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Wed Jan 18 02:54:58 2023",
+ "timestampMillis": "1674010498154",
+ "buildStep": {
+  "cmdId": "cd4d2334-209f-4bb8-81d8-a6b837f8489f",
+  "name": "v++",
+  "logFile": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/link.steps.log",
+  "commandLine": "/tools/Xilinx/Vitis/2021.1/bin/unwrapped/lnx64.o/v++  --vivado.prop \"run.__KERNEL__.{STEPS.SYNTH_DESIGN.ARGS.MORE OPTIONS}={-directive sdx_optimization_effort_high}\" --advanced.misc \"report=type report_timing_summary name impl_report_timing_summary_route_design_summary steps {route_design} runs {impl_1} options {-max_paths 10}\" --advanced.misc \"report=type report_timing_summary name impl_report_timing_summary_post_route_phys_opt_design_summary steps {post_route_phys_opt_design} runs {impl_1} options {-max_paths 10}\" -s -t hw --platform /home/yuanm2/project/fpga-sn1022-pcie3x16-dev-202022.71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm --config ./vitis_opts.ini -l -o /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/uninet-decap.raw.xclbin uninet.xo ",
+  "args": [
+   "-s",
+   "-t",
+   "hw",
+   "--platform",
+   "/home/yuanm2/project/fpga-sn1022-pcie3x16-dev-202022.71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm",
+   "--config",
+   "./vitis_opts.ini",
+   "-l",
+   "-o",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/uninet-decap.raw.xclbin",
+   "uninet.xo"
+  ],
+  "iniFiles": [
+   {
+    "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/vitis_opts.ini",
+    "content": "[connectivity]\nnk=uninet:2:uninet_tx.uninet_rx\n\nsc=mae2p_kernel0:uninet_rx.s_axis\nsc=uninet_rx.m_axis:p2vnr_kernel0\n\nsc=vnt2p_kernel0:uninet_tx.s_axis\nsc=uninet_tx.m_axis:p2mae_kernel0\n\n[advanced]\nparam=compiler.worstNegativeSlack=-0.200\nparam=compiler.userPostSysLinkOverlayTcl=./user_post_syslink.tcl\n"
+   }
+  ],
+  "cwd": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 02:54:58 2023",
+ "timestampMillis": "1674010498154",
+ "status": {
+  "cmdId": "cd4d2334-209f-4bb8-81d8-a6b837f8489f",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Wed Jan 18 02:55:09 2023",
+ "timestampMillis": "1674010509170",
+ "buildSummary": {
+  "hardwarePlatform": "xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm",
+  "hardwareDsa": "xilinx_u26z_snic-sf-iep-2lv_202022_71311.xsa",
+  "platformDirectory": "/home/yuanm2/project/fpga-sn1022-pcie3x16-dev-202022.71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311",
+  "runtime": "OpenCL",
+  "systemConfig": "Linux",
+  "flow": "BF_LINK",
+  "target": "TT_HW",
+  "binaryContainer": {
+   "base": {
+    "type": "BT_UKNOWN",
+    "name": "uninet-decap.raw",
+    "file": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/uninet-decap.raw.xclbin",
+    "reports": [],
+    "uuid": ""
+   },
+   "kernels": []
+  },
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "uninet",
+     "file": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/uninet.xo",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [],
+    "psSources": [],
+    "cuNames": [
+     "uninet_tx",
+     "uninet_rx"
+    ],
+    "type": "RTL",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "Vitis V++ Compiler Release 2021.1. SW Build 3246112 on 2021-06-09-14:19:56"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Wed Jan 18 02:55:09 2023",
+ "timestampMillis": "1674010509203",
+ "buildStep": {
+  "cmdId": "f9ca2255-bfd3-469e-a372-c48092b4e398",
+  "name": "system_link",
+  "logFile": "",
+  "commandLine": "system_link --xo /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/uninet.xo -keep --config /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/syslinkConfig.ini --xpfm /home/yuanm2/project/fpga-sn1022-pcie3x16-dev-202022.71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm --target hw --output_dir /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int --temp_dir /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/sys_link",
+  "args": [
+   "--xo",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/uninet.xo",
+   "-keep",
+   "--config",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/syslinkConfig.ini",
+   "--xpfm",
+   "/home/yuanm2/project/fpga-sn1022-pcie3x16-dev-202022.71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm",
+   "--target",
+   "hw",
+   "--output_dir",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int",
+   "--temp_dir",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/sys_link"
+  ],
+  "iniFiles": [
+   {
+    "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/syslinkConfig.ini",
+    "content": "nk=uninet:2:uninet_tx.uninet_rx\nsc=mae2p_kernel0:uninet_rx.s_axis\nsc=uninet_rx.m_axis:p2vnr_kernel0\nsc=vnt2p_kernel0:uninet_tx.s_axis\nsc=uninet_tx.m_axis:p2mae_kernel0\n\n"
+   }
+  ],
+  "cwd": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 02:55:09 2023",
+ "timestampMillis": "1674010509204",
+ "status": {
+  "cmdId": "f9ca2255-bfd3-469e-a372-c48092b4e398",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 02:55:15 2023",
+ "timestampMillis": "1674010515626",
+ "status": {
+  "cmdId": "f9ca2255-bfd3-469e-a372-c48092b4e398",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Wed Jan 18 02:55:15 2023",
+ "timestampMillis": "1674010515628",
+ "buildStep": {
+  "cmdId": "c4711405-841d-4baf-84c5-3ef901d567a7",
+  "name": "cf2sw",
+  "logFile": "",
+  "commandLine": "cf2sw -sdsl /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/sdsl.dat -rtd /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/cf2sw.rtd -nofilter /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/cf2sw_full.rtd -xclbin /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/xclbin_orig.xml -o /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/xclbin_orig.1.xml",
+  "args": [
+   "-sdsl",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/sdsl.dat",
+   "-rtd",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/cf2sw.rtd",
+   "-nofilter",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/cf2sw_full.rtd",
+   "-xclbin",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/xclbin_orig.xml",
+   "-o",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/xclbin_orig.1.xml"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 02:55:15 2023",
+ "timestampMillis": "1674010515628",
+ "status": {
+  "cmdId": "c4711405-841d-4baf-84c5-3ef901d567a7",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 02:55:16 2023",
+ "timestampMillis": "1674010516628",
+ "status": {
+  "cmdId": "c4711405-841d-4baf-84c5-3ef901d567a7",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Wed Jan 18 02:55:16 2023",
+ "timestampMillis": "1674010516630",
+ "buildStep": {
+  "cmdId": "790a93ec-a3ec-42e3-a6d7-3824f23ed096",
+  "name": "rtd2_system_diagram",
+  "logFile": "",
+  "commandLine": "rtd2SystemDiagram",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 02:55:16 2023",
+ "timestampMillis": "1674010516630",
+ "status": {
+  "cmdId": "790a93ec-a3ec-42e3-a6d7-3824f23ed096",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 02:55:16 2023",
+ "timestampMillis": "1674010516713",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/systemDiagramModel.json",
+  "name": "",
+  "fileType": "JSON",
+  "reportType": "SYSTEM_DIAGRAM",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 02:55:16 2023",
+ "timestampMillis": "1674010516714",
+ "status": {
+  "cmdId": "790a93ec-a3ec-42e3-a6d7-3824f23ed096",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Wed Jan 18 02:55:16 2023",
+ "timestampMillis": "1674010516714",
+ "buildStep": {
+  "cmdId": "f9cf0bac-9615-4bb6-b6dc-3bb4c42a1fca",
+  "name": "vpl",
+  "logFile": "",
+  "commandLine": "vpl -t hw -f /home/yuanm2/project/fpga-sn1022-pcie3x16-dev-202022.71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm --remote_ip_cache /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/.ipcache -s --output_dir /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int --log_dir /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/logs/link --report_dir /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/reports/link --config /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/vplConfig.ini -k /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/kernel_info.dat --webtalk_flag Vitis --temp_dir /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link --no-info --iprepo /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/xo/ip_repo/xilinx_com_user_uninet_1_0 --messageDb /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/run_link/vpl.pb /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/dr.bd.tcl",
+  "args": [
+   "-t",
+   "hw",
+   "-f",
+   "/home/yuanm2/project/fpga-sn1022-pcie3x16-dev-202022.71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm",
+   "--remote_ip_cache",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/.ipcache",
+   "-s",
+   "--output_dir",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int",
+   "--log_dir",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/logs/link",
+   "--report_dir",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/reports/link",
+   "--config",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/vplConfig.ini",
+   "-k",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/kernel_info.dat",
+   "--webtalk_flag",
+   "Vitis",
+   "--temp_dir",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link",
+   "--no-info",
+   "--iprepo",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/xo/ip_repo/xilinx_com_user_uninet_1_0",
+   "--messageDb",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/run_link/vpl.pb",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/dr.bd.tcl"
+  ],
+  "iniFiles": [
+   {
+    "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/vplConfig.ini",
+    "content": "[advanced]\nmisc=report=type report_timing_summary name impl_report_timing_summary_route_design_summary steps {route_design} runs {impl_1} options {-max_paths 10}\nmisc=report=type report_timing_summary name impl_report_timing_summary_post_route_phys_opt_design_summary steps {post_route_phys_opt_design} runs {impl_1} options {-max_paths 10}\nparam=compiler.enablePerformanceTrace=1\nparam=compiler.worstNegativeSlack=-0.200\nparam=compiler.userPostSysLinkOverlayTcl=/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/./user_post_syslink.tcl\nparam=compiler.vppCurrentWorkingDir=/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build\nmisc=BinaryName=uninet-decap.raw\n\n[connectivity]\nnk=uninet:2:uninet_tx.uninet_rx\n\n[vivado]\nprop=run.__KERNEL__.{STEPS.SYNTH_DESIGN.ARGS.MORE OPTIONS}={-directive sdx_optimization_effort_high}\n\n"
+   }
+  ],
+  "cwd": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 02:55:16 2023",
+ "timestampMillis": "1674010516715",
+ "status": {
+  "cmdId": "f9cf0bac-9615-4bb6-b6dc-3bb4c42a1fca",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Wed Jan 18 02:55:17 2023",
+ "timestampMillis": "1674010517916",
+ "buildStep": {
+  "cmdId": "07c5ba6b-74f6-4fa6-a526-f96ef5454424",
+  "name": "vpl",
+  "logFile": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/link.steps.log",
+  "commandLine": "/tools/Xilinx/Vitis/2021.1/bin/unwrapped/lnx64.o/vpl -t hw -f /home/yuanm2/project/fpga-sn1022-pcie3x16-dev-202022.71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm --remote_ip_cache /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/.ipcache -s --output_dir /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int --log_dir /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/logs/link --report_dir /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/reports/link --config /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/vplConfig.ini -k /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/kernel_info.dat --webtalk_flag Vitis --temp_dir /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link --no-info --iprepo /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/xo/ip_repo/xilinx_com_user_uninet_1_0 --messageDb /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/run_link/vpl.pb /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/dr.bd.tcl ",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/run_link"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 02:55:17 2023",
+ "timestampMillis": "1674010517916",
+ "status": {
+  "cmdId": "07c5ba6b-74f6-4fa6-a526-f96ef5454424",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_VivadoProject",
+ "dateTimestamp": "Wed Jan 18 02:55:31 2023",
+ "timestampMillis": "1674010531276",
+ "vivadoProject": {
+  "openDir": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/vivado/vpl",
+  "openScript": "openprj.tcl",
+  "relativeProject": "prj/prj.xpr"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Wed Jan 18 02:55:31 2023",
+ "timestampMillis": "1674010531277",
+ "buildStep": {
+  "cmdId": "da8e021f-662c-4a1f-ab46-4548e8eadb6c",
+  "name": "vivado",
+  "logFile": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/vivado/vpl/vivado.log",
+  "commandLine": "vivado -log vivado.log -applog -m64 -messageDb vivado.pb -mode batch -source vpl.tcl -notrace",
+  "args": [
+   "-log",
+   "vivado.log",
+   "-applog",
+   " -m64",
+   "-messageDb",
+   "vivado.pb",
+   "-mode",
+   "batch",
+   "-source",
+   "vpl.tcl",
+   "-notrace"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/run_link"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 02:55:31 2023",
+ "timestampMillis": "1674010531277",
+ "status": {
+  "cmdId": "da8e021f-662c-4a1f-ab46-4548e8eadb6c",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Wed Jan 18 02:58:01 2023",
+ "timestampMillis": "1674010681801",
+ "buildStep": {
+  "cmdId": "1abad945-1fef-4297-8d7b-8667934880e2",
+  "name": "vivado.impl",
+  "logFile": "",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/vivado/vpl"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 02:58:01 2023",
+ "timestampMillis": "1674010681802",
+ "status": {
+  "cmdId": "1abad945-1fef-4297-8d7b-8667934880e2",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Wed Jan 18 02:58:01 2023",
+ "timestampMillis": "1674010681802",
+ "buildStep": {
+  "cmdId": "66de929d-f610-4f69-9231-02bc7cd7d303",
+  "name": "vivado.impl.impl_1",
+  "logFile": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/vivado/vpl/prj/prj.runs/impl_1/runme.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/vivado/vpl/prj/prj.runs/impl_1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 02:58:01 2023",
+ "timestampMillis": "1674010681802",
+ "status": {
+  "cmdId": "66de929d-f610-4f69-9231-02bc7cd7d303",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 05:00:24 2023",
+ "timestampMillis": "1674018024319",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/kernel_service.json",
+  "name": "",
+  "fileType": "JSON",
+  "reportType": "KERNEL_SERVICE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 05:00:24 2023",
+ "timestampMillis": "1674018024320",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/kernel_service.pb",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "KERNEL_SERVICE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 05:11:36 2023",
+ "timestampMillis": "1674018696397",
+ "status": {
+  "cmdId": "da8e021f-662c-4a1f-ab46-4548e8eadb6c",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 05:11:36 2023",
+ "timestampMillis": "1674018696412",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/reports/link/imp/impl_1_full_util_routed.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_UTILIZATION_ROUTE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 05:11:36 2023",
+ "timestampMillis": "1674018696413",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/reports/link/imp/impl_1_full_util_routed.pb",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_UTILIZATION_ROUTE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 05:11:36 2023",
+ "timestampMillis": "1674018696414",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/reports/link/imp/impl_1_slr_util_placed.pb",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_SLR_UTIL_PLACED",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 05:11:36 2023",
+ "timestampMillis": "1674018696414",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/reports/link/imp/impl_1_slr_util_routed.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_SLR_UTIL_ROUTED",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 05:11:36 2023",
+ "timestampMillis": "1674018696415",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/reports/link/imp/impl_1_slr_util_placed.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_SLR_UTIL_PLACED",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 05:11:36 2023",
+ "timestampMillis": "1674018696415",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/reports/link/imp/impl_1_slr_util_routed.pb",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_SLR_UTIL_ROUTED",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 05:11:36 2023",
+ "timestampMillis": "1674018696426",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/reports/link/syn/pfm_dynamic_vnr2p_0_synth_1_pfm_dynamic_vnr2p_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 05:11:36 2023",
+ "timestampMillis": "1674018696427",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/reports/link/syn/pfm_dynamic_vnt2p_0_synth_1_pfm_dynamic_vnt2p_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 05:11:36 2023",
+ "timestampMillis": "1674018696427",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/reports/link/syn/pfm_dynamic_mae2p_0_synth_1_pfm_dynamic_mae2p_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 05:11:36 2023",
+ "timestampMillis": "1674018696428",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/reports/link/syn/pfm_dynamic_p2mae_0_synth_1_pfm_dynamic_p2mae_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 05:11:36 2023",
+ "timestampMillis": "1674018696429",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/reports/link/syn/pfm_dynamic_p2vnr_0_synth_1_pfm_dynamic_p2vnr_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 05:11:36 2023",
+ "timestampMillis": "1674018696429",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/reports/link/syn/pfm_dynamic_p2vnt_0_synth_1_pfm_dynamic_p2vnt_0_utilization_synth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_UTILIZATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 05:11:36 2023",
+ "timestampMillis": "1674018696436",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/reports/link/imp/impl_1_xilinx_u26z_snic-sf-iep-2lv_202022_71311_bb_locked_timing_summary_routed.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_REPORT_TIMING_SUMMARY",
+  "cmdId": "66de929d-f610-4f69-9231-02bc7cd7d303"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 05:11:36 2023",
+ "timestampMillis": "1674018696444",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/reports/link/imp/impl_1_xilinx_u26z_snic-sf-iep-2lv_202022_71311_bb_locked_timing_summary_routed.rpx",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_REPORT_TIMING_SUMMARY",
+  "cmdId": "66de929d-f610-4f69-9231-02bc7cd7d303"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 05:11:36 2023",
+ "timestampMillis": "1674018696444",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/reports/link/imp/impl_1_xilinx_u26z_snic-sf-iep-2lv_202022_71311_bb_locked_timing_summary_routed.rpv",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_REPORT_TIMING_SUMMARY_CONCISE",
+  "cmdId": "66de929d-f610-4f69-9231-02bc7cd7d303"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 05:11:36 2023",
+ "timestampMillis": "1674018696457",
+ "status": {
+  "cmdId": "07c5ba6b-74f6-4fa6-a526-f96ef5454424",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 05:11:36 2023",
+ "timestampMillis": "1674018696467",
+ "status": {
+  "cmdId": "f9cf0bac-9615-4bb6-b6dc-3bb4c42a1fca",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Wed Jan 18 05:11:36 2023",
+ "timestampMillis": "1674018696468",
+ "buildStep": {
+  "cmdId": "18bca014-baf9-411b-9f75-3750c3507d9b",
+  "name": "rtdgen",
+  "logFile": "",
+  "commandLine": "rtdgen",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 05:11:36 2023",
+ "timestampMillis": "1674018696468",
+ "status": {
+  "cmdId": "18bca014-baf9-411b-9f75-3750c3507d9b",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 05:11:36 2023",
+ "timestampMillis": "1674018696470",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/uninet-decap.raw_xml.rtd",
+  "name": "",
+  "fileType": "JSON",
+  "reportType": "XCLBIN_INFO",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Wed Jan 18 05:11:36 2023",
+ "timestampMillis": "1674018696471",
+ "buildStep": {
+  "cmdId": "90fc8236-fde9-40a1-98e1-32147261ff7f",
+  "name": "cf2sw",
+  "logFile": "",
+  "commandLine": "cf2sw -a /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/address_map.xml -sdsl /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/sdsl.dat -xclbin /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/xclbin_orig.xml -rtd /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/uninet-decap.raw.rtd -o /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/uninet-decap.raw.xml",
+  "args": [
+   "-a",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/address_map.xml",
+   "-sdsl",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/sdsl.dat",
+   "-xclbin",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/xclbin_orig.xml",
+   "-rtd",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/uninet-decap.raw.rtd",
+   "-o",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/uninet-decap.raw.xml"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 05:11:36 2023",
+ "timestampMillis": "1674018696471",
+ "status": {
+  "cmdId": "90fc8236-fde9-40a1-98e1-32147261ff7f",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 05:11:37 2023",
+ "timestampMillis": "1674018697474",
+ "status": {
+  "cmdId": "90fc8236-fde9-40a1-98e1-32147261ff7f",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Wed Jan 18 05:11:37 2023",
+ "timestampMillis": "1674018697475",
+ "buildStep": {
+  "cmdId": "840305e5-b5f5-43ca-bcf3-2919b34bc1c0",
+  "name": "rtdgen",
+  "logFile": "",
+  "commandLine": "writeSystemDiagram",
+  "args": [
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/uninet-decap.raw.rtd",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/systemDiagramModelSlrBaseAddress.json"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 05:11:37 2023",
+ "timestampMillis": "1674018697475",
+ "status": {
+  "cmdId": "840305e5-b5f5-43ca-bcf3-2919b34bc1c0",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 05:11:37 2023",
+ "timestampMillis": "1674018697476",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/systemDiagramModelSlrBaseAddress.json",
+  "name": "",
+  "fileType": "JSON",
+  "reportType": "SYSTEM_DIAGRAM_PLUS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 05:11:37 2023",
+ "timestampMillis": "1674018697476",
+ "status": {
+  "cmdId": "840305e5-b5f5-43ca-bcf3-2919b34bc1c0",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 05:11:37 2023",
+ "timestampMillis": "1674018697476",
+ "status": {
+  "cmdId": "18bca014-baf9-411b-9f75-3750c3507d9b",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Wed Jan 18 05:11:37 2023",
+ "timestampMillis": "1674018697478",
+ "buildStep": {
+  "cmdId": "1301fed4-38e0-4ddc-9ce5-a146334d7b6d",
+  "name": "xclbinutil",
+  "logFile": "",
+  "commandLine": "xclbinutil --add-merge-section SMARTNIC:JSON:/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/runtime.json --add-section BITSTREAM:RAW:/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/partial.bit --force --target hw --key-value SYS:dfx_enable:true --add-section :JSON:/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/uninet-decap.raw.rtd --add-section CLOCK_FREQ_TOPOLOGY:JSON:/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/uninet-decap.raw_xml.rtd --add-section BUILD_METADATA:JSON:/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/uninet-decap.raw_build.rtd --add-section EMBEDDED_METADATA:RAW:/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/uninet-decap.raw.xml --add-section SYSTEM_METADATA:RAW:/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/systemDiagramModelSlrBaseAddress.json --output /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/uninet-decap.raw.xclbin",
+  "args": [
+   "--add-merge-section",
+   "SMARTNIC:JSON:/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/runtime.json",
+   "--add-section",
+   "BITSTREAM:RAW:/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/partial.bit",
+   "--force",
+   "--target",
+   "hw",
+   "--key-value",
+   "SYS:dfx_enable:true",
+   "--add-section",
+   ":JSON:/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/uninet-decap.raw.rtd",
+   "--add-section",
+   "CLOCK_FREQ_TOPOLOGY:JSON:/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/uninet-decap.raw_xml.rtd",
+   "--add-section",
+   "BUILD_METADATA:JSON:/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/uninet-decap.raw_build.rtd",
+   "--add-section",
+   "EMBEDDED_METADATA:RAW:/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/uninet-decap.raw.xml",
+   "--add-section",
+   "SYSTEM_METADATA:RAW:/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/systemDiagramModelSlrBaseAddress.json",
+   "--output",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/uninet-decap.raw.xclbin"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 05:11:37 2023",
+ "timestampMillis": "1674018697478",
+ "status": {
+  "cmdId": "1301fed4-38e0-4ddc-9ce5-a146334d7b6d",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 05:11:38 2023",
+ "timestampMillis": "1674018698205",
+ "status": {
+  "cmdId": "1301fed4-38e0-4ddc-9ce5-a146334d7b6d",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Wed Jan 18 05:11:38 2023",
+ "timestampMillis": "1674018698206",
+ "buildStep": {
+  "cmdId": "ea24668e-8fdc-4c3e-a660-89fb735d5a8c",
+  "name": "xclbinutilinfo",
+  "logFile": "",
+  "commandLine": "xclbinutil --quiet --force --info /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/uninet-decap.raw.xclbin.info --input /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/uninet-decap.raw.xclbin",
+  "args": [
+   "--quiet",
+   "--force",
+   "--info",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/uninet-decap.raw.xclbin.info",
+   "--input",
+   "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/uninet-decap.raw.xclbin"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 05:11:38 2023",
+ "timestampMillis": "1674018698206",
+ "status": {
+  "cmdId": "ea24668e-8fdc-4c3e-a660-89fb735d5a8c",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 05:11:38 2023",
+ "timestampMillis": "1674018698962",
+ "status": {
+  "cmdId": "ea24668e-8fdc-4c3e-a660-89fb735d5a8c",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Wed Jan 18 05:11:38 2023",
+ "timestampMillis": "1674018698963",
+ "buildStep": {
+  "cmdId": "ae774c66-f89d-4e7c-932f-3661558f5f1e",
+  "name": "generate_sc_driver",
+  "logFile": "",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 05:11:38 2023",
+ "timestampMillis": "1674018698964",
+ "status": {
+  "cmdId": "ae774c66-f89d-4e7c-932f-3661558f5f1e",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 05:11:38 2023",
+ "timestampMillis": "1674018698964",
+ "status": {
+  "cmdId": "ae774c66-f89d-4e7c-932f-3661558f5f1e",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 05:11:38 2023",
+ "timestampMillis": "1674018698966",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/reports/link/system_estimate_uninet-decap.raw.xtxt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_SYSTEM_ESTIMATE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 05:11:39 2023",
+ "timestampMillis": "1674018699070",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/reports/link/v++_link_uninet-decap.raw_guidance.html",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 05:11:39 2023",
+ "timestampMillis": "1674018699070",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/v++_link_uninet-decap.raw_guidance.pb",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Jan 18 05:11:39 2023",
+ "timestampMillis": "1674018699072",
+ "report": {
+  "path": "/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/logs/optraceViewer.html",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "OPERATION_TRACE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Jan 18 05:11:39 2023",
+ "timestampMillis": "1674018699072",
+ "status": {
+  "cmdId": "cd4d2334-209f-4bb8-81d8-a6b837f8489f",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>

@@ -1,0 +1,12 @@
+#-----------------------------------------------------------
+# Vivado v2021.1 (64-bit)
+# SW Build 3247384 on Thu Jun 10 19:36:07 MDT 2021
+# IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
+# Start of session at: Wed Jan 18 02:55:14 2023
+# Process ID: 970935
+# Current directory: /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2mae_0_synth_1
+# Command line: vivado -log pfm_dynamic_p2mae_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source pfm_dynamic_p2mae_0.tcl
+# Log file: /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2mae_0_synth_1/pfm_dynamic_p2mae_0.vds
+# Journal file: /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_p2mae_0_synth_1/vivado.jou
+#-----------------------------------------------------------
+source pfm_dynamic_p2mae_0.tcl -notrace

@@ -1,0 +1,18 @@
+{
+    "kernelContainerValues": [
+        "uninet:xo"
+    ],
+    "compile": "false",
+    "debug": "false",
+    "exportScript": "false",
+    "gccHostCompile": "false",
+    "generateEstimateRpt": "false",
+    "keepSolution": "false",
+    "link": "false",
+    "logDir": "\/home\/yuanm2\/project\/smartnic_plugin_developer_kit-v1.0.0-7.213\/example_plugins\/uninet-decap\/build\/_x\/logs\/link",
+    "package": "false",
+    "reportDir": "\/home\/yuanm2\/project\/smartnic_plugin_developer_kit-v1.0.0-7.213\/example_plugins\/uninet-decap\/build\/_x\/reports\/link",
+    "saveTemps": "false",
+    "verbose": "false",
+    "vplNoIpCache": "false"
+}

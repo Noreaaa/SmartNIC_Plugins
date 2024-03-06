@@ -1,0 +1,4 @@
+{
+  "name": "read_counters",
+  "mcdi_param_size": "struct xsn_uninet_read_counters"
+}

@@ -1,0 +1,526 @@
+Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2021.1 (lin64) Build 3247384 Thu Jun 10 19:36:07 MDT 2021
+| Date         : Wed Jan 18 04:58:58 2023
+| Host         : escad-smartnic-000 running 64-bit Ubuntu 20.04.5 LTS
+| Command      : report_utilization -slr -file slr_util_routed.rpt -pb slr_util_routed.pb
+| Design       : smartnic_platform_wrapper
+| Device       : xcu26vsva1365-2LV
+| Design State : Routed
+------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. CLB Logic
+1.1 Summary of Registers by Type
+2. CLB Logic Distribution
+3. BLOCKRAM
+4. ARITHMETIC
+5. I/O
+6. CLOCK
+7. ADVANCED
+8. CONFIGURATION
+9. Primitives
+10. Black Boxes
+11. Instantiated Netlists
+
+1. CLB Logic
+------------
+
++----------------------------+--------+--------+------------+-----------+-------+
+|          Site Type         |  Used  |  Fixed | Prohibited | Available | Util% |
++----------------------------+--------+--------+------------+-----------+-------+
+| CLB LUTs                   | 610509 | 588021 |        848 |   1028752 | 59.34 |
+|   LUT as Logic             | 518198 | 498409 |        848 |   1028752 | 50.37 |
+|   LUT as Memory            |  92311 |  89612 |        192 |    232128 | 39.77 |
+|     LUT as Distributed RAM |  56361 |  54469 |            |           |       |
+|     LUT as Shift Register  |  35950 |  35143 |            |           |       |
+| CLB Registers              | 883196 | 834353 |          0 |   2059200 | 42.89 |
+|   Register as Flip Flop    | 883193 | 834350 |          0 |   2059200 | 42.89 |
+|   Register as Latch        |      0 |      0 |          0 |   2059200 |  0.00 |
+|   Register as AND/OR       |      3 |      3 |          0 |   2059200 | <0.01 |
+| CARRY8                     |   8086 |   7923 |        106 |    128594 |  6.29 |
+| F7 Muxes                   |  15427 |  15155 |        424 |    514376 |  3.00 |
+| F8 Muxes                   |   3970 |   3896 |        212 |    257188 |  1.54 |
+| F9 Muxes                   |      4 |      4 |        106 |    128594 | <0.01 |
++----------------------------+--------+--------+------------+-----------+-------+
+
+
+1.1 Summary of Registers by Type
+--------------------------------
+
++--------+--------------+-------------+--------------+
+|  Total | Clock Enable | Synchronous | Asynchronous |
++--------+--------------+-------------+--------------+
+| 3      |            _ |           - |            - |
+| 0      |            _ |           - |          Set |
+| 0      |            _ |           - |        Reset |
+| 0      |            _ |         Set |            - |
+| 0      |            _ |       Reset |            - |
+| 0      |          Yes |           - |            - |
+| 1650   |          Yes |           - |          Set |
+| 19948  |          Yes |           - |        Reset |
+| 17747  |          Yes |         Set |            - |
+| 843848 |          Yes |       Reset |            - |
++--------+--------------+-------------+--------------+
+
+
+2. CLB Logic Distribution
+-------------------------
+
++--------------------------------------------+--------+--------+------------+-----------+-------+
+|                  Site Type                 |  Used  |  Fixed | Prohibited | Available | Util% |
++--------------------------------------------+--------+--------+------------+-----------+-------+
+| CLB                                        | 119250 |      0 |        106 |    128594 | 92.73 |
+|   CLBL                                     |  92090 |      0 |            |           |       |
+|   CLBM                                     |  27160 |      0 |            |           |       |
+| LUT as Logic                               | 518198 | 498409 |        848 |   1028752 | 50.37 |
+|   using O5 output only                     |   7931 |        |            |           |       |
+|   using O6 output only                     | 393951 |        |            |           |       |
+|   using O5 and O6                          | 116316 |        |            |           |       |
+| LUT as Memory                              |  92311 |  89612 |        192 |    232128 | 39.77 |
+|   LUT as Distributed RAM                   |  56361 |  54469 |            |           |       |
+|     using O5 output only                   |      0 |        |            |           |       |
+|     using O6 output only                   |  15587 |        |            |           |       |
+|     using O5 and O6                        |  40774 |        |            |           |       |
+|   LUT as Shift Register                    |  35950 |  35143 |            |           |       |
+|     using O5 output only                   |      8 |        |            |           |       |
+|     using O6 output only                   |  16789 |        |            |           |       |
+|     using O5 and O6                        |  19153 |        |            |           |       |
+| CLB Registers                              | 883196 |      0 |          0 |   2059200 | 42.89 |
+|   Register driven from within the CLB      | 416043 |        |            |           |       |
+|   Register driven from outside the CLB     | 467153 |        |            |           |       |
+|     LUT in front of the register is unused | 266368 |        |            |           |       |
+|     LUT in front of the register is used   | 200785 |        |            |           |       |
+| Unique Control Sets                        |  24307 |        |        212 |    257188 |  9.45 |
++--------------------------------------------+--------+--------+------------+-----------+-------+
+* * Note: Available Control Sets calculated as Slices * 2, Review the Control Sets Report for more information regarding control sets.
+
+
+3. BLOCKRAM
+-----------
+
++-------------------+------+-------+------------+-----------+-------+
+|     Site Type     | Used | Fixed | Prohibited | Available | Util% |
++-------------------+------+-------+------------+-----------+-------+
+| Block RAM Tile    |  964 |     0 |          0 |      2112 | 45.64 |
+|   RAMB36/FIFO*    |  893 |   841 |          0 |      2112 | 42.28 |
+|     RAMB36E2 only |  893 |       |            |           |       |
+|   RAMB18          |  142 |   141 |          0 |      4224 |  3.36 |
+|     RAMB18E2 only |  142 |       |            |           |       |
+| URAM              |  204 |   204 |          0 |       352 | 57.95 |
++-------------------+------+-------+------------+-----------+-------+
+* Note: Each Block RAM Tile only has one FIFO logic available and therefore can accommodate only one FIFO36E2 or one FIFO18E2. However, if a FIFO18E2 occupies a Block RAM Tile, that tile can still accommodate a RAMB18E2
+
+
+4. ARITHMETIC
+-------------
+
++----------------+------+-------+------------+-----------+-------+
+|    Site Type   | Used | Fixed | Prohibited | Available | Util% |
++----------------+------+-------+------------+-----------+-------+
+| DSPs           |  298 |   298 |          0 |      1320 | 22.58 |
+|   DSP48E2 only |  298 |       |            |           |       |
++----------------+------+-------+------------+-----------+-------+
+
+
+5. I/O
+------
+
++------------------+------+-------+------------+-----------+-------+
+|     Site Type    | Used | Fixed | Prohibited | Available | Util% |
++------------------+------+-------+------------+-----------+-------+
+| Bonded IOB       |  153 |   153 |          0 |       364 | 42.03 |
+| HPIOB_M          |   77 |    77 |          0 |       168 | 45.83 |
+|   INPUT          |    2 |       |            |           |       |
+|   OUTPUT         |   14 |       |            |           |       |
+|   BIDIR          |   61 |       |            |           |       |
+| HPIOB_S          |   72 |    72 |          0 |       168 | 42.86 |
+|   INPUT          |    5 |       |            |           |       |
+|   OUTPUT         |   13 |       |            |           |       |
+|   BIDIR          |   54 |       |            |           |       |
+| HPIOB_SNGL       |    4 |     4 |          0 |        28 | 14.29 |
+|   INPUT          |    1 |       |            |           |       |
+|   OUTPUT         |    2 |       |            |           |       |
+|   BIDIR          |    1 |       |            |           |       |
+| HPIOBDIFFINBUF   |   11 |    11 |          0 |       264 |  4.17 |
+|   DIFFINBUF      |   11 |    11 |            |           |       |
+| HPIOBDIFFOUTBUF  |    0 |     0 |          0 |       264 |  0.00 |
+| HDIOBDIFFINBUF   |    0 |     0 |          0 |        36 |  0.00 |
+| BITSLICE_CONTROL |   23 |    23 |          0 |        88 | 26.14 |
+| BITSLICE_RX_TX   |  115 |   115 |          0 |      3432 |  3.35 |
+|   RXTX_BITSLICE  |  115 |   115 |            |           |       |
+| BITSLICE_TX      |   23 |    23 |          0 |        88 | 26.14 |
+| RIU_OR           |   12 |    12 |          0 |        44 | 27.27 |
++------------------+------+-------+------------+-----------+-------+
+
+
+6. CLOCK
+--------
+
++----------------------+------+-------+------------+-----------+-------+
+|       Site Type      | Used | Fixed | Prohibited | Available | Util% |
++----------------------+------+-------+------------+-----------+-------+
+| GLOBAL CLOCK BUFFERs |   30 |    30 |          0 |       672 |  4.46 |
+|   BUFGCE             |   13 |    13 |          0 |       276 |  4.71 |
+|   BUFGCE_DIV         |    2 |     2 |          0 |        44 |  4.55 |
+|   BUFG_GT            |   15 |    15 |          0 |       264 |  5.68 |
+|   BUFGCTRL*          |    0 |     0 |          0 |        88 |  0.00 |
+| PLL                  |    3 |     3 |          0 |        22 | 13.64 |
+| MMCM                 |    4 |     4 |          0 |        11 | 36.36 |
++----------------------+------+-------+------------+-----------+-------+
+* Note: Each used BUFGCTRL counts as two GLOBAL CLOCK BUFFERs. This table does not include global clocking resources, only buffer cell usage. See the Clock Utilization Report (report_clock_utilization) for detailed accounting of global clocking resource availability.
+
+
+7. ADVANCED
+-----------
+
++-----------------+------+-------+------------+-----------+--------+
+|    Site Type    | Used | Fixed | Prohibited | Available |  Util% |
++-----------------+------+-------+------------+-----------+--------+
+| CMACE4          |    1 |     1 |          0 |         2 |  50.00 |
+| GTM_DUAL        |    0 |     0 |          0 |         2 |   0.00 |
+| GTYE4_CHANNEL   |   28 |    28 |          0 |        34 |  82.35 |
+| GTYE4_COMMON    |    7 |     7 |          0 |         9 |  77.78 |
+| OBUFDS_GTE4     |    0 |     0 |          0 |        18 |   0.00 |
+| OBUFDS_GTE4_ADV |    0 |     0 |          0 |        18 |   0.00 |
+| OBUFDS_GTM      |    0 |     0 |          0 |         2 |   0.00 |
+| OBUFDS_GTM_ADV  |    0 |     0 |          0 |         2 |   0.00 |
+| PCIE4CE4        |    2 |     2 |          0 |         4 |  50.00 |
+| SYSMONE4        |    1 |     1 |          0 |         1 | 100.00 |
++-----------------+------+-------+------------+-----------+--------+
+
+
+8. CONFIGURATION
+----------------
+
++-------------+------+-------+------------+-----------+--------+
+|  Site Type  | Used | Fixed | Prohibited | Available |  Util% |
++-------------+------+-------+------------+-----------+--------+
+| BSCANE2     |    2 |     2 |          0 |         4 |  50.00 |
+| DNA_PORTE2  |    0 |     0 |          0 |         1 |   0.00 |
+| EFUSE_USR   |    0 |     0 |          0 |         1 |   0.00 |
+| FRAME_ECCE4 |    0 |     0 |          0 |         1 |   0.00 |
+| ICAPE3      |    1 |     1 |          0 |         2 |  50.00 |
+| MASTER_JTAG |    0 |     0 |          0 |         1 |   0.00 |
+| STARTUPE3   |    1 |     1 |          0 |         1 | 100.00 |
++-------------+------+-------+------------+-----------+--------+
+
+
+9. Primitives
+-------------
+
++------------------+--------+---------------------+
+|     Ref Name     |  Used  | Functional Category |
++------------------+--------+---------------------+
+| FDRE             | 843848 |            Register |
+| LUT6             | 208565 |                 CLB |
+| LUT3             | 134827 |                 CLB |
+| LUT2             | 100054 |                 CLB |
+| LUT4             |  94102 |                 CLB |
+| LUT5             |  87719 |                 CLB |
+| RAMD32           |  65210 |                 CLB |
+| SRL16E           |  48185 |                 CLB |
+| FDCE             |  19948 |            Register |
+| FDSE             |  17747 |            Register |
+| RAMS32           |  16401 |                 CLB |
+| MUXF7            |  15427 |                 CLB |
+| RAMD64E          |  15412 |                 CLB |
+| LUT1             |   9247 |                 CLB |
+| CARRY8           |   8086 |                 CLB |
+| SRLC32E          |   6879 |                 CLB |
+| MUXF8            |   3970 |                 CLB |
+| FDPE             |   1650 |            Register |
+| RAMB36E2         |    893 |            BLOCKRAM |
+| DSP48E2          |    298 |          Arithmetic |
+| RAMB18E2         |    142 |            BLOCKRAM |
+| RXTX_BITSLICE    |    115 |                 I/O |
+| IBUFCTRL         |    113 |              Others |
+| URAM288          |    112 |            BLOCKRAM |
+| INBUF            |    102 |                 I/O |
+| URAM288_BASE     |     92 |            BLOCKRAM |
+| OBUFT_DCIEN      |     81 |                 I/O |
+| RAMS64E          |     80 |                 CLB |
+| SRLC16E          |     39 |                 CLB |
+| OBUFT            |     35 |                 I/O |
+| RAMS64E1         |     32 |                 CLB |
+| OBUF             |     29 |                 I/O |
+| GTYE4_CHANNEL    |     28 |            Advanced |
+| TX_BITSLICE_TRI  |     23 |                 I/O |
+| BITSLICE_CONTROL |     23 |                 I/O |
+| BUFG_GT          |     15 |               Clock |
+| BUFGCE           |     13 |               Clock |
+| RIU_OR           |     12 |                 I/O |
+| DIFFINBUF        |     11 |                 I/O |
+| INV              |     10 |                 CLB |
+| HPIO_VREF        |      9 |                 I/O |
+| GTYE4_COMMON     |      7 |            Advanced |
+| BUFG_GT_SYNC     |      6 |               Clock |
+| MUXF9            |      4 |                 CLB |
+| MMCME4_ADV       |      4 |               Clock |
+| PLLE4_ADV        |      3 |               Clock |
+| IBUFDS_GTE4      |      3 |                 I/O |
+| AND2B1L          |      3 |              Others |
+| PCIE4CE4         |      2 |            Advanced |
+| BUFGCE_DIV       |      2 |               Clock |
+| BSCANE2          |      2 |       Configuration |
+| SYSMONE4         |      1 |            Advanced |
+| STARTUPE3        |      1 |       Configuration |
+| ICAPE3           |      1 |       Configuration |
+| CMACE4           |      1 |            Advanced |
++------------------+--------+---------------------+
+
+
+10. Black Boxes
+---------------
+
++----------+------+
+| Ref Name | Used |
++----------+------+
+
+
+11. Instantiated Netlists
+-------------------------
+
++--------------------------------------------------------+------+
+|                        Ref Name                        | Used |
++--------------------------------------------------------+------+
+| xsdbm_0                                                |    1 |
+| xsdbm                                                  |    1 |
+| smartnic_platform_xpm_cdc_gen_0_0                      |    1 |
+| smartnic_platform_xbar_9                               |    1 |
+| smartnic_platform_xbar_8                               |    1 |
+| smartnic_platform_xbar_7                               |    1 |
+| smartnic_platform_xbar_6                               |    1 |
+| smartnic_platform_xbar_5                               |    1 |
+| smartnic_platform_xbar_4                               |    1 |
+| smartnic_platform_xbar_3                               |    1 |
+| smartnic_platform_xbar_2                               |    1 |
+| smartnic_platform_xbar_11                              |    1 |
+| smartnic_platform_xbar_10                              |    1 |
+| smartnic_platform_xbar_1                               |    1 |
+| smartnic_platform_xbar_0                               |    1 |
+| smartnic_platform_util_vector_logic_3_0                |    1 |
+| smartnic_platform_util_vector_logic_2_0                |    1 |
+| smartnic_platform_util_vector_logic_1_3                |    1 |
+| smartnic_platform_util_vector_logic_1_2                |    1 |
+| smartnic_platform_util_vector_logic_1_1                |    1 |
+| smartnic_platform_util_vector_logic_1_0                |    1 |
+| smartnic_platform_util_vector_logic_0_5                |    1 |
+| smartnic_platform_util_vector_logic_0_4                |    1 |
+| smartnic_platform_util_vector_logic_0_3                |    1 |
+| smartnic_platform_util_vector_logic_0_2                |    1 |
+| smartnic_platform_util_vector_logic_0_1                |    1 |
+| smartnic_platform_util_vector_logic_0_0                |    1 |
+| smartnic_platform_util_ds_buf_1_0                      |    1 |
+| smartnic_platform_util_ds_buf_0_0                      |    1 |
+| smartnic_platform_usb_uart_0                           |    1 |
+| smartnic_platform_timer_0                              |    1 |
+| smartnic_platform_timebase_wdt_0                       |    1 |
+| smartnic_platform_sysmon_0                             |    1 |
+| smartnic_platform_static_slr_cfg_status_flops_0        |    1 |
+| smartnic_platform_static_slr_cfg_fc_flops_0            |    1 |
+| smartnic_platform_static_slr_cfg_external_msix_flops_0 |    1 |
+| smartnic_platform_static_slr_cfg_control_flops_0       |    1 |
+| smartnic_platform_startupe3_wrapper_0                  |    1 |
+| smartnic_platform_stage2_isol_nmc_intr_0               |    1 |
+| smartnic_platform_stage1_isol_0                        |    1 |
+| smartnic_platform_shell_ddr_cal_stat_0                 |    1 |
+| smartnic_platform_sc_uart_0                            |    1 |
+| smartnic_platform_sc_sideband_gpio_0                   |    1 |
+| smartnic_platform_s03_mmu_0                            |    1 |
+| smartnic_platform_s02_regslice_0                       |    1 |
+| smartnic_platform_s02_mmu_0                            |    1 |
+| smartnic_platform_s01_regslice_3                       |    1 |
+| smartnic_platform_s01_regslice_2                       |    1 |
+| smartnic_platform_s01_mmu_0                            |    1 |
+| smartnic_platform_s00_regslice_9                       |    1 |
+| smartnic_platform_s00_regslice_8                       |    1 |
+| smartnic_platform_s00_regslice_7                       |    1 |
+| smartnic_platform_s00_regslice_13                      |    1 |
+| smartnic_platform_s00_regslice_12                      |    1 |
+| smartnic_platform_s00_regslice_11                      |    1 |
+| smartnic_platform_s00_regslice_10                      |    1 |
+| smartnic_platform_s00_mmu_0                            |    1 |
+| smartnic_platform_s00_data_fifo_0                      |    1 |
+| smartnic_platform_rst_wdt_0                            |    1 |
+| smartnic_platform_regslice_plugin_axim_0               |    1 |
+| smartnic_platform_regslice_plugin_axil_0               |    1 |
+| smartnic_platform_qdma_usr_flr_0_0                     |    1 |
+| smartnic_platform_psreset_regslice_ctrl_pr_0           |    1 |
+| smartnic_platform_psreset_regslice_ctrl_pr1_0          |    1 |
+| smartnic_platform_proc_rst_pipe_1                      |    1 |
+| smartnic_platform_proc_rst_pipe_0                      |    1 |
+| smartnic_platform_proc_rst_isol_stage2_0               |    1 |
+| smartnic_platform_proc_rst_25mhz_stage1_0              |    1 |
+| smartnic_platform_proc_rst2_0                          |    1 |
+| smartnic_platform_proc_rst1_0                          |    1 |
+| smartnic_platform_proc_rst0_0                          |    1 |
+| smartnic_platform_plugin_clk_freq_cntr_0               |    1 |
+| smartnic_platform_pcie_iep_0_0                         |    1 |
+| smartnic_platform_nmc_wdt_ctrl_0                       |    1 |
+| smartnic_platform_nmc_stage2_axil_fw_0                 |    1 |
+| smartnic_platform_nmc_reset_pipeline_slr1_0            |    1 |
+| smartnic_platform_nmc_reset_pipeline_slr0_1            |    1 |
+| smartnic_platform_nmc_reset_pipeline_slr0_0            |    1 |
+| smartnic_platform_nmc_pf_axil_sel_0                    |    1 |
+| smartnic_platform_nmc_ddr_axi_shim_0                   |    1 |
+| smartnic_platform_nmc_clk_reset_pipeline_0             |    1 |
+| smartnic_platform_nmc_axil_vip_0                       |    1 |
+| smartnic_platform_nmc_axil_stage2_isol_0               |    1 |
+| smartnic_platform_nmc_axi_dwidth_converter_0           |    1 |
+| smartnic_platform_nmc_0                                |    1 |
+| smartnic_platform_nic_intrs_0                          |    1 |
+| smartnic_platform_msp432_bsl_crc_gen_0                 |    1 |
+| smartnic_platform_mdm_0                                |    1 |
+| smartnic_platform_m03_regslice_0                       |    1 |
+| smartnic_platform_m02_regslice_0                       |    1 |
+| smartnic_platform_m01_regslice_3                       |    1 |
+| smartnic_platform_m01_regslice_2                       |    1 |
+| smartnic_platform_m00_regslice_9                       |    1 |
+| smartnic_platform_m00_regslice_8                       |    1 |
+| smartnic_platform_m00_regslice_7                       |    1 |
+| smartnic_platform_m00_regslice_6                       |    1 |
+| smartnic_platform_m00_regslice_11                      |    1 |
+| smartnic_platform_m00_regslice_10                      |    1 |
+| smartnic_platform_lmb_bram_1                           |    1 |
+| smartnic_platform_lmb_bram_0                           |    1 |
+| smartnic_platform_kernel_pr_decoupler_0                |    1 |
+| smartnic_platform_isol_stage2_s_axis_rq_0              |    1 |
+| smartnic_platform_isol_stage2_s_axis_cc_0              |    1 |
+| smartnic_platform_isol_stage2_pcie4_cfg_status_0       |    1 |
+| smartnic_platform_isol_stage2_pcie4_cfg_mgmt_0         |    1 |
+| smartnic_platform_isol_stage2_pcie4_cfg_mesg_tx_0      |    1 |
+| smartnic_platform_isol_stage2_pcie4_cfg_interrupt_0    |    1 |
+| smartnic_platform_isol_stage2_pcie4_cfg_fc_0           |    1 |
+| smartnic_platform_isol_stage2_pcie4_cfg_ext_0          |    1 |
+| smartnic_platform_isol_stage2_pcie4_cfg_control_0      |    1 |
+| smartnic_platform_isol_stage2_m_axis_rc_0              |    1 |
+| smartnic_platform_isol_stage2_m_axis_cq_0              |    1 |
+| smartnic_platform_isol_iep_phy_rdy_out_0               |    1 |
+| smartnic_platform_intc_0                               |    1 |
+| smartnic_platform_ilmb_v10_0                           |    1 |
+| smartnic_platform_hwicap_0                             |    1 |
+| smartnic_platform_host_pcie_usr_cfg_0                  |    1 |
+| smartnic_platform_host_pcie_stat_0                     |    1 |
+| smartnic_platform_host_pcie_gpio_ctrl_0                |    1 |
+| smartnic_platform_host_pcie_drp_bridge_0               |    1 |
+| smartnic_platform_host_pcie_clk_buf_0                  |    1 |
+| smartnic_platform_host_pcie_cfg_space_0                |    1 |
+| smartnic_platform_host_pcie_0                          |    1 |
+| smartnic_platform_host_eqdma_usr_msix_vec_ctrl_0       |    1 |
+| smartnic_platform_host_eqdma_usr_irq_0                 |    1 |
+| smartnic_platform_host_eqdma_usr_flr_0                 |    1 |
+| smartnic_platform_host_eqdma_0                         |    1 |
+| smartnic_platform_hah_axi_dwidth_converter_0           |    1 |
+| smartnic_platform_hah_0                                |    1 |
+| smartnic_platform_gate_pr_0                            |    1 |
+| smartnic_platform_feature_rom_ctrl_0                   |    1 |
+| smartnic_platform_feature_rom_0                        |    1 |
+| smartnic_platform_fast_flash_0                         |    1 |
+| smartnic_platform_exarm_qdma_usr_msix_vec_ctrl_0       |    1 |
+| smartnic_platform_exarm_pcie_usr_cfg_0                 |    1 |
+| smartnic_platform_exarm_pcie_stat_0                    |    1 |
+| smartnic_platform_exarm_pcie_gpio_ctrl_0               |    1 |
+| smartnic_platform_exarm_pcie_drp_bridge_0              |    1 |
+| smartnic_platform_exarm_pcie_clk_buf_0                 |    1 |
+| smartnic_platform_exarm_pcie_cfg_space_0               |    1 |
+| smartnic_platform_exarm_pcie_0                         |    1 |
+| smartnic_platform_exarm_eqdma_slave_csr_axil_shim_0    |    1 |
+| smartnic_platform_exarm_eqdma_0                        |    1 |
+| smartnic_platform_eqdma_soft_rst_pipeline_0            |    1 |
+| smartnic_platform_dma_clk_reset_pipeline_0             |    1 |
+| smartnic_platform_dlmb_v10_0                           |    1 |
+| smartnic_platform_dlmb_bram_if_cntlr_1                 |    1 |
+| smartnic_platform_dlmb_bram_if_cntlr_0                 |    1 |
+| smartnic_platform_debug_hub_0                          |    1 |
+| smartnic_platform_debug_bridge_jtag_0                  |    1 |
+| smartnic_platform_csr_proxy_0                          |    1 |
+| smartnic_platform_clkwiz_freerunning_0                 |    1 |
+| smartnic_platform_clk_wiz_plugin_0                     |    1 |
+| smartnic_platform_clk_wiz_0_0                          |    1 |
+| smartnic_platform_axis_regslice_rq_0                   |    1 |
+| smartnic_platform_axis_regslice_rc_0                   |    1 |
+| smartnic_platform_axis_regslice_cq_0                   |    1 |
+| smartnic_platform_axis_regslice_cc_0                   |    1 |
+| smartnic_platform_aximm_shim_1_0                       |    1 |
+| smartnic_platform_aximm_shim_0_0                       |    1 |
+| smartnic_platform_axilu2axil_hah_eqdma_0               |    1 |
+| smartnic_platform_axilu2axil_0_1                       |    1 |
+| smartnic_platform_axilu2axil_0_0                       |    1 |
+| smartnic_platform_axil2axilu_eqdmacsr_0                |    1 |
+| smartnic_platform_axil2axib_nmc_0                      |    1 |
+| smartnic_platform_axil2axib_host_0                     |    1 |
+| smartnic_platform_axil2axib_exarm_0                    |    1 |
+| smartnic_platform_axi_vip_0_0                          |    1 |
+| smartnic_platform_axi_register_slice_1_0               |    1 |
+| smartnic_platform_axi_register_slice_0_1               |    1 |
+| smartnic_platform_axi_register_slice_0_0               |    1 |
+| smartnic_platform_axi_dwidth_converter_0_0             |    1 |
+| smartnic_platform_auto_pc_0                            |    1 |
+| smartnic_platform_auto_cc_7                            |    1 |
+| smartnic_platform_auto_cc_6                            |    1 |
+| smartnic_platform_auto_cc_5                            |    1 |
+| smartnic_platform_auto_cc_4                            |    1 |
+| smartnic_platform_auto_cc_3                            |    1 |
+| smartnic_platform_auto_cc_2                            |    1 |
+| smartnic_platform_auto_cc_1                            |    1 |
+| smartnic_platform_auto_cc_0                            |    1 |
+| smartnic_platform_EXARM_AXI_MM_PIPELINE_0              |    1 |
+| pfm_dynamic_xbar_1                                     |    1 |
+| pfm_dynamic_xbar_0                                     |    1 |
+| pfm_dynamic_vnt2p_0                                    |    1 |
+| pfm_dynamic_vnr2p_0                                    |    1 |
+| pfm_dynamic_util_reduced_logic_1_0                     |    1 |
+| pfm_dynamic_util_reduced_logic_0_0                     |    1 |
+| pfm_dynamic_uninet_tx_0                                |    1 |
+| pfm_dynamic_uninet_rx_0                                |    1 |
+| pfm_dynamic_shell_ddr_reverse_firewall_0               |    1 |
+| pfm_dynamic_shell_ddr_firewall_reg_0                   |    1 |
+| pfm_dynamic_psreset_gate_pr_softhub_0                  |    1 |
+| pfm_dynamic_psreset_gate_pr_shell_ddr_0                |    1 |
+| pfm_dynamic_psreset_gate_pr_kernel_0                   |    1 |
+| pfm_dynamic_psreset_gate_pr_axil_0                     |    1 |
+| pfm_dynamic_plugin_firewall_0                          |    1 |
+| pfm_dynamic_p2vnt_0                                    |    1 |
+| pfm_dynamic_p2vnr_0                                    |    1 |
+| pfm_dynamic_p2mae_0                                    |    1 |
+| pfm_dynamic_memory_subsystem_0                         |    1 |
+| pfm_dynamic_mae2p_0                                    |    1 |
+| pfm_dynamic_m02_regslice_0                             |    1 |
+| pfm_dynamic_m01_regslice_0                             |    1 |
+| pfm_dynamic_dummy_ila_0                                |    1 |
+| pfm_dynamic_debug_hub_0                                |    1 |
+| pfm_dynamic_aximm_master_0_0                           |    1 |
+| pfm_dynamic_axi_vip_2_0                                |    1 |
+| pfm_dynamic_axi_clock_converter_0_0                    |    1 |
+| pfm_dynamic_auto_cc_9                                  |    1 |
+| pfm_dynamic_auto_cc_8                                  |    1 |
+| pfm_dynamic_auto_cc_7                                  |    1 |
+| pfm_dynamic_auto_cc_6                                  |    1 |
+| pfm_dynamic_auto_cc_5                                  |    1 |
+| pfm_dynamic_auto_cc_4                                  |    1 |
+| pfm_dynamic_auto_cc_3                                  |    1 |
+| pfm_dynamic_auto_cc_2                                  |    1 |
+| pfm_dynamic_auto_cc_1                                  |    1 |
+| pfm_dynamic_auto_cc_0                                  |    1 |
+| pfm_dynamic                                            |    1 |
+| bd_d5b9_lut_buffer_0                                   |    1 |
+| bd_d5b9_bs_switch_0                                    |    1 |
+| bd_d216_psr_aclk_SLR0_0                                |    1 |
+| bd_d216_S00_AXI_mmu_0                                  |    1 |
+| bd_cb6b_bs_switch_0                                    |    1 |
+| bd_002e_lut_buffer_0                                   |    1 |
+| NIC_rh_core_0_0                                        |    1 |
+| NIC_ess_wrapper_0_0                                    |    1 |
+| DDR_shell_ddr_clk_buf_1_0                              |    1 |
+| DDR_shell_ddr_clk_buf_0                                |    1 |
+| DDR_proc_sys_reset_0_0                                 |    1 |
+| DDR_ddr4_0_0_phy                                       |    1 |
+| DDR_ddr4_0_0                                           |    1 |
+| DDR_axi_vip_0_0                                        |    1 |
++--------------------------------------------------------+------+
+
+

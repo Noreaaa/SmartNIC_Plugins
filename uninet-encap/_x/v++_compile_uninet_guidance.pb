@@ -1,0 +1,3 @@
+
+¶
+v++_compile_uninet$7546a744-d316-4068-9673-b6ab41bc7246Õv++  -c --platform /home/yuanm2/project/fpga-sn1022-pcie3x16-dev-202022.71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm -k uninet src/p4/uninet.p4 -o uninet.xo *î"è/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/_x/reports/uninet/v++_compile_uninet_guidance.html2Ç"~/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/_x/v++_compile_uninet_guidance.pb

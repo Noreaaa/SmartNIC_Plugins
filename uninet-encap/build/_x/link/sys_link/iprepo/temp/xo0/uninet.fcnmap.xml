@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xd:repository xmlns:xd="http://www.xilinx.com/xd">
+    <xd:fcnMap xd:fcnName="uninet" xd:type="RTLKernel" xd:clockId="0" xd:flow="explicit" xd:componentRef="uninet">
+        <xd:ctrlReg xd:busInterface="s_axi" xd:portInterfaceType="axilite" xd:name="control" xd:type="user_managed" xd:offset="0x0"/>
+        <xd:arg xd:name="m_axis" xd:swRootName="m_axis" xd:dataWidth="512" xd:offset="0x0" xd:portInterfaceType="axis" xd:direction="out" xd:busInterfaceRef="m_axis"/>
+        <xd:arg xd:name="s_axis" xd:swRootName="s_axis" xd:dataWidth="512" xd:offset="0x0" xd:portInterfaceType="axis" xd:direction="in" xd:busInterfaceRef="s_axis"/>
+    </xd:fcnMap>
+</xd:repository>

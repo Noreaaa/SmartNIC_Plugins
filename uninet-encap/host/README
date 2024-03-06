@@ -1,0 +1,10 @@
+To build the host application you'll need to run the following steps:
+Note: A compiler with c++14 support is required to build this application.
+	scl enable devtoolset-6 bash
+
+1. Install Onload with onload_install, or set ONLOAD_TREE to a built checkout
+   of the Onload repo.
+	export ONLOAD_TREE = <path/to/onload_tree>
+
+2. Compile host application:
+	make

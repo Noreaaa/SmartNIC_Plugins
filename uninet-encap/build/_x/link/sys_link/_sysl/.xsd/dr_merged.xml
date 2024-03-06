@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xd:component xmlns:xd="http://www.xilinx.com/xd" xd:vendor="xilinx.com" xd:library="xd" xd:name="dr" xd:version="1.00" xd:type="design">
+  <xd:repository>
+    <xd:file xd:name="xd_ip_db.xml"/>
+  </xd:repository>
+  <xd:instance xd:componentVdr="xilinx.com" xd:componentLib="xd" xd:componentVer="202022.71311" xd:componentType="platform" xd:name="xilinx_u26z_snic-sf-iep-2lv_202022_71311" xd:componentRef="xilinx_u26z_snic-sf-iep-2lv_202022_71311">
+    <xd:parameter xd:name="NUM_SI" xd:value="1" xd:instanceRef="axi_interconnect_0"/>
+    <xd:parameter xd:name="NUM_MI" xd:value="3" xd:instanceRef="axi_interconnect_0"/>
+    <xd:parameter xd:name="M01_HAS_REGSLICE" xd:value="1" xd:instanceRef="axi_interconnect_0"/>
+    <xd:parameter xd:name="M02_HAS_REGSLICE" xd:value="1" xd:instanceRef="axi_interconnect_0"/>
+  </xd:instance>
+  <xd:instance xd:componentVdr="xilinx.com" xd:componentLib="user" xd:componentVer="1.0" xd:componentType="accelerator" xd:name="uninet_tx" xd:componentRef="uninet"/>
+  <xd:instance xd:componentVdr="xilinx.com" xd:componentLib="user" xd:componentVer="1.0" xd:componentType="accelerator" xd:name="uninet_rx" xd:componentRef="uninet"/>
+  <xd:connection>
+    <xd:port xd:name="_bd_top_clkwiz_kernel_clk_out1" xd:instanceRef="xilinx_u26z_snic-sf-iep-2lv_202022_71311"/>
+    <xd:port xd:name="axi_interconnect_0_M01_ACLK" xd:instanceRef="xilinx_u26z_snic-sf-iep-2lv_202022_71311"/>
+    <xd:port xd:name="axi_interconnect_0_M02_ACLK" xd:instanceRef="xilinx_u26z_snic-sf-iep-2lv_202022_71311"/>
+    <xd:port xd:name="s_axi_aclk" xd:instanceRef="uninet_tx"/>
+    <xd:port xd:name="s_axis_aclk" xd:instanceRef="uninet_tx"/>
+    <xd:port xd:name="cam_mem_aclk" xd:instanceRef="uninet_tx"/>
+    <xd:port xd:name="s_axi_aclk" xd:instanceRef="uninet_rx"/>
+    <xd:port xd:name="s_axis_aclk" xd:instanceRef="uninet_rx"/>
+    <xd:port xd:name="cam_mem_aclk" xd:instanceRef="uninet_rx"/>
+  </xd:connection>
+  <xd:connection>
+    <xd:port xd:name="psreset_gate_pr_kernel_interconnect_aresetn" xd:instanceRef="xilinx_u26z_snic-sf-iep-2lv_202022_71311"/>
+    <xd:port xd:name="axi_interconnect_0_M01_ARESETN" xd:instanceRef="xilinx_u26z_snic-sf-iep-2lv_202022_71311"/>
+    <xd:port xd:name="axi_interconnect_0_M02_ARESETN" xd:instanceRef="xilinx_u26z_snic-sf-iep-2lv_202022_71311"/>
+  </xd:connection>
+  <xd:connection>
+    <xd:port xd:name="psreset_gate_pr_kernel_peripheral_aresetn" xd:instanceRef="xilinx_u26z_snic-sf-iep-2lv_202022_71311"/>
+    <xd:port xd:name="s_axi_aresetn" xd:instanceRef="uninet_tx"/>
+    <xd:port xd:name="s_axis_aresetn" xd:instanceRef="uninet_tx"/>
+    <xd:port xd:name="cam_mem_aresetn" xd:instanceRef="uninet_tx"/>
+    <xd:port xd:name="s_axi_aresetn" xd:instanceRef="uninet_rx"/>
+    <xd:port xd:name="s_axis_aresetn" xd:instanceRef="uninet_rx"/>
+    <xd:port xd:name="cam_mem_aresetn" xd:instanceRef="uninet_rx"/>
+  </xd:connection>
+  <xd:connection>
+    <xd:busInterface xd:name="axi_interconnect_0_M01_AXI" xd:instanceRef="xilinx_u26z_snic-sf-iep-2lv_202022_71311" xd:componentRef="axi_interconnect"/>
+    <xd:busInterface xd:name="s_axi" xd:instanceRef="uninet_tx"/>
+  </xd:connection>
+  <xd:connection>
+    <xd:busInterface xd:name="axi_interconnect_0_M02_AXI" xd:instanceRef="xilinx_u26z_snic-sf-iep-2lv_202022_71311" xd:componentRef="axi_interconnect"/>
+    <xd:busInterface xd:name="s_axi" xd:instanceRef="uninet_rx"/>
+  </xd:connection>
+  <xd:connection>
+    <xd:busInterface xd:name="m_axis" xd:instanceRef="uninet_tx"/>
+    <xd:busInterface xd:name="p2mae_kernel0" xd:instanceRef="xilinx_u26z_snic-sf-iep-2lv_202022_71311" xd:componentRef="softhub_ingress"/>
+  </xd:connection>
+  <xd:connection>
+    <xd:busInterface xd:name="vnt2p_kernel0" xd:instanceRef="xilinx_u26z_snic-sf-iep-2lv_202022_71311" xd:componentRef="softhub_egress"/>
+    <xd:busInterface xd:name="s_axis" xd:instanceRef="uninet_tx"/>
+  </xd:connection>
+  <xd:connection>
+    <xd:busInterface xd:name="m_axis" xd:instanceRef="uninet_rx"/>
+    <xd:busInterface xd:name="p2vnr_kernel0" xd:instanceRef="xilinx_u26z_snic-sf-iep-2lv_202022_71311" xd:componentRef="softhub_ingress"/>
+  </xd:connection>
+  <xd:connection>
+    <xd:busInterface xd:name="mae2p_kernel0" xd:instanceRef="xilinx_u26z_snic-sf-iep-2lv_202022_71311" xd:componentRef="softhub_egress"/>
+    <xd:busInterface xd:name="s_axis" xd:instanceRef="uninet_rx"/>
+  </xd:connection>
+</xd:component>

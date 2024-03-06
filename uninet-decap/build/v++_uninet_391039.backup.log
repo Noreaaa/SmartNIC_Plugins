@@ -1,0 +1,96 @@
+INFO: [v++ 60-1306] Additional information associated with this v++ link can be found at:
+	Reports: /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/reports/link
+	Log files: /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/logs/link
+INFO: [v++ 60-1548] Creating build summary session with primary output /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/uninet.xclbin.link_summary, at Tue Jan 17 22:42:56 2023
+INFO: [v++ 60-1316] Initiating connection to rulecheck server, at Tue Jan 17 22:42:56 2023
+INFO: [v++ 60-1315] Creating rulecheck session with output '/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/reports/link/v++_link_uninet_guidance.html', at Tue Jan 17 22:42:57 2023
+INFO: [v++ 60-895]   Target platform: /home/yuanm2/project/fpga-sn1022-pcie3x16-dev-202022.71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm
+INFO: [v++ 60-1578]   This platform contains Xilinx Shell Archive '/home/yuanm2/project/fpga-sn1022-pcie3x16-dev-202022.71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311/hw/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xsa'
+INFO: [v++ 74-78] Compiler Version string: 2021.1
+INFO: [v++ 60-629] Linking for hardware target
+INFO: [v++ 60-423]   Target device: xilinx_u26z_snic-sf-iep-2lv_202022_71311
+INFO: [v++ 60-1332] Run 'run_link' status: Not started
+INFO: [v++ 60-1443] [22:43:06] Run run_link: Step system_link: Started
+INFO: [v++ 60-1453] Command Line: system_link --xo /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/uninet.xo -keep --config /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/syslinkConfig.ini --xpfm /home/yuanm2/project/fpga-sn1022-pcie3x16-dev-202022.71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm --target hw --output_dir /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int --temp_dir /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/sys_link
+INFO: [v++ 60-1454] Run Directory: /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/run_link
+INFO: [SYSTEM_LINK 60-1316] Initiating connection to rulecheck server, at Tue Jan 17 22:43:07 2023
+INFO: [SYSTEM_LINK 82-70] Extracting xo v3 file /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/uninet.xo
+INFO: [SYSTEM_LINK 82-53] Creating IP database /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml
+INFO: [SYSTEM_LINK 82-38] [22:43:07] build_xd_ip_db started: /tools/Xilinx/Vitis/2021.1/bin/build_xd_ip_db -ip_search 0  -sds-pf /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/sys_link/xilinx_u26z_snic-sf-iep-2lv_202022_71311.hpfm -clkid 0 -ip /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/sys_link/iprepo/xilinx_com_user_uninet_1_0,uninet -o /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml
+INFO: [SYSTEM_LINK 82-37] [22:43:10] build_xd_ip_db finished successfully
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:03 . Memory (MB): peak = 1940.988 ; gain = 454.613 ; free physical = 87367 ; free virtual = 129499
+INFO: [SYSTEM_LINK 82-51] Create system connectivity graph
+INFO: [SYSTEM_LINK 82-102] Applying explicit connections to the system connectivity graph: /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml
+INFO: [SYSTEM_LINK 82-38] [22:43:10] cfgen started: /tools/Xilinx/Vitis/2021.1/bin/cfgen  -nk uninet:2:uninet_tx.uninet_rx -sc mae2p_kernel0:uninet_rx.s_axis -sc uninet_rx.m_axis:p2vnr_kernel0 -sc vnt2p_kernel0:uninet_tx.s_axis -sc uninet_tx.m_axis:p2mae_kernel0 -dmclkid 0 -r /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml -o /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml
+INFO: [CFGEN 83-0] Kernel Specs: 
+INFO: [CFGEN 83-0]   kernel: uninet, num: 2  {uninet_tx uninet_rx}
+INFO: [CFGEN 83-0] Stream Specs: 
+INFO: [CFGEN 83-0]   xilinx_u26z_snic-sf-iep-2lv_202022_71311.mae2p_kernel0 => uninet_rx.s_axis
+INFO: [CFGEN 83-0]   uninet_rx.m_axis => xilinx_u26z_snic-sf-iep-2lv_202022_71311.p2vnr_kernel0
+INFO: [CFGEN 83-0]   xilinx_u26z_snic-sf-iep-2lv_202022_71311.vnt2p_kernel0 => uninet_tx.s_axis
+INFO: [CFGEN 83-0]   uninet_tx.m_axis => xilinx_u26z_snic-sf-iep-2lv_202022_71311.p2mae_kernel0
+INFO: [SYSTEM_LINK 82-37] [22:43:11] cfgen finished successfully
+Time (s): cpu = 00:00:00.93 ; elapsed = 00:00:00.95 . Memory (MB): peak = 1940.988 ; gain = 0.000 ; free physical = 87368 ; free virtual = 129501
+INFO: [SYSTEM_LINK 82-52] Create top-level block diagram
+INFO: [SYSTEM_LINK 82-38] [22:43:11] cf2bd started: /tools/Xilinx/Vitis/2021.1/bin/cf2bd  --linux --trace_buffer 1024 --input_file /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml --ip_db /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml --cf_name dr --working_dir /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/sys_link/_sysl/.xsd --temp_dir /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/sys_link --output_dir /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int --target_bd pfm_dynamic.bd
+INFO: [CF2BD 82-31] Launching cf2xd: cf2xd -linux -trace-buffer 1024 -i /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml -r /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml -o dr.xml
+INFO: [CF2BD 82-28] cf2xd finished successfully
+INFO: [CF2BD 82-31] Launching cf_xsd: cf_xsd -disable-address-gen -bd pfm_dynamic.bd -dn dr -dp /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/sys_link/_sysl/.xsd
+INFO: [CF2BD 82-28] cf_xsd finished successfully
+INFO: [SYSTEM_LINK 82-37] [22:43:12] cf2bd finished successfully
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1940.988 ; gain = 0.000 ; free physical = 87364 ; free virtual = 129501
+INFO: [v++ 60-1441] [22:43:12] Run run_link: Step system_link: Completed
+Time (s): cpu = 00:00:08 ; elapsed = 00:00:07 . Memory (MB): peak = 1898.215 ; gain = 0.000 ; free physical = 87402 ; free virtual = 129538
+INFO: [v++ 60-1443] [22:43:12] Run run_link: Step cf2sw: Started
+INFO: [v++ 60-1453] Command Line: cf2sw -sdsl /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/sdsl.dat -rtd /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/cf2sw.rtd -nofilter /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/cf2sw_full.rtd -xclbin /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/xclbin_orig.xml -o /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/xclbin_orig.1.xml
+INFO: [v++ 60-1454] Run Directory: /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/run_link
+INFO: [v++ 60-1441] [22:43:14] Run run_link: Step cf2sw: Completed
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1898.215 ; gain = 0.000 ; free physical = 87404 ; free virtual = 129540
+INFO: [v++ 60-1443] [22:43:14] Run run_link: Step rtd2_system_diagram: Started
+INFO: [v++ 60-1453] Command Line: rtd2SystemDiagram
+INFO: [v++ 60-1454] Run Directory: /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/run_link
+INFO: [v++ 60-1441] [22:43:14] Run run_link: Step rtd2_system_diagram: Completed
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.09 . Memory (MB): peak = 1898.215 ; gain = 0.000 ; free physical = 87402 ; free virtual = 129539
+INFO: [v++ 60-1443] [22:43:14] Run run_link: Step vpl: Started
+INFO: [v++ 60-1453] Command Line: vpl -t hw -f /home/yuanm2/project/fpga-sn1022-pcie3x16-dev-202022.71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311/xilinx_u26z_snic-sf-iep-2lv_202022_71311.xpfm --remote_ip_cache /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/.ipcache -s --output_dir /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int --log_dir /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/logs/link --report_dir /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/reports/link --config /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/vplConfig.ini -k /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/kernel_info.dat --webtalk_flag Vitis --temp_dir /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link --no-info --iprepo /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/xo/ip_repo/xilinx_com_user_uninet_1_0 --messageDb /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/run_link/vpl.pb /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/dr.bd.tcl
+INFO: [v++ 60-1454] Run Directory: /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/run_link
+
+****** vpl v2021.1 (64-bit)
+  **** SW Build 3246112 on 2021-06-09-14:19:56
+    ** Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+
+INFO: [VPL 60-839] Read in kernel information from file '/home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/int/kernel_info.dat'.
+INFO: [VPL 74-78] Compiler Version string: 2021.1
+INFO: [VPL 60-423]   Target device: xilinx_u26z_snic-sf-iep-2lv_202022_71311
+INFO: [VPL 60-1032] Extracting hardware platform to /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-decap/build/_x/link/vivado/vpl/.local/hw_platform
+[22:43:34] Run vpl: Step create_project: Started
+Creating Vivado project.
+[22:43:35] Run vpl: Step create_project: Completed
+[22:43:36] Run vpl: Step create_bd: Started
+[22:43:44] Run vpl: Step create_bd: Completed
+[22:43:44] Run vpl: Step update_bd: Started
+[22:43:44] Run vpl: Step update_bd: Completed
+[22:43:44] Run vpl: Step generate_target: Started
+[22:44:09] Run vpl: Step generate_target: Completed
+[22:44:09] Run vpl: Step config_hw_runs: Started
+[22:44:11] Run vpl: Step config_hw_runs: Completed
+[22:44:11] Run vpl: Step synth: Started
+[22:44:41] Block-level synthesis in progress, 2 of 12 jobs complete, 6 jobs running.
+[22:45:11] Block-level synthesis in progress, 8 of 12 jobs complete, 2 jobs running.
+[22:45:41] Block-level synthesis in progress, 10 of 12 jobs complete, 1 job running.
+[22:46:11] Block-level synthesis in progress, 10 of 12 jobs complete, 1 job running.
+[22:46:41] Block-level synthesis in progress, 10 of 12 jobs complete, 1 job running.
+[22:47:11] Block-level synthesis in progress, 11 of 12 jobs complete, 1 job running.
+[22:47:42] Top-level synthesis in progress.
+[22:48:07] Run vpl: Step synth: Completed
+[22:48:07] Run vpl: Step impl: Started
+[23:07:40] Finished 2nd of 6 tasks (FPGA linking synthesized kernels to platform). Elapsed time: 00h 24m 25s 
+
+[23:07:40] Starting logic optimization..
+[23:09:11] Phase 1 Generate And Synthesize Debug Cores
+[23:13:11] Phase 2 Retarget
+[23:14:42] Phase 3 Constant propagation
+[23:15:12] Phase 4 Sweep
+[23:16:42] Phase 5 BUFG optimization
+[23:17:42] Phase 6 Shift Register Optimization
+[23:18:12] Phase 7 Post Processing Netlist

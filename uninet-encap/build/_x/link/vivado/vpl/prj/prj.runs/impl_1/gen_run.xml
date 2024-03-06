@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenRun Id="impl_1" LaunchPart="xcu26-vsva1365-2LV-e" LaunchConfig="config_1" LaunchTime="1674010614">
+  <File Type="BG-PARTITION-CELL-BIT" Name="smartnic_platform_i_stage2_dynamic_dynamic_region_my_rm_partial.bit"/>
+  <File Type="ROUTE-PARTITION-CELL-DCP" Name="smartnic_platform_i_stage2_dynamic_dynamic_region_my_rm_routed.dcp"/>
+  <File Type="WBT-USG" Name="usage_statistics_webtalk.html"/>
+  <File Type="BITSTR-SYSDEF" Name="smartnic_platform_wrapper.sysdef"/>
+  <File Type="BITSTR-LTX" Name="debug_nets.ltx"/>
+  <File Type="BITSTR-LTX" Name="smartnic_platform_wrapper.ltx"/>
+  <File Type="BG-BGN" Name="smartnic_platform_wrapper.bgn"/>
+  <File Type="RNPI_FILE" Name="smartnic_platform_wrapper.rnpi"/>
+  <File Type="BG-DRC" Name="smartnic_platform_wrapper.drc"/>
+  <File Type="CFI_FILE" Name="smartnic_platform_wrapper.cfi"/>
+  <File Type="BG-PARTITION-LTX" Name="smartnic_platform_i_stage2_dynamic_dynamic_region_my_rm.ltx"/>
+  <File Type="RCFI_FILE" Name="smartnic_platform_wrapper.rcfi"/>
+  <File Type="BITSTR-MMI" Name="smartnic_platform_wrapper.mmi"/>
+  <File Type="BITSTR-BMM" Name="smartnic_platform_wrapper_bd.bmm"/>
+  <File Type="BITSTR-NKY" Name="smartnic_platform_wrapper.nky"/>
+  <File Type="BITSTR-RBT" Name="smartnic_platform_wrapper.rbt"/>
+  <File Type="RBD_FILE" Name="smartnic_platform_wrapper.rbd"/>
+  <File Type="BITSTR-MSK" Name="smartnic_platform_wrapper.msk"/>
+  <File Type="NPI_FILE" Name="smartnic_platform_wrapper.npi"/>
+  <File Type="BG-BIN" Name="smartnic_platform_wrapper.bin"/>
+  <File Type="PDI-FILE" Name="smartnic_platform_wrapper.pdi"/>
+  <File Type="BG-BIT" Name="smartnic_platform_wrapper.bit"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-RPX" Name="smartnic_platform_wrapper_bus_skew_postroute_physopted.rpx"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-PB" Name="smartnic_platform_wrapper_bus_skew_postroute_physopted.pb"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW" Name="smartnic_platform_wrapper_bus_skew_postroute_physopted.rpt"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING-RPX" Name="smartnic_platform_wrapper_timing_summary_postroute_physopted.rpx"/>
+  <File Type="RDI-RDI" Name="smartnic_platform_wrapper.vdi"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING-PB" Name="smartnic_platform_wrapper_timing_summary_postroute_physopted.pb"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING" Name="smartnic_platform_wrapper_timing_summary_postroute_physopted.rpt"/>
+  <File Type="POSTROUTE-PHYSOPT-BLACKBOX-DCP" Name="smartnic_platform_wrapper_postroute_physopt_bb.dcp"/>
+  <File Type="POSTROUTE-PHYSOPT-DCP" Name="smartnic_platform_wrapper_postroute_physopt.dcp"/>
+  <File Type="ROUTE-BUS-SKEW" Name="smartnic_platform_wrapper_bus_skew_routed.rpt"/>
+  <File Type="ROUTE-CLK" Name="smartnic_platform_wrapper_clock_utilization_routed.rpt"/>
+  <File Type="ROUTE-SIMILARITY" Name="smartnic_platform_wrapper_incremental_reuse_routed.rpt"/>
+  <File Type="ROUTE-TIMING-RPX" Name="xilinx_u26z_snic-sf-iep-2lv_202022_71311_bb_locked_timing_summary_routed.rpx"/>
+  <File Type="ROUTE-TIMING-PB" Name="smartnic_platform_wrapper_timing_summary_routed.pb"/>
+  <File Type="ROUTE-TIMINGSUMMARY" Name="xilinx_u26z_snic-sf-iep-2lv_202022_71311_bb_locked_timing_summary_routed.rpt"/>
+  <File Type="ROUTE-STATUS-PB" Name="smartnic_platform_wrapper_route_status.pb"/>
+  <File Type="ROUTE-STATUS" Name="smartnic_platform_wrapper_route_status.rpt"/>
+  <File Type="ROUTE-PWR-RPX" Name="smartnic_platform_wrapper_power_routed.rpx"/>
+  <File Type="ROUTE-PWR-SUM" Name="smartnic_platform_wrapper_power_summary_routed.pb"/>
+  <File Type="ROUTE-PWR" Name="smartnic_platform_wrapper_power_routed.rpt"/>
+  <File Type="ROUTE-METHODOLOGY-DRC-PB" Name="smartnic_platform_wrapper_methodology_drc_routed.pb"/>
+  <File Type="ROUTE-METHODOLOGY-DRC-RPX" Name="smartnic_platform_wrapper_methodology_drc_routed.rpx"/>
+  <File Type="ROUTE-METHODOLOGY-DRC" Name="smartnic_platform_wrapper_methodology_drc_routed.rpt"/>
+  <File Type="ROUTE-DRC-RPX" Name="smartnic_platform_wrapper_drc_routed.rpx"/>
+  <File Type="ROUTE-DRC-PB" Name="smartnic_platform_wrapper_drc_routed.pb"/>
+  <File Type="ROUTE-DRC" Name="smartnic_platform_wrapper_drc_routed.rpt"/>
+  <File Type="ROUTE-BLACKBOX-DCP" Name="smartnic_platform_wrapper_routed_bb.dcp"/>
+  <File Type="ROUTE-DCP" Name="smartnic_platform_wrapper_routed.dcp"/>
+  <File Type="ROUTE-ERROR-DCP" Name="smartnic_platform_wrapper_routed_error.dcp"/>
+  <File Type="PHYSOPT-TIMING" Name="smartnic_platform_wrapper_timing_summary_physopted.rpt"/>
+  <File Type="PHYSOPT-DRC" Name="smartnic_platform_wrapper_drc_physopted.rpt"/>
+  <File Type="POSTPLACE-PWROPT-TIMING" Name="smartnic_platform_wrapper_timing_summary_postplace_pwropted.rpt"/>
+  <File Type="PLACE-TIMING" Name="smartnic_platform_wrapper_timing_summary_placed.rpt"/>
+  <File Type="PLACE-PRE-SIMILARITY" Name="smartnic_platform_wrapper_incremental_reuse_pre_placed.rpt"/>
+  <File Type="PLACE-SIMILARITY" Name="smartnic_platform_wrapper_incremental_reuse_placed.rpt"/>
+  <File Type="PLACE-CTRL" Name="smartnic_platform_wrapper_control_sets_placed.rpt"/>
+  <File Type="PLACE-UTIL-PB" Name="smartnic_platform_wrapper_utilization_placed.pb"/>
+  <File Type="PLACE-UTIL" Name="smartnic_platform_wrapper_utilization_placed.rpt"/>
+  <File Type="PLACE-CLK" Name="smartnic_platform_wrapper_clock_utilization_placed.rpt"/>
+  <File Type="PLACE-IO" Name="smartnic_platform_wrapper_io_placed.rpt"/>
+  <File Type="PWROPT-TIMING" Name="smartnic_platform_wrapper_timing_summary_pwropted.rpt"/>
+  <File Type="PWROPT-DRC" Name="smartnic_platform_wrapper_drc_pwropted.rpt"/>
+  <File Type="OPT-TIMING" Name="smartnic_platform_wrapper_timing_summary_opted.rpt"/>
+  <File Type="OPT-HWDEF" Name="smartnic_platform_wrapper.hwdef"/>
+  <File Type="OPT-METHODOLOGY-DRC" Name="smartnic_platform_wrapper_methodology_drc_opted.rpt"/>
+  <File Type="OPT-DRC" Name="smartnic_platform_wrapper_drc_opted.rpt"/>
+  <File Type="INIT-TIMING" Name="smartnic_platform_wrapper_timing_summary_init.rpt"/>
+  <File Type="ROUTE-BUS-SKEW-RPX" Name="smartnic_platform_wrapper_bus_skew_routed.rpx"/>
+  <File Type="REPORTS-TCL" Name="smartnic_platform_wrapper_reports.tcl"/>
+  <File Type="ROUTE-BUS-SKEW-PB" Name="smartnic_platform_wrapper_bus_skew_routed.pb"/>
+  <File Type="PA-TCL" Name="smartnic_platform_wrapper.tcl"/>
+  <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
+    <Filter Type="Srcs"/>
+    <File Path="$PPRDIR/../.local/hw_platform/xilinx_u26z_snic-sf-iep-2lv_202022_71311_bb_locked.dcp">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="DesignMode" Val="RTL"/>
+      <Option Name="TopAutoSet" Val="TRUE"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1">
+    <Filter Type="Constrs"/>
+    <File Path="$PPRDIR/../output/dont_partition.xdc">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="ConstrsType" Val="XDC"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="utils" Type="Utils" RelSrcDir="$PSRCDIR/utils_1">
+    <Filter Type="Utils"/>
+    <File Path="$PPRDIR/../scripts/_full_init_post.tcl">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+        <Attr Name="UsedInSteps" Val="impl_1;INIT_DESIGN;TCL.POST"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../scripts/_full_init_pre.tcl">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+        <Attr Name="UsedInSteps" Val="impl_1;INIT_DESIGN;TCL.PRE"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../scripts/_full_opt_post.tcl">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+        <Attr Name="UsedInSteps" Val="impl_1;OPT_DESIGN;TCL.POST"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../scripts/_full_opt_pre.tcl">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+        <Attr Name="UsedInSteps" Val="impl_1;OPT_DESIGN;TCL.PRE"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../scripts/_full_place_post.tcl">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+        <Attr Name="UsedInSteps" Val="impl_1;PLACE_DESIGN;TCL.POST"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../scripts/_full_place_pre.tcl">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+        <Attr Name="UsedInSteps" Val="impl_1;PLACE_DESIGN;TCL.PRE"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../scripts/_full_post_route_phys_opt_post.tcl">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+        <Attr Name="UsedInSteps" Val="impl_1;POST_ROUTE_PHYS_OPT_DESIGN;TCL.POST"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../scripts/_full_route_post.tcl">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+        <Attr Name="UsedInSteps" Val="impl_1;ROUTE_DESIGN;TCL.POST"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../scripts/_full_write_bitstream_post.tcl">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+        <Attr Name="UsedInSteps" Val="impl_1;WRITE_BITSTREAM;TCL.POST"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../scripts/_full_write_bitstream_pre.tcl">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+        <Attr Name="UsedInSteps" Val="impl_1;WRITE_BITSTREAM;TCL.PRE"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="TopAutoSet" Val="TRUE"/>
+    </Config>
+  </FileSet>
+  <Strategy Version="1" Minor="2">
+    <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2021">
+      <Desc>Default settings for Implementation.</Desc>
+    </StratHandle>
+    <Step Id="init_design" PostStepTclHook="$PPRDIR/../scripts/_full_init_post.tcl" PreStepTclHook="$PPRDIR/../scripts/_full_init_pre.tcl"/>
+    <Step Id="opt_design" PostStepTclHook="$PPRDIR/../scripts/_full_opt_post.tcl" PreStepTclHook="$PPRDIR/../scripts/_full_opt_pre.tcl"/>
+    <Step Id="power_opt_design"/>
+    <Step Id="place_design" PostStepTclHook="$PPRDIR/../scripts/_full_place_post.tcl" PreStepTclHook="$PPRDIR/../scripts/_full_place_pre.tcl"/>
+    <Step Id="post_place_power_opt_design"/>
+    <Step Id="phys_opt_design"/>
+    <Step Id="route_design" PostStepTclHook="$PPRDIR/../scripts/_full_route_post.tcl"/>
+    <Step Id="post_route_phys_opt_design" PostStepTclHook="$PPRDIR/../scripts/_full_post_route_phys_opt_post.tcl"/>
+    <Step Id="write_bitstream" PostStepTclHook="$PPRDIR/../scripts/_full_write_bitstream_post.tcl" PreStepTclHook="$PPRDIR/../scripts/_full_write_bitstream_pre.tcl"/>
+  </Strategy>
+  <BlockFileSet Type="BlockSrcs" Name="my_rm"/>
+</GenRun>

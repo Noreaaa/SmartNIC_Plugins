@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<cf:model cf:cpu="x86" cf:partition="0" cf:prefix="p_0_" cf:name="dr" xd:type="design" xmlns:xd="http://www.xilinx.com/xd" xmlns:cf="http://www.xilinx.com/connections">
+  <cf:block cf:name="hwblk_uninet">
+    <cf:port cf:name="s_axi" cf:portType="stream" cf:direction="in"/>
+    <cf:port cf:name="m_axis" cf:portType="stream" cf:direction="out"/>
+    <cf:port cf:name="s_axis" cf:portType="stream" cf:direction="in"/>
+  </cf:block>
+  <cf:block cf:name="swblk_uninet">
+    <cf:port cf:name="s_axi" cf:portType="stream" cf:direction="out"/>
+    <cf:port cf:name="m_axis" cf:portType="stream" cf:direction="in"/>
+    <cf:port cf:name="s_axis" cf:portType="stream" cf:direction="out"/>
+  </cf:block>
+  <cf:comp cf:name="xilinx_u26z_snic-sf-iep-2lv_202022_71311" xd:componentRef="xilinx_u26z_snic-sf-iep-2lv_202022_71311" xd:clockId="0"/>
+  <cf:comp cf:name="uninet_tx" xd:componentRef="uninet" xd:clockId="0"/>
+  <cf:comp cf:name="uninet_rx" xd:componentRef="uninet" xd:clockId="0"/>
+  <cf:instance cf:name="hwinst_uninet_tx" cf:blockName="hwblk_uninet" cf:compName="uninet_tx">
+    <cf:portMap cf:blockPort="s_axi" cf:compPort="s_axi" xd:register="0x0"/>
+    <cf:portMap cf:blockPort="m_axis" cf:compPort="m_axis"/>
+    <cf:portMap cf:blockPort="s_axis" cf:compPort="s_axis"/>
+  </cf:instance>
+  <cf:instance cf:name="swinst_uninet_tx" cf:blockName="swblk_uninet" cf:compName="xilinx_u26z_snic-sf-iep-2lv_202022_71311">
+    <cf:portMap cf:blockPort="s_axi" cf:compPort="axi_interconnect_0_M01_AXI"/>
+    <cf:portMap cf:blockPort="m_axis" cf:compPort="p2mae_kernel0"/>
+    <cf:portMap cf:blockPort="s_axis" cf:compPort="vnt2p_kernel0"/>
+  </cf:instance>
+  <cf:instance cf:name="hwinst_uninet_rx" cf:blockName="hwblk_uninet" cf:compName="uninet_rx">
+    <cf:portMap cf:blockPort="s_axi" cf:compPort="s_axi" xd:register="0x0"/>
+    <cf:portMap cf:blockPort="m_axis" cf:compPort="m_axis"/>
+    <cf:portMap cf:blockPort="s_axis" cf:compPort="s_axis"/>
+  </cf:instance>
+  <cf:instance cf:name="swinst_uninet_rx" cf:blockName="swblk_uninet" cf:compName="xilinx_u26z_snic-sf-iep-2lv_202022_71311">
+    <cf:portMap cf:blockPort="s_axi" cf:compPort="axi_interconnect_0_M01_AXI"/>
+    <cf:portMap cf:blockPort="m_axis" cf:compPort="p2vnr_kernel0"/>
+    <cf:portMap cf:blockPort="s_axis" cf:compPort="mae2p_kernel0"/>
+  </cf:instance>
+  <cf:connection cf:srcInst="swinst_uninet_tx" cf:srcPort="s_axi" cf:dstInst="hwinst_uninet_tx" cf:dstPort="s_axi">
+    <cf:dataMover cf:compName="xilinx_u26z_snic-sf-iep-2lv_202022_71311" cf:softwareLib="axi_lite"/>
+  </cf:connection>
+  <cf:connection cf:srcInst="hwinst_uninet_tx" cf:srcPort="m_axis" cf:dstInst="swinst_uninet_tx" cf:dstPort="m_axis"/>
+  <cf:connection cf:srcInst="swinst_uninet_tx" cf:srcPort="s_axis" cf:dstInst="hwinst_uninet_tx" cf:dstPort="s_axis"/>
+  <cf:connection cf:srcInst="swinst_uninet_rx" cf:srcPort="s_axi" cf:dstInst="hwinst_uninet_rx" cf:dstPort="s_axi">
+    <cf:dataMover cf:compName="xilinx_u26z_snic-sf-iep-2lv_202022_71311" cf:softwareLib="axi_lite"/>
+  </cf:connection>
+  <cf:connection cf:srcInst="hwinst_uninet_rx" cf:srcPort="m_axis" cf:dstInst="swinst_uninet_rx" cf:dstPort="m_axis"/>
+  <cf:connection cf:srcInst="swinst_uninet_rx" cf:srcPort="s_axis" cf:dstInst="hwinst_uninet_rx" cf:dstPort="s_axis"/>
+</cf:model>

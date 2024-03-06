@@ -1,0 +1,2 @@
+Compiling (synthesis checkpoint) kernel/IP: pfm_dynamic_vnt2p_0
+Log file: /home/yuanm2/project/smartnic_plugin_developer_kit-v1.0.0-7.213/example_plugins/uninet-encap/build/_x/link/vivado/vpl/prj/prj.runs/pfm_dynamic_vnt2p_0_synth_1/runme.log
