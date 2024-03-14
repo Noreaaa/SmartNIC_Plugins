@@ -1,4 +1,0 @@
-WARNING: [v++ 60-1451] --custom_script is used, start the flow at vpl step
-INFO: [v++ 60-1306] Additional information associated with this v++ link can be found at:
-	Reports: /home/billdai2/kernels/example_plugins/ctr_unified/build/_x/reports/link
-	Log files: /home/billdai2/kernels/example_plugins/ctr_unified/build/_x/logs/link

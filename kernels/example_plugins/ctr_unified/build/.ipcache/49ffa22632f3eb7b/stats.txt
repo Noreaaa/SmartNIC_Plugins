@@ -1,2 +1,0 @@
-NumberHits:18
-Timestamp: Mon Mar 20 19:41:48 UTC 2023
