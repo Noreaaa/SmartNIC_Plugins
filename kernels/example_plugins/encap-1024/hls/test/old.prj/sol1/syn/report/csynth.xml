@@ -1,0 +1,1203 @@
+<profile>
+    <ReportVersion>
+        <Version>2021.1</Version>
+    </ReportVersion>
+    <UserAssignments>
+        <unit>ns</unit>
+        <ProductFamily>virtexuplus</ProductFamily>
+        <Part>xcvu23p-vsva1365-2LV-e</Part>
+        <TopModelName>pkt_fwd</TopModelName>
+        <TargetClockPeriod>2.50</TargetClockPeriod>
+        <ClockUncertainty>0.68</ClockUncertainty>
+        <FlowTarget>vivado</FlowTarget>
+    </UserAssignments>
+    <PerformanceEstimates>
+        <PipelineType>dataflow</PipelineType>
+        <SummaryOfTimingAnalysis>
+            <unit>ns</unit>
+            <EstimatedClockPeriod>5.299</EstimatedClockPeriod>
+        </SummaryOfTimingAnalysis>
+        <SummaryOfOverallLatency>
+            <unit>clock cycles</unit>
+            <Best-caseLatency>undef</Best-caseLatency>
+            <Average-caseLatency>undef</Average-caseLatency>
+            <Worst-caseLatency>undef</Worst-caseLatency>
+            <Best-caseRealTimeLatency>undef</Best-caseRealTimeLatency>
+            <Average-caseRealTimeLatency>undef</Average-caseRealTimeLatency>
+            <Worst-caseRealTimeLatency>undef</Worst-caseRealTimeLatency>
+            <DataflowPipelineThroughput>undef</DataflowPipelineThroughput>
+            <Interval-min>undef</Interval-min>
+            <Interval-max>undef</Interval-max>
+        </SummaryOfOverallLatency>
+    </PerformanceEstimates>
+    <AreaEstimates>
+        <Resources>
+            <BRAM_18K>1</BRAM_18K>
+            <FF>3697</FF>
+            <LUT>16166</LUT>
+            <URAM>0</URAM>
+            <DSP>0</DSP>
+        </Resources>
+        <AvailableResources>
+            <BRAM_18K>4224</BRAM_18K>
+            <DSP>1320</DSP>
+            <FF>2059200</FF>
+            <LUT>1029600</LUT>
+            <URAM>352</URAM>
+        </AvailableResources>
+    </AreaEstimates>
+    <InterfaceSummary>
+        <RtlPorts>
+            <name>s_axi_control_AWVALID</name>
+            <Object>control</Object>
+            <Type>array</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>0</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_control_AWREADY</name>
+            <Object>control</Object>
+            <Type>array</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>0</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_control_AWADDR</name>
+            <Object>control</Object>
+            <Type>array</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>in</Dir>
+            <Bits>10</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>0</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_control_WVALID</name>
+            <Object>control</Object>
+            <Type>array</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>0</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_control_WREADY</name>
+            <Object>control</Object>
+            <Type>array</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>0</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_control_WDATA</name>
+            <Object>control</Object>
+            <Type>array</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>in</Dir>
+            <Bits>32</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>0</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_control_WSTRB</name>
+            <Object>control</Object>
+            <Type>array</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>in</Dir>
+            <Bits>4</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>0</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_control_ARVALID</name>
+            <Object>control</Object>
+            <Type>array</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>0</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_control_ARREADY</name>
+            <Object>control</Object>
+            <Type>array</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>0</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_control_ARADDR</name>
+            <Object>control</Object>
+            <Type>array</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>in</Dir>
+            <Bits>10</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>0</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_control_RVALID</name>
+            <Object>control</Object>
+            <Type>array</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>0</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_control_RREADY</name>
+            <Object>control</Object>
+            <Type>array</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>0</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_control_RDATA</name>
+            <Object>control</Object>
+            <Type>array</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>out</Dir>
+            <Bits>32</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>0</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_control_RRESP</name>
+            <Object>control</Object>
+            <Type>array</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>out</Dir>
+            <Bits>2</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>0</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_control_BVALID</name>
+            <Object>control</Object>
+            <Type>array</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>0</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_control_BREADY</name>
+            <Object>control</Object>
+            <Type>array</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>0</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_control_BRESP</name>
+            <Object>control</Object>
+            <Type>array</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>out</Dir>
+            <Bits>2</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>0</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>ap_clk</name>
+            <Object>pkt_fwd</Object>
+            <Type>return value</Type>
+            <Scope/>
+            <IOProtocol>ap_ctrl_hs</IOProtocol>
+            <IOConfig/>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+        </RtlPorts>
+        <RtlPorts>
+            <name>ap_rst_n</name>
+            <Object>pkt_fwd</Object>
+            <Type>return value</Type>
+            <Scope/>
+            <IOProtocol>ap_ctrl_hs</IOProtocol>
+            <IOConfig/>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+        </RtlPorts>
+        <RtlPorts>
+            <name>ap_start</name>
+            <Object>pkt_fwd</Object>
+            <Type>return value</Type>
+            <Scope/>
+            <IOProtocol>ap_ctrl_hs</IOProtocol>
+            <IOConfig/>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+        </RtlPorts>
+        <RtlPorts>
+            <name>ap_done</name>
+            <Object>pkt_fwd</Object>
+            <Type>return value</Type>
+            <Scope/>
+            <IOProtocol>ap_ctrl_hs</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+        </RtlPorts>
+        <RtlPorts>
+            <name>ap_ready</name>
+            <Object>pkt_fwd</Object>
+            <Type>return value</Type>
+            <Scope/>
+            <IOProtocol>ap_ctrl_hs</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+        </RtlPorts>
+        <RtlPorts>
+            <name>ap_idle</name>
+            <Object>pkt_fwd</Object>
+            <Type>return value</Type>
+            <Scope/>
+            <IOProtocol>ap_ctrl_hs</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+        </RtlPorts>
+        <RtlPorts>
+            <name>inStrm_TDATA</name>
+            <Object>inStrm_V_data_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>in</Dir>
+            <Bits>512</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>inStrm_TKEEP</name>
+            <Object>inStrm_V_keep_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>in</Dir>
+            <Bits>64</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>inStrm_TSTRB</name>
+            <Object>inStrm_V_strb_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>in</Dir>
+            <Bits>64</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>inStrm_TLAST</name>
+            <Object>inStrm_V_last_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>inStrm_TVALID</name>
+            <Object>inStrm_V_last_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>inStrm_TREADY</name>
+            <Object>inStrm_V_last_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>outStrm_TDATA</name>
+            <Object>outStrm_V_data_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>out</Dir>
+            <Bits>512</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>outStrm_TKEEP</name>
+            <Object>outStrm_V_keep_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>out</Dir>
+            <Bits>64</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>outStrm_TSTRB</name>
+            <Object>outStrm_V_strb_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>out</Dir>
+            <Bits>64</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>outStrm_TLAST</name>
+            <Object>outStrm_V_last_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>outStrm_TVALID</name>
+            <Object>outStrm_V_last_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>outStrm_TREADY</name>
+            <Object>outStrm_V_last_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+    </InterfaceSummary>
+    <RTLDesignHierarchy>
+        <TopModule MAX_DEPTH="4">
+            <ModuleName>pkt_fwd</ModuleName>
+            <InstancesList>
+                <Instance>
+                    <InstName>dupStrm_U0</InstName>
+                    <ModuleName>dupStrm</ModuleName>
+                    <IsCompInst>true</IsCompInst>
+                    <ID>160</ID>
+                    <BindInstances>num_pkt_8_fu_139_p2</BindInstances>
+                </Instance>
+                <Instance>
+                    <InstName>writePacket_U0</InstName>
+                    <ModuleName>writePacket</ModuleName>
+                    <IsCompInst>true</IsCompInst>
+                    <ID>175</ID>
+                    <InstancesList>
+                        <Instance>
+                            <InstName>grp_writePacket_Pipeline_PACKET_EMIT_fu_76</InstName>
+                            <ModuleName>writePacket_Pipeline_PACKET_EMIT</ModuleName>
+                            <IsCompInst>true</IsCompInst>
+                            <ID>76</ID>
+                            <BindInstances>num_pkt_2_fu_970_p2 add_ln225_fu_986_p2 ret_fu_1036_p2 r_V_fu_1052_p2 ret_1_fu_1062_p2</BindInstances>
+                        </Instance>
+                    </InstancesList>
+                </Instance>
+                <Instance>
+                    <InstName>storeLast_U0</InstName>
+                    <ModuleName>storeLast</ModuleName>
+                    <IsCompInst>true</IsCompInst>
+                    <ID>189</ID>
+                    <BindInstances>num_pkt_6_fu_472_p2</BindInstances>
+                </Instance>
+            </InstancesList>
+            <BindInstances>dup3Strm_U dup2Strm_U keepStrm_U</BindInstances>
+        </TopModule>
+    </RTLDesignHierarchy>
+    <ModuleInformation>
+        <Module>
+            <Name>dupStrm</Name>
+            <Loops>
+                <LOOP_DUP_STRM/>
+            </Loops>
+            <PerformanceEstimates>
+                <SummaryOfTimingAnalysis>
+                    <TargetClockPeriod>2.50</TargetClockPeriod>
+                    <ClockUncertainty>0.68</ClockUncertainty>
+                    <EstimatedClockPeriod>1.267</EstimatedClockPeriod>
+                </SummaryOfTimingAnalysis>
+                <SummaryOfOverallLatency>
+                    <Best-caseLatency>undef</Best-caseLatency>
+                    <Average-caseLatency>undef</Average-caseLatency>
+                    <Worst-caseLatency>undef</Worst-caseLatency>
+                    <Best-caseRealTimeLatency>undef</Best-caseRealTimeLatency>
+                    <Average-caseRealTimeLatency>undef</Average-caseRealTimeLatency>
+                    <Worst-caseRealTimeLatency>undef</Worst-caseRealTimeLatency>
+                    <PipelineInitiationInterval>undef</PipelineInitiationInterval>
+                    <PipelineType>no</PipelineType>
+                </SummaryOfOverallLatency>
+                <SummaryOfLoopLatency>
+                    <LOOP_DUP_STRM>
+                        <Name>LOOP_DUP_STRM</Name>
+                        <TripCount>undef</TripCount>
+                        <Latency>undef</Latency>
+                        <AbsoluteTimeLatency>undef</AbsoluteTimeLatency>
+                        <PipelineII>1</PipelineII>
+                        <PipelineDepth>2</PipelineDepth>
+                        <PipelineType>yes</PipelineType>
+                    </LOOP_DUP_STRM>
+                </SummaryOfLoopLatency>
+            </PerformanceEstimates>
+            <AreaEstimates>
+                <Resources>
+                    <FF>614</FF>
+                    <AVAIL_FF>2059200</AVAIL_FF>
+                    <UTIL_FF>~0</UTIL_FF>
+                    <LUT>138</LUT>
+                    <AVAIL_LUT>1029600</AVAIL_LUT>
+                    <UTIL_LUT>~0</UTIL_LUT>
+                    <BRAM_18K>0</BRAM_18K>
+                    <AVAIL_BRAM>4224</AVAIL_BRAM>
+                    <UTIL_BRAM>0</UTIL_BRAM>
+                    <DSP>0</DSP>
+                    <AVAIL_DSP>1320</AVAIL_DSP>
+                    <UTIL_DSP>0</UTIL_DSP>
+                    <URAM>0</URAM>
+                    <AVAIL_URAM>352</AVAIL_URAM>
+                    <UTIL_URAM>0</UTIL_URAM>
+                </Resources>
+            </AreaEstimates>
+            <BindNodes>
+                <BindNode BINDTYPE="op" BRAM="0" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="LOOP_DUP_STRM" OPTYPE="add" PRAGMA="" RTLNAME="num_pkt_8_fu_139_p2" SOURCE="../pkt_fwd.cpp:105" URAM="0" VARIABLE="num_pkt_8"/>
+            </BindNodes>
+        </Module>
+        <Module>
+            <Name>writePacket_Pipeline_PACKET_EMIT</Name>
+            <Loops>
+                <PACKET_EMIT/>
+            </Loops>
+            <PerformanceEstimates>
+                <SummaryOfTimingAnalysis>
+                    <TargetClockPeriod>2.50</TargetClockPeriod>
+                    <ClockUncertainty>0.68</ClockUncertainty>
+                    <EstimatedClockPeriod>5.299</EstimatedClockPeriod>
+                </SummaryOfTimingAnalysis>
+                <SummaryOfOverallLatency>
+                    <Best-caseLatency>undef</Best-caseLatency>
+                    <Average-caseLatency>undef</Average-caseLatency>
+                    <Worst-caseLatency>undef</Worst-caseLatency>
+                    <Best-caseRealTimeLatency>undef</Best-caseRealTimeLatency>
+                    <Average-caseRealTimeLatency>undef</Average-caseRealTimeLatency>
+                    <Worst-caseRealTimeLatency>undef</Worst-caseRealTimeLatency>
+                    <PipelineInitiationInterval>undef</PipelineInitiationInterval>
+                    <PipelineType>no</PipelineType>
+                </SummaryOfOverallLatency>
+                <SummaryOfLoopLatency>
+                    <PACKET_EMIT>
+                        <Name>PACKET_EMIT</Name>
+                        <TripCount>undef</TripCount>
+                        <Latency>undef</Latency>
+                        <AbsoluteTimeLatency>undef</AbsoluteTimeLatency>
+                        <PipelineII>1</PipelineII>
+                        <PipelineDepth>2</PipelineDepth>
+                        <PipelineType>yes</PipelineType>
+                    </PACKET_EMIT>
+                </SummaryOfLoopLatency>
+            </PerformanceEstimates>
+            <AreaEstimates>
+                <Resources>
+                    <FF>1643</FF>
+                    <AVAIL_FF>2059200</AVAIL_FF>
+                    <UTIL_FF>~0</UTIL_FF>
+                    <LUT>12327</LUT>
+                    <AVAIL_LUT>1029600</AVAIL_LUT>
+                    <UTIL_LUT>1</UTIL_LUT>
+                    <BRAM_18K>0</BRAM_18K>
+                    <AVAIL_BRAM>4224</AVAIL_BRAM>
+                    <UTIL_BRAM>0</UTIL_BRAM>
+                    <DSP>0</DSP>
+                    <AVAIL_DSP>1320</AVAIL_DSP>
+                    <UTIL_DSP>0</UTIL_DSP>
+                    <URAM>0</URAM>
+                    <AVAIL_URAM>352</AVAIL_URAM>
+                    <UTIL_URAM>0</UTIL_URAM>
+                </Resources>
+            </AreaEstimates>
+            <BindNodes>
+                <BindNode BINDTYPE="op" BRAM="0" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="PACKET_EMIT" OPTYPE="add" PRAGMA="" RTLNAME="num_pkt_2_fu_970_p2" SOURCE="../pkt_fwd.cpp:442" URAM="0" VARIABLE="num_pkt_2"/>
+                <BindNode BINDTYPE="op" BRAM="0" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="PACKET_EMIT" OPTYPE="add" PRAGMA="" RTLNAME="add_ln225_fu_986_p2" SOURCE="/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_int_base.h:225" URAM="0" VARIABLE="add_ln225"/>
+                <BindNode BINDTYPE="op" BRAM="0" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="PACKET_EMIT" OPTYPE="add" PRAGMA="" RTLNAME="ret_fu_1036_p2" SOURCE="/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_int_base.h:1525" URAM="0" VARIABLE="ret"/>
+                <BindNode BINDTYPE="op" BRAM="0" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="PACKET_EMIT" OPTYPE="add" PRAGMA="" RTLNAME="r_V_fu_1052_p2" SOURCE="/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_int_base.h:870" URAM="0" VARIABLE="r_V"/>
+                <BindNode BINDTYPE="op" BRAM="0" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="PACKET_EMIT" OPTYPE="add" PRAGMA="" RTLNAME="ret_1_fu_1062_p2" SOURCE="/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_int_base.h:1525" URAM="0" VARIABLE="ret_1"/>
+            </BindNodes>
+        </Module>
+        <Module>
+            <Name>writePacket</Name>
+            <Loops>
+                <VITIS_LOOP_198_1/>
+            </Loops>
+            <PerformanceEstimates>
+                <SummaryOfTimingAnalysis>
+                    <TargetClockPeriod>2.50</TargetClockPeriod>
+                    <ClockUncertainty>0.68</ClockUncertainty>
+                    <EstimatedClockPeriod>5.299</EstimatedClockPeriod>
+                </SummaryOfTimingAnalysis>
+                <SummaryOfOverallLatency>
+                    <Best-caseLatency>undef</Best-caseLatency>
+                    <Average-caseLatency>undef</Average-caseLatency>
+                    <Worst-caseLatency>undef</Worst-caseLatency>
+                    <Best-caseRealTimeLatency>undef</Best-caseRealTimeLatency>
+                    <Average-caseRealTimeLatency>undef</Average-caseRealTimeLatency>
+                    <Worst-caseRealTimeLatency>undef</Worst-caseRealTimeLatency>
+                    <PipelineInitiationInterval>undef</PipelineInitiationInterval>
+                    <PipelineType>no</PipelineType>
+                </SummaryOfOverallLatency>
+                <SummaryOfLoopLatency>
+                    <VITIS_LOOP_198_1>
+                        <Name>VITIS_LOOP_198_1</Name>
+                        <TripCount>undef</TripCount>
+                        <Latency>undef</Latency>
+                        <AbsoluteTimeLatency>undef</AbsoluteTimeLatency>
+                        <IterationLatency>undef</IterationLatency>
+                        <PipelineDepth>undef</PipelineDepth>
+                        <PipelineType>no</PipelineType>
+                    </VITIS_LOOP_198_1>
+                </SummaryOfLoopLatency>
+            </PerformanceEstimates>
+            <AreaEstimates>
+                <Resources>
+                    <FF>1715</FF>
+                    <AVAIL_FF>2059200</AVAIL_FF>
+                    <UTIL_FF>~0</UTIL_FF>
+                    <LUT>12415</LUT>
+                    <AVAIL_LUT>1029600</AVAIL_LUT>
+                    <UTIL_LUT>1</UTIL_LUT>
+                    <BRAM_18K>0</BRAM_18K>
+                    <AVAIL_BRAM>4224</AVAIL_BRAM>
+                    <UTIL_BRAM>0</UTIL_BRAM>
+                    <DSP>0</DSP>
+                    <AVAIL_DSP>1320</AVAIL_DSP>
+                    <UTIL_DSP>0</UTIL_DSP>
+                    <URAM>0</URAM>
+                    <AVAIL_URAM>352</AVAIL_URAM>
+                    <UTIL_URAM>0</UTIL_URAM>
+                </Resources>
+            </AreaEstimates>
+        </Module>
+        <Module>
+            <Name>storeLast</Name>
+            <Loops>
+                <VITIS_LOOP_477_1/>
+            </Loops>
+            <PerformanceEstimates>
+                <SummaryOfTimingAnalysis>
+                    <TargetClockPeriod>2.50</TargetClockPeriod>
+                    <ClockUncertainty>0.68</ClockUncertainty>
+                    <EstimatedClockPeriod>2.180</EstimatedClockPeriod>
+                </SummaryOfTimingAnalysis>
+                <SummaryOfOverallLatency>
+                    <Best-caseLatency>undef</Best-caseLatency>
+                    <Average-caseLatency>undef</Average-caseLatency>
+                    <Worst-caseLatency>undef</Worst-caseLatency>
+                    <Best-caseRealTimeLatency>undef</Best-caseRealTimeLatency>
+                    <Average-caseRealTimeLatency>undef</Average-caseRealTimeLatency>
+                    <Worst-caseRealTimeLatency>undef</Worst-caseRealTimeLatency>
+                    <PipelineInitiationInterval>undef</PipelineInitiationInterval>
+                    <PipelineType>no</PipelineType>
+                </SummaryOfOverallLatency>
+                <SummaryOfLoopLatency>
+                    <VITIS_LOOP_477_1>
+                        <Name>VITIS_LOOP_477_1</Name>
+                        <TripCount>undef</TripCount>
+                        <Latency>undef</Latency>
+                        <AbsoluteTimeLatency>undef</AbsoluteTimeLatency>
+                        <PipelineII>1</PipelineII>
+                        <PipelineDepth>1</PipelineDepth>
+                        <PipelineType>yes</PipelineType>
+                    </VITIS_LOOP_477_1>
+                </SummaryOfLoopLatency>
+            </PerformanceEstimates>
+            <AreaEstimates>
+                <Resources>
+                    <FF>546</FF>
+                    <AVAIL_FF>2059200</AVAIL_FF>
+                    <UTIL_FF>~0</UTIL_FF>
+                    <LUT>233</LUT>
+                    <AVAIL_LUT>1029600</AVAIL_LUT>
+                    <UTIL_LUT>~0</UTIL_LUT>
+                    <BRAM_18K>0</BRAM_18K>
+                    <AVAIL_BRAM>4224</AVAIL_BRAM>
+                    <UTIL_BRAM>0</UTIL_BRAM>
+                    <DSP>0</DSP>
+                    <AVAIL_DSP>1320</AVAIL_DSP>
+                    <UTIL_DSP>0</UTIL_DSP>
+                    <URAM>0</URAM>
+                    <AVAIL_URAM>352</AVAIL_URAM>
+                    <UTIL_URAM>0</UTIL_URAM>
+                </Resources>
+            </AreaEstimates>
+            <BindNodes>
+                <BindNode BINDTYPE="op" BRAM="0" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_477_1" OPTYPE="add" PRAGMA="" RTLNAME="num_pkt_6_fu_472_p2" SOURCE="../pkt_fwd.cpp:491" URAM="0" VARIABLE="num_pkt_6"/>
+            </BindNodes>
+        </Module>
+        <Module>
+            <Name>pkt_fwd</Name>
+            <PerformanceEstimates>
+                <SummaryOfTimingAnalysis>
+                    <TargetClockPeriod>2.50</TargetClockPeriod>
+                    <ClockUncertainty>0.68</ClockUncertainty>
+                    <EstimatedClockPeriod>5.299</EstimatedClockPeriod>
+                </SummaryOfTimingAnalysis>
+                <SummaryOfOverallLatency>
+                    <Best-caseLatency>undef</Best-caseLatency>
+                    <Average-caseLatency>undef</Average-caseLatency>
+                    <Worst-caseLatency>undef</Worst-caseLatency>
+                    <Best-caseRealTimeLatency>undef</Best-caseRealTimeLatency>
+                    <Average-caseRealTimeLatency>undef</Average-caseRealTimeLatency>
+                    <Worst-caseRealTimeLatency>undef</Worst-caseRealTimeLatency>
+                    <DataflowPipelineThroughput>undef</DataflowPipelineThroughput>
+                    <PipelineInitiationInterval>undef</PipelineInitiationInterval>
+                    <PipelineType>dataflow</PipelineType>
+                </SummaryOfOverallLatency>
+            </PerformanceEstimates>
+            <AreaEstimates>
+                <Resources>
+                    <BRAM_18K>1</BRAM_18K>
+                    <AVAIL_BRAM>4224</AVAIL_BRAM>
+                    <UTIL_BRAM>~0</UTIL_BRAM>
+                    <FF>3697</FF>
+                    <AVAIL_FF>2059200</AVAIL_FF>
+                    <UTIL_FF>~0</UTIL_FF>
+                    <LUT>16166</LUT>
+                    <AVAIL_LUT>1029600</AVAIL_LUT>
+                    <UTIL_LUT>1</UTIL_LUT>
+                    <URAM>0</URAM>
+                    <AVAIL_URAM>352</AVAIL_URAM>
+                    <UTIL_URAM>0</UTIL_URAM>
+                    <DSP>0</DSP>
+                    <AVAIL_DSP>1320</AVAIL_DSP>
+                    <UTIL_DSP>0</UTIL_DSP>
+                </Resources>
+            </AreaEstimates>
+            <BindNodes>
+                <BindNode BINDTYPE="storage" BRAM="0" DISPNAME="bind_storage fifo" DSP="0" ID="" IMPL="srl" LATENCY="0" LOOP="" OPTYPE="fifo" PRAGMA="yes" RTLNAME="dup3Strm_U" SOURCE="../pkt_fwd.cpp:531" URAM="0" VARIABLE="dup3Strm"/>
+                <BindNode BINDTYPE="storage" BRAM="0" DISPNAME="bind_storage fifo" DSP="0" ID="" IMPL="srl" LATENCY="0" LOOP="" OPTYPE="fifo" PRAGMA="yes" RTLNAME="dup2Strm_U" SOURCE="../pkt_fwd.cpp:534" URAM="0" VARIABLE="dup2Strm"/>
+                <BindNode BINDTYPE="storage" BRAM="0" DISPNAME="bind_storage fifo" DSP="0" ID="" IMPL="srl" LATENCY="0" LOOP="" OPTYPE="fifo" PRAGMA="yes" RTLNAME="keepStrm_U" SOURCE="../pkt_fwd.cpp:537" URAM="0" VARIABLE="keepStrm"/>
+            </BindNodes>
+        </Module>
+    </ModuleInformation>
+    <FIFOInformation>
+        <FIFOInst>
+            <Name>dup2Strm_U</Name>
+            <ParentInst/>
+            <StaticDepth>32</StaticDepth>
+            <RuntimeDepth>mOutPtr</RuntimeDepth>
+            <InterfaceList>
+                <Interface>clk</Interface>
+                <Interface>reset</Interface>
+                <Interface>if_write</Interface>
+                <Interface>if_din</Interface>
+                <Interface>if_full_n</Interface>
+                <Interface>if_read</Interface>
+                <Interface>if_empty_n</Interface>
+            </InterfaceList>
+        </FIFOInst>
+        <FIFOInst>
+            <Name>dup3Strm_U</Name>
+            <ParentInst/>
+            <StaticDepth>32</StaticDepth>
+            <RuntimeDepth>mOutPtr</RuntimeDepth>
+            <InterfaceList>
+                <Interface>clk</Interface>
+                <Interface>reset</Interface>
+                <Interface>if_write</Interface>
+                <Interface>if_din</Interface>
+                <Interface>if_full_n</Interface>
+                <Interface>if_read</Interface>
+                <Interface>if_empty_n</Interface>
+            </InterfaceList>
+        </FIFOInst>
+        <FIFOInst>
+            <Name>keepStrm_U</Name>
+            <ParentInst/>
+            <StaticDepth>32</StaticDepth>
+            <RuntimeDepth>mOutPtr</RuntimeDepth>
+            <InterfaceList>
+                <Interface>clk</Interface>
+                <Interface>reset</Interface>
+                <Interface>if_write</Interface>
+                <Interface>if_din</Interface>
+                <Interface>if_full_n</Interface>
+                <Interface>if_read</Interface>
+                <Interface>if_empty_n</Interface>
+            </InterfaceList>
+        </FIFOInst>
+    </FIFOInformation>
+    <UserConfigCommands/>
+    <Args>
+        <Arg ArgName="table" index="0" direction="unused" srcType="unsigned short*" srcSize="16">
+            <hwRefs>
+                <hwRef type="memory" interface="s_axi_control" name="table_r" usage="data" direction="unused"/>
+            </hwRefs>
+        </Arg>
+        <Arg ArgName="udpDestPort" index="1" direction="unused" srcType="unsigned short*" srcSize="16">
+            <hwRefs>
+                <hwRef type="memory" interface="s_axi_control" name="udpDestPort" usage="data" direction="unused"/>
+            </hwRefs>
+        </Arg>
+        <Arg ArgName="latch" index="2" direction="out" srcType="unsigned int*" srcSize="32">
+            <hwRefs>
+                <hwRef type="interface" interface="s_axi_control" name="" usage="data" direction="out"/>
+                <hwRef type="interface" interface="s_axi_control" name="" usage="data" direction="out"/>
+                <hwRef type="interface" interface="s_axi_control" name="" usage="data" direction="out"/>
+                <hwRef type="interface" interface="s_axi_control" name="" usage="data" direction="out"/>
+                <hwRef type="interface" interface="s_axi_control" name="" usage="data" direction="out"/>
+                <hwRef type="interface" interface="s_axi_control" name="" usage="data" direction="out"/>
+                <hwRef type="interface" interface="s_axi_control" name="" usage="data" direction="out"/>
+                <hwRef type="interface" interface="s_axi_control" name="" usage="data" direction="out"/>
+                <hwRef type="interface" interface="s_axi_control" name="" usage="data" direction="out"/>
+                <hwRef type="interface" interface="s_axi_control" name="" usage="data" direction="out"/>
+                <hwRef type="interface" interface="s_axi_control" name="" usage="data" direction="out"/>
+                <hwRef type="interface" interface="s_axi_control" name="" usage="data" direction="out"/>
+                <hwRef type="interface" interface="s_axi_control" name="" usage="data" direction="out"/>
+                <hwRef type="interface" interface="s_axi_control" name="" usage="data" direction="out"/>
+                <hwRef type="interface" interface="s_axi_control" name="" usage="data" direction="out"/>
+                <hwRef type="interface" interface="s_axi_control" name="" usage="data" direction="out"/>
+            </hwRefs>
+        </Arg>
+        <Arg ArgName="inStrm" index="3" direction="in" srcType="stream&lt;hls::axis&lt;ap_uint&lt;512&gt;, 0, 0, 0&gt;, 0&gt;&amp;" srcSize="1024">
+            <hwRefs>
+                <hwRef type="interface" interface="inStrm" name="" usage="data" direction="in"/>
+            </hwRefs>
+        </Arg>
+        <Arg ArgName="outStrm" index="4" direction="out" srcType="stream&lt;hls::axis&lt;ap_uint&lt;512&gt;, 0, 0, 0&gt;, 0&gt;&amp;" srcSize="1024">
+            <hwRefs>
+                <hwRef type="interface" interface="outStrm" name="" usage="data" direction="out"/>
+            </hwRefs>
+        </Arg>
+    </Args>
+    <Interfaces>
+        <Interface InterfaceName="s_axi_control" type="axi4lite" busTypeName="aximm" mode="slave" dataWidth="32" addrWidth="10" portPrefix="s_axi_control_" paramPrefix="C_S_AXI_CONTROL_">
+            <ports>
+                <port>s_axi_control_ARADDR</port>
+                <port>s_axi_control_ARREADY</port>
+                <port>s_axi_control_ARVALID</port>
+                <port>s_axi_control_AWADDR</port>
+                <port>s_axi_control_AWREADY</port>
+                <port>s_axi_control_AWVALID</port>
+                <port>s_axi_control_BREADY</port>
+                <port>s_axi_control_BRESP</port>
+                <port>s_axi_control_BVALID</port>
+                <port>s_axi_control_RDATA</port>
+                <port>s_axi_control_RREADY</port>
+                <port>s_axi_control_RRESP</port>
+                <port>s_axi_control_RVALID</port>
+                <port>s_axi_control_WDATA</port>
+                <port>s_axi_control_WREADY</port>
+                <port>s_axi_control_WSTRB</port>
+                <port>s_axi_control_WVALID</port>
+            </ports>
+            <memories>
+                <memorie memorieName="udpDestPort" offset="16" range="8"/>
+                <memorie memorieName="table_r" offset="512" range="512"/>
+            </memories>
+            <registers>
+                <register offset="0x18" name="latch_0" access="R" description="Data signal of latch_0" range="32">
+                    <fields>
+                        <field offset="0" width="32" name="latch_0" access="R" description="Bit 31 to 0 of latch_0"/>
+                    </fields>
+                </register>
+                <register offset="0x1c" name="latch_0_ctrl" access="R" description="Control signal of latch_0" range="32">
+                    <fields>
+                        <field offset="0" width="1" name="latch_0_ap_vld" access="R" description="Control signal latch_0_ap_vld"/>
+                        <field offset="1" width="31" name="RESERVED" access="R" description="Reserved.  0s on read."/>
+                    </fields>
+                </register>
+                <register offset="0x28" name="latch_1" access="R" description="Data signal of latch_1" range="32">
+                    <fields>
+                        <field offset="0" width="32" name="latch_1" access="R" description="Bit 31 to 0 of latch_1"/>
+                    </fields>
+                </register>
+                <register offset="0x2c" name="latch_1_ctrl" access="R" description="Control signal of latch_1" range="32">
+                    <fields>
+                        <field offset="0" width="1" name="latch_1_ap_vld" access="R" description="Control signal latch_1_ap_vld"/>
+                        <field offset="1" width="31" name="RESERVED" access="R" description="Reserved.  0s on read."/>
+                    </fields>
+                </register>
+                <register offset="0x38" name="latch_2" access="R" description="Data signal of latch_2" range="32">
+                    <fields>
+                        <field offset="0" width="32" name="latch_2" access="R" description="Bit 31 to 0 of latch_2"/>
+                    </fields>
+                </register>
+                <register offset="0x3c" name="latch_2_ctrl" access="R" description="Control signal of latch_2" range="32">
+                    <fields>
+                        <field offset="0" width="1" name="latch_2_ap_vld" access="R" description="Control signal latch_2_ap_vld"/>
+                        <field offset="1" width="31" name="RESERVED" access="R" description="Reserved.  0s on read."/>
+                    </fields>
+                </register>
+                <register offset="0x48" name="latch_3" access="R" description="Data signal of latch_3" range="32">
+                    <fields>
+                        <field offset="0" width="32" name="latch_3" access="R" description="Bit 31 to 0 of latch_3"/>
+                    </fields>
+                </register>
+                <register offset="0x4c" name="latch_3_ctrl" access="R" description="Control signal of latch_3" range="32">
+                    <fields>
+                        <field offset="0" width="1" name="latch_3_ap_vld" access="R" description="Control signal latch_3_ap_vld"/>
+                        <field offset="1" width="31" name="RESERVED" access="R" description="Reserved.  0s on read."/>
+                    </fields>
+                </register>
+                <register offset="0x58" name="latch_4" access="R" description="Data signal of latch_4" range="32">
+                    <fields>
+                        <field offset="0" width="32" name="latch_4" access="R" description="Bit 31 to 0 of latch_4"/>
+                    </fields>
+                </register>
+                <register offset="0x5c" name="latch_4_ctrl" access="R" description="Control signal of latch_4" range="32">
+                    <fields>
+                        <field offset="0" width="1" name="latch_4_ap_vld" access="R" description="Control signal latch_4_ap_vld"/>
+                        <field offset="1" width="31" name="RESERVED" access="R" description="Reserved.  0s on read."/>
+                    </fields>
+                </register>
+                <register offset="0x68" name="latch_5" access="R" description="Data signal of latch_5" range="32">
+                    <fields>
+                        <field offset="0" width="32" name="latch_5" access="R" description="Bit 31 to 0 of latch_5"/>
+                    </fields>
+                </register>
+                <register offset="0x6c" name="latch_5_ctrl" access="R" description="Control signal of latch_5" range="32">
+                    <fields>
+                        <field offset="0" width="1" name="latch_5_ap_vld" access="R" description="Control signal latch_5_ap_vld"/>
+                        <field offset="1" width="31" name="RESERVED" access="R" description="Reserved.  0s on read."/>
+                    </fields>
+                </register>
+                <register offset="0x78" name="latch_6" access="R" description="Data signal of latch_6" range="32">
+                    <fields>
+                        <field offset="0" width="32" name="latch_6" access="R" description="Bit 31 to 0 of latch_6"/>
+                    </fields>
+                </register>
+                <register offset="0x7c" name="latch_6_ctrl" access="R" description="Control signal of latch_6" range="32">
+                    <fields>
+                        <field offset="0" width="1" name="latch_6_ap_vld" access="R" description="Control signal latch_6_ap_vld"/>
+                        <field offset="1" width="31" name="RESERVED" access="R" description="Reserved.  0s on read."/>
+                    </fields>
+                </register>
+                <register offset="0x88" name="latch_7" access="R" description="Data signal of latch_7" range="32">
+                    <fields>
+                        <field offset="0" width="32" name="latch_7" access="R" description="Bit 31 to 0 of latch_7"/>
+                    </fields>
+                </register>
+                <register offset="0x8c" name="latch_7_ctrl" access="R" description="Control signal of latch_7" range="32">
+                    <fields>
+                        <field offset="0" width="1" name="latch_7_ap_vld" access="R" description="Control signal latch_7_ap_vld"/>
+                        <field offset="1" width="31" name="RESERVED" access="R" description="Reserved.  0s on read."/>
+                    </fields>
+                </register>
+                <register offset="0x98" name="latch_8" access="R" description="Data signal of latch_8" range="32">
+                    <fields>
+                        <field offset="0" width="32" name="latch_8" access="R" description="Bit 31 to 0 of latch_8"/>
+                    </fields>
+                </register>
+                <register offset="0x9c" name="latch_8_ctrl" access="R" description="Control signal of latch_8" range="32">
+                    <fields>
+                        <field offset="0" width="1" name="latch_8_ap_vld" access="R" description="Control signal latch_8_ap_vld"/>
+                        <field offset="1" width="31" name="RESERVED" access="R" description="Reserved.  0s on read."/>
+                    </fields>
+                </register>
+                <register offset="0xa8" name="latch_9" access="R" description="Data signal of latch_9" range="32">
+                    <fields>
+                        <field offset="0" width="32" name="latch_9" access="R" description="Bit 31 to 0 of latch_9"/>
+                    </fields>
+                </register>
+                <register offset="0xac" name="latch_9_ctrl" access="R" description="Control signal of latch_9" range="32">
+                    <fields>
+                        <field offset="0" width="1" name="latch_9_ap_vld" access="R" description="Control signal latch_9_ap_vld"/>
+                        <field offset="1" width="31" name="RESERVED" access="R" description="Reserved.  0s on read."/>
+                    </fields>
+                </register>
+                <register offset="0xb8" name="latch_10" access="R" description="Data signal of latch_10" range="32">
+                    <fields>
+                        <field offset="0" width="32" name="latch_10" access="R" description="Bit 31 to 0 of latch_10"/>
+                    </fields>
+                </register>
+                <register offset="0xbc" name="latch_10_ctrl" access="R" description="Control signal of latch_10" range="32">
+                    <fields>
+                        <field offset="0" width="1" name="latch_10_ap_vld" access="R" description="Control signal latch_10_ap_vld"/>
+                        <field offset="1" width="31" name="RESERVED" access="R" description="Reserved.  0s on read."/>
+                    </fields>
+                </register>
+                <register offset="0xc8" name="latch_11" access="R" description="Data signal of latch_11" range="32">
+                    <fields>
+                        <field offset="0" width="32" name="latch_11" access="R" description="Bit 31 to 0 of latch_11"/>
+                    </fields>
+                </register>
+                <register offset="0xcc" name="latch_11_ctrl" access="R" description="Control signal of latch_11" range="32">
+                    <fields>
+                        <field offset="0" width="1" name="latch_11_ap_vld" access="R" description="Control signal latch_11_ap_vld"/>
+                        <field offset="1" width="31" name="RESERVED" access="R" description="Reserved.  0s on read."/>
+                    </fields>
+                </register>
+                <register offset="0xd8" name="latch_12" access="R" description="Data signal of latch_12" range="32">
+                    <fields>
+                        <field offset="0" width="32" name="latch_12" access="R" description="Bit 31 to 0 of latch_12"/>
+                    </fields>
+                </register>
+                <register offset="0xdc" name="latch_12_ctrl" access="R" description="Control signal of latch_12" range="32">
+                    <fields>
+                        <field offset="0" width="1" name="latch_12_ap_vld" access="R" description="Control signal latch_12_ap_vld"/>
+                        <field offset="1" width="31" name="RESERVED" access="R" description="Reserved.  0s on read."/>
+                    </fields>
+                </register>
+                <register offset="0xe8" name="latch_13" access="R" description="Data signal of latch_13" range="32">
+                    <fields>
+                        <field offset="0" width="32" name="latch_13" access="R" description="Bit 31 to 0 of latch_13"/>
+                    </fields>
+                </register>
+                <register offset="0xec" name="latch_13_ctrl" access="R" description="Control signal of latch_13" range="32">
+                    <fields>
+                        <field offset="0" width="1" name="latch_13_ap_vld" access="R" description="Control signal latch_13_ap_vld"/>
+                        <field offset="1" width="31" name="RESERVED" access="R" description="Reserved.  0s on read."/>
+                    </fields>
+                </register>
+                <register offset="0xf8" name="latch_14" access="R" description="Data signal of latch_14" range="32">
+                    <fields>
+                        <field offset="0" width="32" name="latch_14" access="R" description="Bit 31 to 0 of latch_14"/>
+                    </fields>
+                </register>
+                <register offset="0xfc" name="latch_14_ctrl" access="R" description="Control signal of latch_14" range="32">
+                    <fields>
+                        <field offset="0" width="1" name="latch_14_ap_vld" access="R" description="Control signal latch_14_ap_vld"/>
+                        <field offset="1" width="31" name="RESERVED" access="R" description="Reserved.  0s on read."/>
+                    </fields>
+                </register>
+                <register offset="0x108" name="latch_15" access="R" description="Data signal of latch_15" range="32">
+                    <fields>
+                        <field offset="0" width="32" name="latch_15" access="R" description="Bit 31 to 0 of latch_15"/>
+                    </fields>
+                </register>
+                <register offset="0x10c" name="latch_15_ctrl" access="R" description="Control signal of latch_15" range="32">
+                    <fields>
+                        <field offset="0" width="1" name="latch_15_ap_vld" access="R" description="Control signal latch_15_ap_vld"/>
+                        <field offset="1" width="31" name="RESERVED" access="R" description="Reserved.  0s on read."/>
+                    </fields>
+                </register>
+            </registers>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="s_axilite" register_option="0" offset="512" argName="table"/>
+                <constraint constraint_type="pragma interface" mode="s_axilite" register_option="0" offset="16" argName="udpDestPort"/>
+                <constraint constraint_type="pragma interface" mode="s_axilite" register_option="0" offset="24" argName="latch"/>
+                <constraint constraint_type="pragma interface" mode="s_axilite" register_option="0" offset="40" argName="latch"/>
+                <constraint constraint_type="pragma interface" mode="s_axilite" register_option="0" offset="56" argName="latch"/>
+                <constraint constraint_type="pragma interface" mode="s_axilite" register_option="0" offset="72" argName="latch"/>
+                <constraint constraint_type="pragma interface" mode="s_axilite" register_option="0" offset="88" argName="latch"/>
+                <constraint constraint_type="pragma interface" mode="s_axilite" register_option="0" offset="104" argName="latch"/>
+                <constraint constraint_type="pragma interface" mode="s_axilite" register_option="0" offset="120" argName="latch"/>
+                <constraint constraint_type="pragma interface" mode="s_axilite" register_option="0" offset="136" argName="latch"/>
+                <constraint constraint_type="pragma interface" mode="s_axilite" register_option="0" offset="152" argName="latch"/>
+                <constraint constraint_type="pragma interface" mode="s_axilite" register_option="0" offset="168" argName="latch"/>
+                <constraint constraint_type="pragma interface" mode="s_axilite" register_option="0" offset="184" argName="latch"/>
+                <constraint constraint_type="pragma interface" mode="s_axilite" register_option="0" offset="200" argName="latch"/>
+                <constraint constraint_type="pragma interface" mode="s_axilite" register_option="0" offset="216" argName="latch"/>
+                <constraint constraint_type="pragma interface" mode="s_axilite" register_option="0" offset="232" argName="latch"/>
+                <constraint constraint_type="pragma interface" mode="s_axilite" register_option="0" offset="248" argName="latch"/>
+                <constraint constraint_type="pragma interface" mode="s_axilite" register_option="0" offset="264" argName="latch"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="ap_clk" type="clock" busTypeName="clock" mode="slave">
+            <busParams>
+                <busParam busParamName="ASSOCIATED_BUSIF">s_axi_control:inStrm:outStrm</busParam>
+                <busParam busParamName="ASSOCIATED_RESET">ap_rst_n</busParam>
+            </busParams>
+            <portMaps>
+                <portMap portMapName="ap_clk">CLK</portMap>
+            </portMaps>
+            <ports>
+                <port>ap_clk</port>
+            </ports>
+        </Interface>
+        <Interface InterfaceName="ap_rst_n" type="reset" busTypeName="reset" mode="slave">
+            <busParams>
+                <busParam busParamName="POLARITY">ACTIVE_LOW</busParam>
+            </busParams>
+            <portMaps>
+                <portMap portMapName="ap_rst_n">RST</portMap>
+            </portMaps>
+            <ports>
+                <port>ap_rst_n</port>
+            </ports>
+        </Interface>
+        <Interface InterfaceName="ap_ctrl" type="ap_ctrl" busTypeName="acc_handshake" mode="slave">
+            <portMaps>
+                <portMap portMapName="ap_start">start</portMap>
+                <portMap portMapName="ap_done">done</portMap>
+                <portMap portMapName="ap_ready">ready</portMap>
+                <portMap portMapName="ap_idle">idle</portMap>
+            </portMaps>
+            <ports>
+                <port>ap_done</port>
+                <port>ap_idle</port>
+                <port>ap_ready</port>
+                <port>ap_start</port>
+            </ports>
+        </Interface>
+        <Interface InterfaceName="inStrm" type="axi4stream" busTypeName="axis" mode="slave" dataWidth="512" portPrefix="inStrm_">
+            <ports>
+                <port>inStrm_TDATA</port>
+                <port>inStrm_TKEEP</port>
+                <port>inStrm_TLAST</port>
+                <port>inStrm_TREADY</port>
+                <port>inStrm_TSTRB</port>
+                <port>inStrm_TVALID</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="axis" register_option="0" register_mode="both" argName="inStrm"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="outStrm" type="axi4stream" busTypeName="axis" mode="master" dataWidth="512" portPrefix="outStrm_">
+            <ports>
+                <port>outStrm_TDATA</port>
+                <port>outStrm_TKEEP</port>
+                <port>outStrm_TLAST</port>
+                <port>outStrm_TREADY</port>
+                <port>outStrm_TSTRB</port>
+                <port>outStrm_TVALID</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="axis" register_option="0" register_mode="both" argName="outStrm"/>
+            </constraints>
+        </Interface>
+    </Interfaces>
+    <ReportHWInterface>
+        <section name="HW Interfaces" level="0">
+            <item name="S_AXILITE">
+                <table isCollapsed="0">
+                    <keys size="5">Interface, Data Width, Address Width, Offset, Register</keys>
+                    <column name="s_axi_control">32, 10, 512, 0</column>
+                </table>
+            </item>
+            <item name="AXIS">
+                <table isCollapsed="0">
+                    <keys size="8">Interface, Register Mode, TDATA, TKEEP, TLAST, TREADY, TSTRB, TVALID</keys>
+                    <column name="inStrm">both, 512, 64, 1, 1, 64, 1</column>
+                    <column name="outStrm">both, 512, 64, 1, 1, 64, 1</column>
+                </table>
+            </item>
+            <item name="TOP LEVEL CONTROL">
+                <table isCollapsed="0">
+                    <keys size="3">Interface, Type, Ports</keys>
+                    <column name="ap_clk">clock, ap_clk</column>
+                    <column name="ap_rst_n">reset, ap_rst_n</column>
+                    <column name="ap_ctrl">ap_ctrl_hs, ap_done ap_idle ap_ready ap_start</column>
+                </table>
+            </item>
+        </section>
+    </ReportHWInterface>
+    <ReportSWInterface>
+        <section name="SW I/O Information" level="0">
+            <item name="Top Function Arguments">
+                <table isCollapsed="1">
+                    <keys size="3">Argument, Direction, Datatype</keys>
+                    <column name="table">unused, unsigned short*</column>
+                    <column name="udpDestPort">unused, unsigned short*</column>
+                    <column name="latch">out, unsigned int*</column>
+                    <column name="inStrm">in, stream&lt;hls::axis&lt;ap_uint&lt;512&gt; 0 0 0&gt; 0&gt;&amp;</column>
+                    <column name="outStrm">out, stream&lt;hls::axis&lt;ap_uint&lt;512&gt; 0 0 0&gt; 0&gt;&amp;</column>
+                </table>
+            </item>
+            <item name="SW-to-HW Mapping">
+                <table isCollapsed="1">
+                    <keys size="4">Argument, HW Name, HW Type, HW Info</keys>
+                    <column name="table">s_axi_control table_r, memory, offset=512 range=512</column>
+                    <column name="udpDestPort">s_axi_control udpDestPort, memory, offset=16 range=8</column>
+                    <column name="latch">s_axi_control, interface, </column>
+                    <column name="latch">s_axi_control, interface, </column>
+                    <column name="latch">s_axi_control, interface, </column>
+                    <column name="latch">s_axi_control, interface, </column>
+                    <column name="latch">s_axi_control, interface, </column>
+                    <column name="latch">s_axi_control, interface, </column>
+                    <column name="latch">s_axi_control, interface, </column>
+                    <column name="latch">s_axi_control, interface, </column>
+                    <column name="latch">s_axi_control, interface, </column>
+                    <column name="latch">s_axi_control, interface, </column>
+                    <column name="latch">s_axi_control, interface, </column>
+                    <column name="latch">s_axi_control, interface, </column>
+                    <column name="latch">s_axi_control, interface, </column>
+                    <column name="latch">s_axi_control, interface, </column>
+                    <column name="latch">s_axi_control, interface, </column>
+                    <column name="latch">s_axi_control, interface, </column>
+                    <column name="inStrm">inStrm, interface, </column>
+                    <column name="outStrm">outStrm, interface, </column>
+                </table>
+            </item>
+        </section>
+    </ReportSWInterface>
+    <ReportBurst>
+        <section name="M_AXI Burst Information" level="0"/>
+    </ReportBurst>
+</profile>
+

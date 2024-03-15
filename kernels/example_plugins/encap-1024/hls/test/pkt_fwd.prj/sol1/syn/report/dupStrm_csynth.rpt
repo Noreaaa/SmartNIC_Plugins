@@ -1,0 +1,171 @@
+
+
+================================================================
+== Vitis HLS Report for 'dupStrm'
+================================================================
+* Date:           Thu Mar 14 17:25:47 2024
+
+* Version:        2021.1 (Build 3247384 on Thu Jun 10 19:36:07 MDT 2021)
+* Project:        pkt_fwd.prj
+* Solution:       sol1 (Vivado IP Flow Target)
+* Product family: virtexuplus
+* Target device:  xcu280-fsvh2892-2L-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  2.50 ns|  1.267 ns|     0.68 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-----------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                 |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |    Loop Name    |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +-----------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- LOOP_DUP_STRM  |        ?|        ?|         2|          1|          1|     ?|       yes|
+        +-----------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++---------------------+---------+------+---------+---------+-----+
+|         Name        | BRAM_18K|  DSP |    FF   |   LUT   | URAM|
++---------------------+---------+------+---------+---------+-----+
+|DSP                  |        -|     -|        -|        -|    -|
+|Expression           |        -|     -|        0|       66|    -|
+|FIFO                 |        -|     -|        -|        -|    -|
+|Instance             |        -|     -|        -|        -|    -|
+|Memory               |        -|     -|        -|        -|    -|
+|Multiplexer          |        -|     -|        -|       72|    -|
+|Register             |        -|     -|      614|        -|    -|
++---------------------+---------+------+---------+---------+-----+
+|Total                |        0|     0|      614|      138|    0|
++---------------------+---------+------+---------+---------+-----+
+|Available SLR        |     1344|  3008|   869120|   434560|  320|
++---------------------+---------+------+---------+---------+-----+
+|Utilization SLR (%)  |        0|     0|       ~0|       ~0|    0|
++---------------------+---------+------+---------+---------+-----+
+|Available            |     4032|  9024|  2607360|  1303680|  960|
++---------------------+---------+------+---------+---------+-----+
+|Utilization (%)      |        0|     0|       ~0|       ~0|    0|
++---------------------+---------+------+---------+---------+-----+
+
++ Detail: 
+    * Instance: 
+    N/A
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +----------------------------------+----------+----+---+----+------------+------------+
+    |           Variable Name          | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +----------------------------------+----------+----+---+----+------------+------------+
+    |num_pkt_8_fu_139_p2               |         +|   0|  0|  39|          32|          32|
+    |ap_condition_125                  |       and|   0|  0|   2|           1|           1|
+    |empty_nbread_fu_62_p5_0           |       and|   0|  0|   2|           1|           0|
+    |icmp_ln87_fu_113_p2               |      icmp|   0|  0|  17|          26|           1|
+    |ap_block_pp0_stage0_01001         |        or|   0|  0|   2|           1|           1|
+    |ap_block_state2_pp0_stage0_iter1  |        or|   0|  0|   2|           1|           1|
+    |ap_enable_pp0                     |       xor|   0|  0|   2|           1|           2|
+    +----------------------------------+----------+----+---+----+------------+------------+
+    |Total                             |          |   0|  0|  66|          63|          38|
+    +----------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +----------------------------+----+-----------+-----+-----------+
+    |            Name            | LUT| Input Size| Bits| Total Bits|
+    +----------------------------+----+-----------+-----+-----------+
+    |ap_done_int                 |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter1     |   9|          2|    1|          2|
+    |ap_sig_allocacmp_num_pkt_7  |   9|          2|   32|         64|
+    |dup2Strm4_blk_n             |   9|          2|    1|          2|
+    |dup3Strm3_blk_n             |   9|          2|    1|          2|
+    |keepStrm5_blk_n             |   9|          2|    1|          2|
+    |num_pkt_fu_58               |   9|          2|   32|         64|
+    |real_start                  |   9|          2|    1|          2|
+    +----------------------------+----+-----------+-----+-----------+
+    |Total                       |  72|         16|   70|        140|
+    +----------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-------------------------+-----+----+-----+-----------+
+    |           Name          |  FF | LUT| Bits| Const Bits|
+    +-------------------------+-----+----+-----+-----------+
+    |ap_CS_fsm                |    1|   0|    1|          0|
+    |ap_done_reg              |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1  |    1|   0|    1|          0|
+    |num_pkt_fu_58            |   32|   0|   32|          0|
+    |p_vld_reg_168            |    1|   0|    1|          0|
+    |start_once_reg           |    1|   0|    1|          0|
+    |tmp_14_reg_172           |  512|   0|  512|          0|
+    |tmp_15_reg_177           |   64|   0|   64|          0|
+    |tmp_16_reg_182           |    1|   0|    1|          0|
+    +-------------------------+-----+----+-----+-----------+
+    |Total                    |  614|   0|  614|          0|
+    +-------------------------+-----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++------------------+-----+-----+------------+-----------------+--------------+
+|     RTL Ports    | Dir | Bits|  Protocol  |  Source Object  |    C Type    |
++------------------+-----+-----+------------+-----------------+--------------+
+|ap_clk            |   in|    1|  ap_ctrl_hs|          dupStrm|  return value|
+|ap_rst            |   in|    1|  ap_ctrl_hs|          dupStrm|  return value|
+|ap_start          |   in|    1|  ap_ctrl_hs|          dupStrm|  return value|
+|start_full_n      |   in|    1|  ap_ctrl_hs|          dupStrm|  return value|
+|ap_done           |  out|    1|  ap_ctrl_hs|          dupStrm|  return value|
+|ap_continue       |   in|    1|  ap_ctrl_hs|          dupStrm|  return value|
+|ap_idle           |  out|    1|  ap_ctrl_hs|          dupStrm|  return value|
+|ap_ready          |  out|    1|  ap_ctrl_hs|          dupStrm|  return value|
+|start_out         |  out|    1|  ap_ctrl_hs|          dupStrm|  return value|
+|start_write       |  out|    1|  ap_ctrl_hs|          dupStrm|  return value|
+|dup2Strm4_din     |  out|  513|     ap_fifo|        dup2Strm4|       pointer|
+|dup2Strm4_full_n  |   in|    1|     ap_fifo|        dup2Strm4|       pointer|
+|dup2Strm4_write   |  out|    1|     ap_fifo|        dup2Strm4|       pointer|
+|dup3Strm3_din     |  out|  513|     ap_fifo|        dup3Strm3|       pointer|
+|dup3Strm3_full_n  |   in|    1|     ap_fifo|        dup3Strm3|       pointer|
+|dup3Strm3_write   |  out|    1|     ap_fifo|        dup3Strm3|       pointer|
+|keepStrm5_din     |  out|   64|     ap_fifo|        keepStrm5|       pointer|
+|keepStrm5_full_n  |   in|    1|     ap_fifo|        keepStrm5|       pointer|
+|keepStrm5_write   |  out|    1|     ap_fifo|        keepStrm5|       pointer|
+|inStrm_TDATA      |   in|  512|        axis|  inStrm_V_data_V|       pointer|
+|inStrm_TVALID     |   in|    1|        axis|  inStrm_V_last_V|       pointer|
+|inStrm_TREADY     |  out|    1|        axis|  inStrm_V_last_V|       pointer|
+|inStrm_TLAST      |   in|    1|        axis|  inStrm_V_last_V|       pointer|
+|inStrm_TKEEP      |   in|   64|        axis|  inStrm_V_keep_V|       pointer|
+|inStrm_TSTRB      |   in|   64|        axis|  inStrm_V_strb_V|       pointer|
++------------------+-----+-----+------------+-----------------+--------------+
+

@@ -1,0 +1,106 @@
+
+
+================================================================
+== Synthesis Summary Report of 'pkt_fwd'
+================================================================
++ General Information: 
+    * Date:           Mon Apr 17 19:20:47 2023
+    * Version:        2021.1 (Build 3247384 on Thu Jun 10 19:36:07 MDT 2021)
+    * Project:        pkt_fwd.prj
+    * Solution:       sol1 (Vivado IP Flow Target)
+    * Product family: virtexuplus
+    * Target device:  xcvu23p-vsva1365-2LV-e
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +------------------------------------------------+--------+-------+---------+--------+----------+---------+------+----------+---------+----+------------+------------+-----+
+    |                     Modules                    |  Issue |       | Latency | Latency| Iteration|         | Trip |          |         |    |            |            |     |
+    |                     & Loops                    |  Type  | Slack | (cycles)|  (ns)  |  Latency | Interval| Count| Pipelined|  BRAM   | DSP|     FF     |     LUT    | URAM|
+    +------------------------------------------------+--------+-------+---------+--------+----------+---------+------+----------+---------+----+------------+------------+-----+
+    |+ pkt_fwd*                                      |  Timing|  -3.47|        -|       -|         -|        -|     -|  dataflow|  1 (~0%)|   -|  3697 (~0%)|  16166 (1%)|    -|
+    | + grp_dupStrm_fu_160                           |       -|   0.56|        -|       -|         -|        -|     -|        no|        -|   -|   614 (~0%)|   138 (~0%)|    -|
+    |  o LOOP_DUP_STRM                               |       -|   1.82|        -|       -|         2|        1|     -|       yes|        -|   -|           -|           -|    -|
+    | + grp_writePacket_fu_175                       |  Timing|  -3.47|        -|       -|         -|        -|     -|        no|        -|   -|  1715 (~0%)|  12415 (1%)|    -|
+    |  + grp_writePacket_Pipeline_PACKET_EMIT_fu_76  |  Timing|  -3.47|        -|       -|         -|        -|     -|        no|        -|   -|  1643 (~0%)|  12327 (1%)|    -|
+    |   o PACKET_EMIT                                |       -|   1.82|        -|       -|         2|        1|     -|       yes|        -|   -|           -|           -|    -|
+    |  o VITIS_LOOP_198_1                            |       -|   1.82|        -|       -|         -|        -|     -|        no|        -|   -|           -|           -|    -|
+    | + grp_storeLast_fu_189                         |  Timing|  -0.35|        -|       -|         -|        -|     -|        no|        -|   -|   546 (~0%)|   233 (~0%)|    -|
+    |  o VITIS_LOOP_477_1                            |       -|   1.82|        -|       -|         1|        1|     -|       yes|        -|   -|           -|           -|    -|
+    +------------------------------------------------+--------+-------+---------+--------+----------+---------+------+----------+---------+----+------------+------------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* S_AXILITE
++---------------+------------+---------------+--------+----------+
+| Interface     | Data Width | Address Width | Offset | Register |
++---------------+------------+---------------+--------+----------+
+| s_axi_control | 32         | 10            | 512    | 0        |
++---------------+------------+---------------+--------+----------+
+
+* AXIS
++-----------+---------------+-------+-------+-------+--------+-------+--------+
+| Interface | Register Mode | TDATA | TKEEP | TLAST | TREADY | TSTRB | TVALID |
++-----------+---------------+-------+-------+-------+--------+-------+--------+
+| inStrm    | both          | 512   | 64    | 1     | 1      | 64    | 1      |
+| outStrm   | both          | 512   | 64    | 1     | 1      | 64    | 1      |
++-----------+---------------+-------+-------+-------+--------+-------+--------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------------------------------+
+| Interface | Type       | Ports                             |
++-----------+------------+-----------------------------------+
+| ap_clk    | clock      | ap_clk                            |
+| ap_rst_n  | reset      | ap_rst_n                          |
+| ap_ctrl   | ap_ctrl_hs | ap_done ap_idle ap_ready ap_start |
++-----------+------------+-----------------------------------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++-------------+-----------+----------------------------------------------+
+| Argument    | Direction | Datatype                                     |
++-------------+-----------+----------------------------------------------+
+| table       | unused    | unsigned short*                              |
+| udpDestPort | unused    | unsigned short*                              |
+| latch       | out       | unsigned int*                                |
+| inStrm      | in        | stream<hls::axis<ap_uint<512>, 0, 0, 0>, 0>& |
+| outStrm     | out       | stream<hls::axis<ap_uint<512>, 0, 0, 0>, 0>& |
++-------------+-----------+----------------------------------------------+
+
+* SW-to-HW Mapping
++-------------+---------------------------+-----------+-----------------------+
+| Argument    | HW Name                   | HW Type   | HW Info               |
++-------------+---------------------------+-----------+-----------------------+
+| table       | s_axi_control table_r     | memory    | offset=512, range=512 |
+| udpDestPort | s_axi_control udpDestPort | memory    | offset=16, range=8    |
+| latch       | s_axi_control             | interface |                       |
+| latch       | s_axi_control             | interface |                       |
+| latch       | s_axi_control             | interface |                       |
+| latch       | s_axi_control             | interface |                       |
+| latch       | s_axi_control             | interface |                       |
+| latch       | s_axi_control             | interface |                       |
+| latch       | s_axi_control             | interface |                       |
+| latch       | s_axi_control             | interface |                       |
+| latch       | s_axi_control             | interface |                       |
+| latch       | s_axi_control             | interface |                       |
+| latch       | s_axi_control             | interface |                       |
+| latch       | s_axi_control             | interface |                       |
+| latch       | s_axi_control             | interface |                       |
+| latch       | s_axi_control             | interface |                       |
+| latch       | s_axi_control             | interface |                       |
+| latch       | s_axi_control             | interface |                       |
+| inStrm      | inStrm                    | interface |                       |
+| outStrm     | outStrm                   | interface |                       |
++-------------+---------------------------+-----------+-----------------------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+
