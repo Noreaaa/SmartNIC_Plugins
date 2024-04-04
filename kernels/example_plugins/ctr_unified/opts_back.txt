@@ -1,0 +1,11 @@
+[connectivity]
+nk=ctr_send:1:ctr_send
+nk=ctr_rec:1:ctr_rec
+
+sc=vnt2p_kernel0:ctr_send.inStrm_send
+sc=ctr_send.outStrm_send:p2mae_kernel0
+sc=mae2p_kernel0:ctr_rec.inStrm_rec
+sc=ctr_rec.outStrm_rec:p2vnr_kernel0
+
+[advanced]
+param=compiler.worstNegativeSlack=-0.200
