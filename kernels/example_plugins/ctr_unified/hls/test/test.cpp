@@ -12,7 +12,7 @@
 
 #include "general_def.hpp"
 
-extern "C" void kernel_wrapper(uint16_t table[256],
+extern "C" void ctr_unified_send(uint16_t table[256],
                         uint16_t udpDestPort[4],
                         uint32_t latch[16],
                         hls::stream<ap_axiu<AXIS_DATA_WIDTH, 0, 0, 0> >& t_instream,
@@ -292,7 +292,7 @@ int main(int argc, const char* argv[]) {
     uint16_t dest_ip_port[4] = {DEFAULT_DEST_IP_PORT};
     uint32_t* latch = (uint32_t*)malloc(16 * sizeof(uint32_t));
 
-    kernel_wrapper(table, dest_ip_port, latch, in_strm, out_strm, d1_strm, d2_strm);
+    ctr_unified_send(table, dest_ip_port, latch, in_strm, out_strm, d1_strm, d2_strm);
 
     std::cout << "-------------------- output --------------------" << std::endl;
     int nerror = 0;

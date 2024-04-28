@@ -1,0 +1,1 @@
+set ::AESL_AUTOSIM::gTopFileName /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/./sim/autowrap/testbench/main.cpp_pre.cpp.tb.cpp

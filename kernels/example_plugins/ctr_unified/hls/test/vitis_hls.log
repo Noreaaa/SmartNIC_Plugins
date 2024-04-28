@@ -7,24 +7,23 @@
 source /tools/Xilinx/Vitis_HLS/2021.1/scripts/vitis_hls/hls.tcl -notrace
 INFO: Applying HLS Y2K22 patch v1.2 for IP revision
 INFO: [HLS 200-10] Running '/tools/Xilinx/Vitis_HLS/2021.1/bin/unwrapped/lnx64.o/vitis_hls'
-INFO: [HLS 200-10] For user 'billdai2' on host 'escad-smartnic-000' (Linux_x86_64 version 5.4.0-137-generic) on Fri Mar 03 05:58:52 UTC 2023
-INFO: [HLS 200-10] On os Ubuntu 20.04.5 LTS
-INFO: [HLS 200-10] In directory '/home/billdai2/kernels/example_plugins/ctr_unified/hls/test'
+INFO: [HLS 200-10] For user 'mlanz2' on host 'escad-smartnic-000' (Linux_x86_64 version 5.15.0-102-generic) on Tue Apr 16 14:37:19 CDT 2024
+INFO: [HLS 200-10] On os Ubuntu 20.04.6 LTS
+INFO: [HLS 200-10] In directory '/home/mlanz2/aes_hls/kernels/example_plugins/ctr_unified/hls/test'
 Sourcing Tcl script 'run_hls.tcl'
 INFO: [HLS 200-1510] Running: open_project -reset pkt_fwd.prj 
-INFO: [HLS 200-10] Opening and resetting project '/home/billdai2/kernels/example_plugins/ctr_unified/hls/test/pkt_fwd.prj'.
-WARNING: [HLS 200-40] No /home/billdai2/kernels/example_plugins/ctr_unified/hls/test/pkt_fwd.prj/sol1/sol1.aps file found.
-INFO: [HLS 200-1510] Running: add_files ../kernel_wrapper.cpp -cflags -I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5 
-INFO: [HLS 200-10] Adding design file '../kernel_wrapper.cpp' to the project
+INFO: [HLS 200-10] Creating and opening project '/home/mlanz2/aes_hls/kernels/example_plugins/ctr_unified/hls/test/pkt_fwd.prj'.
+INFO: [HLS 200-1510] Running: add_files ../ctr_unified_send.cpp -cflags -I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5 
+INFO: [HLS 200-10] Adding design file '../ctr_unified_send.cpp' to the project
 INFO: [HLS 200-1510] Running: add_files -tb test.cpp test_nop.bin test_drop.bin -cflags -I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1 
 INFO: [HLS 200-10] Adding test bench file 'test.cpp' to the project
 INFO: [HLS 200-10] Adding test bench file 'test_nop.bin' to the project
 INFO: [HLS 200-10] Adding test bench file 'test_drop.bin' to the project
-INFO: [HLS 200-1510] Running: set_top kernel_wrapper 
+INFO: [HLS 200-1510] Running: set_top ctr_unified_send 
 INFO: [HLS 200-1510] Running: open_solution -reset sol1 
-INFO: [HLS 200-10] Creating and opening solution '/home/billdai2/kernels/example_plugins/ctr_unified/hls/test/pkt_fwd.prj/sol1'.
+INFO: [HLS 200-10] Creating and opening solution '/home/mlanz2/aes_hls/kernels/example_plugins/ctr_unified/hls/test/pkt_fwd.prj/sol1'.
 INFO: [HLS 200-10] Cleaning up the solution database.
-WARNING: [HLS 200-40] No /home/billdai2/kernels/example_plugins/ctr_unified/hls/test/pkt_fwd.prj/sol1/sol1.aps file found.
+WARNING: [HLS 200-40] No /home/mlanz2/aes_hls/kernels/example_plugins/ctr_unified/hls/test/pkt_fwd.prj/sol1/sol1.aps file found.
 INFO: [HLS 200-1505] Using default flow_target 'vivado'
 Resolution: For help on HLS 200-1505 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-1505.html
 INFO: [HLS 200-1510] Running: set_part xcvu23p-vsva1365-2LV-e 
@@ -35,7 +34,7 @@ INFO: [HLS 200-1510] Running: csim_design
 INFO: [SIM 211-2] *************** CSIM start ***************
 INFO: [SIM 211-4] CSIM will launch GCC as the compiler.
    Compiling ../../../../test.cpp in debug mode
-   Compiling ../../../../../kernel_wrapper.cpp in debug mode
+   Compiling ../../../../../ctr_unified_send.cpp in debug mode
    Generating csim.exe
 OFFSET_PACKET_META    = 0
 OFFSET_META_CH_LEN    = 24
@@ -146,5 +145,5 @@ correct checksum
 INFO: tests pass!
 INFO: [SIM 211-1] CSim done with 0 errors.
 INFO: [SIM 211-3] *************** CSIM finish ***************
-INFO: [HLS 200-111] Finished Command csim_design CPU user time: 4.82 seconds. CPU system time: 0.61 seconds. Elapsed time: 4.58 seconds; current allocated memory: 250.319 MB.
-INFO: [Common 17-206] Exiting vitis_hls at Fri Mar  3 05:58:57 2023...
+INFO: [HLS 200-111] Finished Command csim_design CPU user time: 4.74 seconds. CPU system time: 0.46 seconds. Elapsed time: 4.61 seconds; current allocated memory: 250.340 MB.
+INFO: [Common 17-206] Exiting vitis_hls at Tue Apr 16 14:37:45 2024...

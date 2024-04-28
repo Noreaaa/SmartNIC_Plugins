@@ -3,7 +3,7 @@
 
 set WORKDIR [file dirname [file normalize [info script]]]
 cd $WORKDIR
-set KERNEL "kernel_wrapper"
+set KERNEL "ctr_unified_send"
 
 source settings.tcl
 
@@ -15,7 +15,7 @@ set XPART xcvu23p-vsva1365-2LV-e
 open_project -reset $PROJ
 
 # for testing Csim & Cosim
-add_files "../kernel_wrapper.cpp" -cflags "-I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5"
+add_files "../ctr_unified_send.cpp" -cflags "-I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5"
 add_files -tb "test.cpp test_nop.bin test_drop.bin" -cflags "-I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1"
 
 set_top $KERNEL
