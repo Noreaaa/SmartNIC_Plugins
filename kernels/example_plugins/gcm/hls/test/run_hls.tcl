@@ -17,8 +17,8 @@ open_project -reset $PROJ
 
 # for testing Csim & Cosim
 add_files "../wrapper.cpp" -cflags "-I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5"
-add_files -tb "../main.cpp" -cflags "-I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5"
-# add_files -tb "test.cpp test_nop.bin test_drop.bin" -cflags "-I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1"
+# add_files -tb "../main.cpp" -cflags "-I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5"
+add_files -tb "test.cpp test_nop.bin test_drop.bin" -cflags "-I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1"
 
 set_top $KERNEL
 

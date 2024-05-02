@@ -1,5 +1,4 @@
-obj/main.o: ../../../../../main.cpp \
- /tools/Xilinx/Vitis_HLS/2021.1/include/gmp.h \
+obj/test.o: ../../../../test.cpp \
  /tools/Xilinx/Vitis_HLS/2021.1/include/ap_int.h \
  /tools/Xilinx/Vitis_HLS/2021.1/include/ap_common.h \
  /tools/Xilinx/Vitis_HLS/2021.1/include/ap_decl.h \
@@ -8,6 +7,7 @@ obj/main.o: ../../../../../main.cpp \
  /tools/Xilinx/Vitis_HLS/2021.1/include/hls_half_fpo.h \
  /tools/Xilinx/Vitis_HLS/2021.1/include/hls_fpo.h \
  /tools/Xilinx/Vitis_HLS/2021.1/include/floating_point_v7_0_bitacc_cmodel.h \
+ /tools/Xilinx/Vitis_HLS/2021.1/include/gmp.h \
  /tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h \
  /tools/Xilinx/Vitis_HLS/2021.1/include/gmp.h \
  /tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h \
@@ -24,4 +24,4 @@ obj/main.o: ../../../../../main.cpp \
  /tools/Xilinx/Vitis_HLS/2021.1/include/ap_int.h \
  /tools/Xilinx/Vitis_HLS/2021.1/include/hls_stream.h \
  /tools/Xilinx/Vitis_HLS/2021.1/include/hls_stream_thread_unsafe.h \
- ../../../../../general_def.hpp
+ ../../../../.././general_def.hpp

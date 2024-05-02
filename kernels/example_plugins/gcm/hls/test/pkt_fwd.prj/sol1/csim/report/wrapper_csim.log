@@ -1,8 +1,13 @@
 INFO: [SIM 2] *************** CSIM start ***************
 INFO: [SIM 4] CSIM will launch GCC as the compiler.
-   Compiling ../../../../../main.cpp in debug mode
+   Compiling ../../../../test.cpp in debug mode
    Compiling ../../../../../wrapper.cpp in debug mode
    Generating csim.exe
- ae 60 84 6d d3 79 58 32 f0 af 89 63 87 b9 29 6eWARNING: Hls::stream 'out_strm' contains leftover data, which may result in RTL simulation hanging.
+Vi_1: 0xEE283A3FC75575E33EFD4887
+j_0: 0xEE283A3FC75575E33EFD488700000001
+CT: 0x79CB6883AAECC8D277C5973B10C220E0
+correct CT: 2ccda4a5415cb91e135c2a0f78c9b2fd
+Tag: e020c2103b97c577d2c8ecaa8368cb79
+correct Tag: b36d1df9b9d5e596f83e8b7f52971cb3
 INFO: [SIM 1] CSim done with 0 errors.
 INFO: [SIM 3] *************** CSIM finish ***************

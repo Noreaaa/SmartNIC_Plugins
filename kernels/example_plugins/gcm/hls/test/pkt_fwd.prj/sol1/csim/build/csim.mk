@@ -18,7 +18,7 @@ __SIM_DDS__ = 1
 
 ObjDir = obj
 
-HLS_SOURCES = ../../../../../main.cpp ../../../../../wrapper.cpp
+HLS_SOURCES = ../../../../test.cpp ../../../../../wrapper.cpp
 
 override TARGET := csim.exe
 
@@ -72,11 +72,11 @@ all: $(TARGET)
 
 
 
-$(ObjDir)/main.o: ../../../../../main.cpp $(ObjDir)/.dir
-	$(Echo) "   Compiling ../../../../../main.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
-	$(Verb)  $(CC) ${CCFLAG} -c -MMD -I../../../../../. -I../../../../../include/hw/. -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5 -Wno-unknown-pragmas -Wno-unknown-pragmas  $(IFLAG) $(DFLAG) $< -o $@ ; \
+$(ObjDir)/test.o: ../../../../test.cpp $(ObjDir)/.dir
+	$(Echo) "   Compiling ../../../../test.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+	$(Verb)  $(CC) ${CCFLAG} -c -MMD -I../../../../../. -I../../../../../include/hw/. -D__SMARTNIC_PKT_FWD_DEBUG__=1 -Wno-unknown-pragmas -Wno-unknown-pragmas  $(IFLAG) $(DFLAG) $< -o $@ ; \
 
--include $(ObjDir)/main.d
+-include $(ObjDir)/test.d
 
 $(ObjDir)/wrapper.o: ../../../../../wrapper.cpp $(ObjDir)/.dir
 	$(Echo) "   Compiling ../../../../../wrapper.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)

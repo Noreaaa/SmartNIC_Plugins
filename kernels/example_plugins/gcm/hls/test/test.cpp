@@ -12,162 +12,78 @@
 
 #include "general_def.hpp"
 
-#include <cryptopp/gcm.h>
-
 
 extern "C" void wrapper(ap_uint<128> intext, ap_uint<128> hashsubkey, ap_uint<128> key, 
                     ap_uint<128> j_0, ap_uint<128>& tag, hls::stream<ap_uint<128> >& outStrm);
 
+ap_uint<128> packet_payload;
+ap_uint<64> aad_len;
+ap_uint<64> ct_len; 
+ap_uint<TAG_LENGTH> authTag; 
+ap_uint<128> hashSubkey; 
+ap_uint<96> Vi_1;
+ap_uint<128> j_0;
+ap_uint<32> one; 
+
+
 int main(){
-    return 0; 
-}
+
+   // packet_payload = 789; 
+
+    aad_len = 128;
+    ct_len = 4096;
+    hashSubkey = 7; 
+    one = 1; 
+
+    // Initialize a string with the hexadecimal value
+    std::string hexIvValue = "ee283a3fc75575e33efd4887";
+    std::string ptValue = "d5de42b461646c255c87bd2962d3b9a2";
+    std::string correctCTValue = "2ccda4a5415cb91e135c2a0f78c9b2fd";
+    std::string correctTagValue = "b36d1df9b9d5e596f83e8b7f52971cb3";
+
+    // Convert the hexadecimal string to an ap_uint<96> value
+    std::stringstream ss;
+    ss << std::hex << hexIvValue;
+    ss >> Vi_1;
+    j_0 = (Vi_1, one);
+
+    std::stringstream s;
+    s << std::hex << ptValue;
+    s >> packet_payload;
+
+    // Print the 96-bit value
+    std::cout << "Vi_1: " << std::hex << Vi_1 << std::endl;
+    std::cout << "j_0: " << std::hex << j_0 << std::endl;
+
+    // padded cipher text length + padded AAD length + 128, tag length, key length
+    //authenticate<4096, TAG_LENGTH, 128> authenticator;
+    // padded CT, padded AAD, 64'len(AAD), 64'len(CT)
+
+    // Key = 7fddb57453c241d03efbed3ac44e371c
+    ap_uint<8> keyArr[16] = {0x7f, 0xdd, 0xb5, 0x74, 0x53, 0xc2, 0x41, 0xd0,
+                             0x3e, 0xfb, 0xed, 0x3a, 0xc4, 0x4e, 0x37, 0x1c};
 
 
-void generate
-// P1619 Test Vector 003
-// KEY 0000000000000000000000000000000000000000000000000000000000000000
-// IV  000000000000000000000000
-// HDR 00000000000000000000000000000000
-// PTX 00000000000000000000000000000000
-// CTX cea7403d4d606b6e074ec5d3baf39d18
-// TAG ae9b1771dba9cf62b39be017940330b4
+    ap_uint<128>* key = (ap_uint<128>*)keyArr;
+    hls::stream<ap_uint<128> > out_strm("out_strm");
+    wrapper(packet_payload, hashSubkey, *key, j_0, authTag, out_strm);
 
-byte key[32]; memset( key, 0, sizeof(key) );
-byte iv[12]; memset( iv, 0, sizeof(iv) );
+    if (!out_strm.empty()) {
+        ap_uint<128> value = out_strm.read();
+        std::cout << "CT: " << std::hex << value << std::endl;
+    }
+    
+    std::cout << "correct CT: " << std::hex << correctCTValue << std::endl;
 
-string adata( 16, (char)0x00 );
-string pdata( 16, (char)0x00 );
+    std::cout << "Tag: ";
+    for (int n = 0; n < 128 / 8; ++n) {
+        unsigned u = authTag.range(7 + 8 * n, 8 * n).to_uint();
+        std::cout << std::hex << std::setw(2) << std::setfill('0') << u << std::dec;
+    }
 
-const int TAG_SIZE = 16;
+    std::cout << std::endl;
 
-// Encrypted, with Tag
-string cipher, encoded;
+    std::cout << "correct Tag: " << std::hex << correctTagValue << std::endl;
 
-// Recovered (decrypted)
-string radata, rpdata;
-
-/*********************************\
-\*********************************/
-
-try
-{
-    GCM< AES >::Encryption e;
-    e.SetKeyWithIV( key, sizeof(key), iv, sizeof(iv) );
-
-    // AuthenticatedEncryptionFilter defines two
-    //   channels: DEFAULT_CHANNEL and AAD_CHANNEL
-    //   DEFAULT_CHANNEL is encrypted and authenticated
-    //   AAD_CHANNEL is authenticated
-    AuthenticatedEncryptionFilter ef( e,
-        new StringSink( cipher ), false,
-        TAG_SIZE /* MAC_AT_END */
-    ); // AuthenticatedEncryptionFilter
-
-    // Authenticated data *must* be pushed before
-    //  Confidential/Authenticated data. Otherwise
-    //  we must catch the BadState exception
-    ef.ChannelPut( AAD_CHANNEL, adata.data(), adata.size() );
-    ef.ChannelMessageEnd(AAD_CHANNEL);
-
-    // Confidential data comes after authenticated data.
-    // This is a limitation due to CCM mode, not GCM mode.
-    ef.ChannelPut( DEFAULT_CHANNEL, pdata.data(), pdata.size() );
-    ef.ChannelMessageEnd(DEFAULT_CHANNEL);
-}
-catch( CryptoPP::Exception& e )
-{
-    cerr << "Caught Exception..." << endl;
-    cerr << e.what() << endl;
-    cerr << endl;
-}
-
-/*********************************\
-\*********************************/
-
-//
-// The pair { adata, cipher } is sent to
-//  the other party or persisted to storage
-//
-
-// Attack the first and last byte of the
-//  encrypted data and tag
-// if( cipher.size() > 1 )
-// {
-//   cipher[ 0 ] |= 0x0F;
-//   cipher[ cipher.size()-1 ] |= 0x0F;
-// }
-
-/*********************************\
-\*********************************/
-
-try
-{
-    GCM< AES >::Decryption d;
-    d.SetKeyWithIV( key, sizeof(key), iv, sizeof(iv) );
-
-    // Break the cipher text out into it's
-    //  components: Encrypted and MAC
-    string enc = cipher.substr( 0, cipher.length()-TAG_SIZE );
-    string mac = cipher.substr( cipher.length()-TAG_SIZE );
-
-    // Sanity checks
-    assert( cipher.size() == enc.size() + mac.size() );
-    assert( enc.size() == pdata.size() );
-    assert( TAG_SIZE == mac.size() );
-
-    // Not recovered - sent via clear channel
-    radata = adata;     
-
-    // Object *will* throw an exception
-    //  during decryption\verification _if_
-    //  verification fails.
-    AuthenticatedDecryptionFilter df( d, NULL,
-        MAC_AT_BEGIN | THROW_EXCEPTION, TAG_SIZE );
-
-    // The order of the following calls are important
-    df.ChannelPut( DEFAULT_CHANNEL, mac.data(), mac.size() );
-    df.ChannelPut( AAD_CHANNEL, adata.data(), adata.size() ); 
-    df.ChannelPut( DEFAULT_CHANNEL, enc.data(), enc.size() );               
-
-    // If the object throws, it will most likely occur
-    //   during ChannelMessageEnd()
-    df.ChannelMessageEnd( AAD_CHANNEL );
-    df.ChannelMessageEnd( DEFAULT_CHANNEL );
-
-    // If the object does not throw, here's the only
-    //  opportunity to check the data's integrity
-    bool b = false;
-    b = df.GetLastResult();
-    assert( true == b );
-
-    // Remove data from channel
-    string retrieved;
-    size_t n = (size_t)-1;
-
-    // Plain text recovered from enc.data()
-    df.SetRetrievalChannel( DEFAULT_CHANNEL );
-    n = (size_t)df.MaxRetrievable();
-    retrieved.resize( n );
-
-    if( n > 0 ) { df.Get( (byte*)retrieved.data(), n ); }
-    rpdata = retrieved;
-    assert( rpdata == pdata );
-
-    // All is well - work with data
-    cout << "Decrypted and Verified data. Ready for use." << endl;
-    cout << endl;
-
-    cout << "adata length: " << adata.size() << endl;
-    cout << "pdata length: " << pdata.size() << endl;
-    cout << endl;
-
-    cout << "recovered adata length: " << radata.size() << endl;
-    cout << "recovered pdata length: " << rpdata.size() << endl;
-    cout << endl;
-}
-catch( CryptoPP::Exception& e )
-{
-    cerr << "Caught Exception..." << endl;
-    cerr << e.what() << endl;
-    cerr << endl;
+    return 0;
 }
