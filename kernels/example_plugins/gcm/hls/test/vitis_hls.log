@@ -7,20 +7,18 @@
 source /tools/Xilinx/Vitis_HLS/2021.1/scripts/vitis_hls/hls.tcl -notrace
 INFO: Applying HLS Y2K22 patch v1.2 for IP revision
 INFO: [HLS 200-10] Running '/tools/Xilinx/Vitis_HLS/2021.1/bin/unwrapped/lnx64.o/vitis_hls'
-INFO: [HLS 200-10] For user 'mlanz2' on host 'escad-smartnic-000' (Linux_x86_64 version 5.15.0-102-generic) on Sat Apr 27 16:48:05 CDT 2024
+INFO: [HLS 200-10] For user 'mlanz2' on host 'escad-smartnic-000' (Linux_x86_64 version 5.15.0-102-generic) on Tue Apr 30 15:53:03 CDT 2024
 INFO: [HLS 200-10] On os Ubuntu 20.04.6 LTS
 INFO: [HLS 200-10] In directory '/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test'
 Sourcing Tcl script 'run_hls.tcl'
 INFO: [HLS 200-1510] Running: open_project -reset pkt_fwd.prj 
 INFO: [HLS 200-10] Opening and resetting project '/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj'.
 WARNING: [HLS 200-40] No /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/sol1.aps file found.
-INFO: [HLS 200-1510] Running: add_files ../main.cpp -cflags -I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5 
-INFO: [HLS 200-10] Adding design file '../main.cpp' to the project
-INFO: [HLS 200-1510] Running: add_files -tb test.cpp test_nop.bin test_drop.bin -cflags -I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1 
-INFO: [HLS 200-10] Adding test bench file 'test.cpp' to the project
-INFO: [HLS 200-10] Adding test bench file 'test_nop.bin' to the project
-INFO: [HLS 200-10] Adding test bench file 'test_drop.bin' to the project
-INFO: [HLS 200-1510] Running: set_top auth_test 
+INFO: [HLS 200-1510] Running: add_files ../wrapper.cpp -cflags -I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5 
+INFO: [HLS 200-10] Adding design file '../wrapper.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb ../main.cpp -cflags -I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5 
+INFO: [HLS 200-10] Adding test bench file '../main.cpp' to the project
+INFO: [HLS 200-1510] Running: set_top wrapper 
 INFO: [HLS 200-1510] Running: open_solution -reset sol1 
 INFO: [HLS 200-10] Creating and opening solution '/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1'.
 INFO: [HLS 200-10] Cleaning up the solution database.
@@ -31,11 +29,27 @@ INFO: [HLS 200-1510] Running: set_part xcvu23p-vsva1365-2LV-e
 INFO: [HLS 200-1611] Setting target device to 'xcvu23p-vsva1365-2LV-e'
 INFO: [HLS 200-1510] Running: create_clock -period 2.5 
 INFO: [SYN 201-201] Setting up clock 'default' with a period of 2.5ns.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch GCC as the compiler.
+   Compiling ../../../../../main.cpp in debug mode
+   Compiling ../../../../../wrapper.cpp in debug mode
+   Generating csim.exe
+ ae 60 84 6d d3 79 58 32 f0 af 89 63 87 b9 29 6eWARNING: Hls::stream 'out_strm' contains leftover data, which may result in RTL simulation hanging.
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-111] Finished Command csim_design CPU user time: 3.23 seconds. CPU system time: 0.35 seconds. Elapsed time: 2.79 seconds; current allocated memory: 250.368 MB.
 INFO: [HLS 200-1510] Running: csynth_design 
-INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.01 seconds; current allocated memory: 250.030 MB.
-INFO: [HLS 200-10] Analyzing design file '../main.cpp' ... 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 250.571 MB.
+INFO: [HLS 200-10] Analyzing design file '../wrapper.cpp' ... 
+WARNING: [HLS 207-4827] equality comparison with extraneous parentheses: /usr/include/x86_64-linux-gnu/gmp.h:2142:345
+INFO: [HLS 207-4181] remove extraneous parentheses around the comparison to silence this warning: /usr/include/x86_64-linux-gnu/gmp.h:2142:345
+INFO: [HLS 207-4182] use '=' to turn this equality comparison into an assignment: /usr/include/x86_64-linux-gnu/gmp.h:2142:345
 WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: .././aes.hpp:44:9
 WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: .././aes.hpp:45:9
+WARNING: [HLS 207-4827] equality comparison with extraneous parentheses: /usr/include/x86_64-linux-gnu/gmp.h:2142:383
+INFO: [HLS 207-4181] remove extraneous parentheses around the comparison to silence this warning: /usr/include/x86_64-linux-gnu/gmp.h:2142:383
+INFO: [HLS 207-4182] use '=' to turn this equality comparison into an assignment: /usr/include/x86_64-linux-gnu/gmp.h:2142:383
 WARNING: [HLS 207-5301] unused parameter 'print': /tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_int_base.h:792:16
 WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: .././aes.hpp:44:9
 WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: .././aes.hpp:45:9
@@ -46,988 +60,140 @@ WARNING: [HLS 207-5301] unused parameter 'ciphertext': .././aes.hpp:155:78
 WARNING: [HLS 207-5301] unused parameter 'cipherkey': .././aes.hpp:210:55
 WARNING: [HLS 207-5301] unused parameter 'cipherkey': .././aes.hpp:366:55
 WARNING: [HLS 207-5301] unused parameter 'cipherkey': .././aes.hpp:473:55
-WARNING: [HLS 207-5301] unused parameter 'intext': .././authenticate.hpp:29:29
-WARNING: [HLS 207-5301] unused parameter 'hashsubkey': .././authenticate.hpp:29:50
-WARNING: [HLS 207-5301] unused parameter 'key': .././authenticate.hpp:29:75
-WARNING: [HLS 207-5301] unused parameter 'j_0': .././authenticate.hpp:30:34
-WARNING: [HLS 207-5301] unused parameter 'tag': .././authenticate.hpp:30:51
-WARNING: [HLS 207-5301] unused parameter 'in_x': .././authenticate.hpp:33:39
-WARNING: [HLS 207-5301] unused parameter 'in_y': .././authenticate.hpp:33:58
-WARNING: [HLS 207-5301] unused parameter 'out': .././authenticate.hpp:33:78
-WARNING: [HLS 207-5301] unused parameter 'intext': .././authenticate.hpp:34:27
-WARNING: [HLS 207-5301] unused parameter 'hashsubkey': .././authenticate.hpp:34:48
-WARNING: [HLS 207-5301] unused parameter 'outtext': .././authenticate.hpp:34:74
-INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 3.29 seconds. CPU system time: 0.35 seconds. Elapsed time: 645.35 seconds; current allocated memory: 252.332 MB.
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 3.52 seconds. CPU system time: 0.38 seconds. Elapsed time: 3.9 seconds; current allocated memory: 252.770 MB.
 INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
 INFO: [HLS 214-279] Initial Interval estimation mode is set into default.
 INFO: [HLS 214-284] Auto array partition mode is set into default.
+INFO: [HLS 214-131] Inlining function 'xf::security::aesTable::aesTable()' into 'xf::security::aesEnc<128>::aesEnc()' (.././aes.hpp:443:5)
+INFO: [HLS 214-131] Inlining function 'xf::security::aesEnc<128>::aesEnc()' into 'authenticate<128, 128, 128>::process(ap_uint<128>, ap_uint<128>, ap_uint<128>, ap_uint<128>, ap_uint<128>&)' (.././authenticate.hpp:34:35)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<128>, 0>::write(ap_uint<128> const&)' into 'wrapper' (../wrapper.cpp:36:13)
+INFO: [HLS 214-210] Disaggregating variable 'cipher' (.././authenticate.hpp:34:35)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_484_2' (.././aes.hpp:484:31) in function 'xf::security::aesEnc<128>::process' completely with a factor of 16 (.././aes.hpp:473:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_510_3' (.././aes.hpp:510:31) in function 'xf::security::aesEnc<128>::process' completely with a factor of 16 (.././aes.hpp:473:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_520_4' (.././aes.hpp:520:35) in function 'xf::security::aesEnc<128>::process' completely with a factor of 4 (.././aes.hpp:473:0)
+INFO: [HLS 214-178] Inlining function 'authenticate<128, 128, 128>::multiply_blocks(ap_uint<128>, ap_uint<128>, ap_uint<128>&)' into 'authenticate<128, 128, 128>::ghash(ap_uint<128>, ap_uint<128>, ap_uint<128>&)' (.././authenticate.hpp:66:0)
+INFO: [HLS 214-178] Inlining function 'authenticate<128, 128, 128>::ghash(ap_uint<128>, ap_uint<128>, ap_uint<128>&)' into 'authenticate<128, 128, 128>::process(ap_uint<128>, ap_uint<128>, ap_uint<128>, ap_uint<128>, ap_uint<128>&)' (.././authenticate.hpp:30:0)
+INFO: [HLS 214-178] Inlining function 'authenticate<128, 128, 128>::process(ap_uint<128>, ap_uint<128>, ap_uint<128>, ap_uint<128>, ap_uint<128>&)' into 'wrapper' (../wrapper.cpp:22:0)
+INFO: [HLS 214-241] Aggregating scalar variable 'tag' with field bit alignment mode in 128-bits (../wrapper.cpp:22:0)
 INFO: [HLS 214-270] Starting automatic array partition analysis...
-INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 2.21 seconds. CPU system time: 0.24 seconds. Elapsed time: 2.47 seconds; current allocated memory: 253.041 MB.
-INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 253.042 MB.
+INFO: [HLS 214-131] Inlining function '_llvm.fpga.pack.none.i128.s_struct.ap_uints' into 'wrapper' (.././authenticate.hpp:40:13)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 3 seconds. CPU system time: 0.26 seconds. Elapsed time: 33.36 seconds; current allocated memory: 254.949 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 254.951 MB.
 INFO: [HLS 200-10] Starting code transformations ...
-INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 255.890 MB.
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.05 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.07 seconds; current allocated memory: 265.263 MB.
 INFO: [HLS 200-10] Checking synthesizability ...
-INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.01 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.02 seconds; current allocated memory: 258.556 MB.
-INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 281.925 MB.
-INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 275.013 MB.
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 276.620 MB.
+INFO: [XFORM 203-510] Pipelining loop 'VITIS_LOOP_482_1' (.././aes.hpp:474) in function 'xf::security::aesEnc<128>::process' automatically.
+INFO: [XFORM 203-101] Partitioning array 'cipher.key_list.V' (.././authenticate.hpp:34) in dimension 1 completely.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (.././aes.hpp:474:47) in function 'xf::security::aesEnc<128>::process'... converting 3 basic blocks.
+INFO: [XFORM 203-11] Balancing expressions in function 'xf::security::aesEnc<128>::process' (.././aes.hpp:474:37)...48 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.18 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.18 seconds; current allocated memory: 311.225 MB.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.1 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 330.621 MB.
 INFO: [HLS 200-10] Starting hardware synthesis ...
-INFO: [HLS 200-10] Synthesizing 'auth_test' ...
+INFO: [HLS 200-10] Synthesizing 'wrapper' ...
+WARNING: [SYN 201-103] Legalizing function name 'process' to 'process_r'.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'auth_test' 
+INFO: [HLS 200-42] -- Implementing module 'updateKey' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_453_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'VITIS_LOOP_453_1'
+WARNING: [HLS 200-871] Estimated clock period (1.871ns) exceeds the target (target clock period: 2.5ns, clock uncertainty: 0.675ns, effective delay budget: 1.825ns).
+Resolution: For help on HLS 200-871 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'updateKey' consists of the following:	'load' operation ('lhs.V') on array 'cipher_0_1' [38]  (0.626 ns)
+	'xor' operation ('ret') [40]  (0 ns)
+	'xor' operation ('xor_ln1529') [54]  (0.228 ns)
+	'xor' operation ('xor_ln1529_1') [56]  (0.21 ns)
+	'xor' operation ('xor_ln1529_2') [58]  (0.21 ns)
+	'xor' operation ('xor_ln1529_3') [59]  (0.21 ns)
+	'store' operation ('p_Val2_s_write_ln414') of variable '__Result__' on local variable '__Val2__' [95]  (0.387 ns)
+
+Resolution: For help on HLS 200-1016 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-1016.html
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.04 seconds; current allocated memory: 275.260 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.09 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.35 seconds; current allocated memory: 331.120 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 275.309 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.23 seconds; current allocated memory: 331.584 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'auth_test' 
+INFO: [HLS 200-42] -- Implementing module 'process_r' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [RTGEN 206-500] Setting interface mode on function 'auth_test' to 'ap_ctrl_hs'.
-INFO: [RTGEN 206-100] Finished creating RTL model for 'auth_test'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 275.427 MB.
-INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.1 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 277.059 MB.
-INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.07 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 278.768 MB.
-INFO: [VHDL 208-304] Generating VHDL RTL for auth_test.
-INFO: [VLOG 209-307] Generating Verilog RTL for auth_test.
-INFO: [HLS 200-789] **** Estimated Fmax: 0.00 MHz
-INFO: [HLS 200-111] Finished Command csynth_design CPU user time: 5.76 seconds. CPU system time: 0.64 seconds. Elapsed time: 678.81 seconds; current allocated memory: 278.752 MB.
-INFO: [HLS 200-1510] Running: cosim_design 
-INFO: [COSIM 212-47] Using XSIM for RTL simulation.
-INFO: [COSIM 212-14] Instrumenting C test bench ...
-   Build using "/tools/Xilinx/Vitis_HLS/2021.1/tps/lnx64/gcc-6.2.0/bin/g++"
-   Compiling apatb_auth_test.cpp
-   Compiling main.cpp_pre.cpp.tb.cpp
-In file included from /tools/Xilinx/Vitis_HLS/2021.1/include/floating_point_v7_0_bitacc_cmodel.h:149:0,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/hls_fpo.h:189,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/hls_half_fpo.h:64,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/hls_half.h:71,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/etc/ap_private.h:91,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/ap_common.h:653,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/ap_int.h:55,
-                 from /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/main.cpp:3:
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:182:9: error: ‘__gmp_const’ does not name a type
- typedef __gmp_const __mpfr_struct *mpfr_srcptr;
-         ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:182:48: error: expected constructor, destructor, or type conversion before ‘;’ token
- typedef __gmp_const __mpfr_struct *mpfr_srcptr;
-                                                ^
-In file included from /tools/Xilinx/Vitis_HLS/2021.1/include/floating_point_v7_0_bitacc_cmodel.h:149:0,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/hls_fpo.h:189,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/hls_half_fpo.h:64,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/hls_half.h:71,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/etc/ap_private.h:91,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/ap_common.h:653,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/ap_int.h:55,
-                 from /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/main.cpp:3:
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:245:2: error: ‘__gmp_const’ does not name a type
- __MPFR_DECLSPEC __gmp_const char * mpfr_get_version _MPFR_PROTO ((void));
-  ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:246:2: error: ‘__gmp_const’ does not name a type
- __MPFR_DECLSPEC __gmp_const char * mpfr_get_patches _MPFR_PROTO ((void));
-  ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:261:2: error: ‘__gmp_const’ does not name a type
- __MPFR_DECLSPEC __gmp_const char *
-  ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:300:19: error: ‘mpfr_srcptr’ was not declared in this scope
-   mpfr_can_round _MPFR_PROTO ((mpfr_srcptr, mpfr_exp_t, mpfr_rnd_t, mpfr_rnd_t,
-                   ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:300:42: error: expected primary-expression before ‘,’ token
-   mpfr_can_round _MPFR_PROTO ((mpfr_srcptr, mpfr_exp_t, mpfr_rnd_t, mpfr_rnd_t,
-                                          ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:300:54: error: expected primary-expression before ‘,’ token
-   mpfr_can_round _MPFR_PROTO ((mpfr_srcptr, mpfr_exp_t, mpfr_rnd_t, mpfr_rnd_t,
-                                                      ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:300:66: error: expected primary-expression before ‘,’ token
-   mpfr_can_round _MPFR_PROTO ((mpfr_srcptr, mpfr_exp_t, mpfr_rnd_t, mpfr_rnd_t,
-                                                                  ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:300:79: error: expected primary-expression before ‘)’ token
-   mpfr_can_round _MPFR_PROTO ((mpfr_srcptr, mpfr_exp_t, mpfr_rnd_t, mpfr_rnd_t,
-                                                                               ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:300:79: error: expression list treated as compound expression in initializer [-fpermissive]
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:330:24: error: ‘mpfr_srcptr’ has not been declared
-   mpfr_get_f _MPFR_PROTO ((mpf_ptr, mpfr_srcptr, mpfr_rnd_t));
-                        ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:341:27: error: ‘__gmp_const’ has not been declared
-   mpfr_set_str _MPFR_PROTO ((mpfr_ptr, __gmp_const char *, int, mpfr_rnd_t));
-                           ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:341:44: error: two or more data types in declaration of ‘parameter’
-   mpfr_set_str _MPFR_PROTO ((mpfr_ptr, __gmp_const char *, int, mpfr_rnd_t));
-                                            ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:341:45: error: expected ‘)’ before ‘,’ token
-   mpfr_set_str _MPFR_PROTO ((mpfr_ptr, __gmp_const char *, int, mpfr_rnd_t));
-                                             ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:341:47: error: expected unqualified-id before ‘int’
-   mpfr_set_str _MPFR_PROTO ((mpfr_ptr, __gmp_const char *, int, mpfr_rnd_t));
-                                               ^~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:343:32: error: ‘__gmp_const’ has not been declared
-   mpfr_init_set_str _MPFR_PROTO ((mpfr_ptr, __gmp_const char *, int,
-                                ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:343:49: error: two or more data types in declaration of ‘parameter’
-   mpfr_init_set_str _MPFR_PROTO ((mpfr_ptr, __gmp_const char *, int,
-                                                 ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:343:50: error: expected ‘)’ before ‘,’ token
-   mpfr_init_set_str _MPFR_PROTO ((mpfr_ptr, __gmp_const char *, int,
-                                                  ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:343:52: error: expected unqualified-id before ‘int’
-   mpfr_init_set_str _MPFR_PROTO ((mpfr_ptr, __gmp_const char *, int,
-                                                    ^~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:346:24: error: ‘mpfr_srcptr’ has not been declared
-   mpfr_set4 _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_rnd_t, int));
-                        ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:348:23: error: ‘mpfr_srcptr’ has not been declared
-   mpfr_abs _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_rnd_t));
-                       ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:350:23: error: ‘mpfr_srcptr’ has not been declared
-   mpfr_set _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_rnd_t));
-                       ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:351:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_neg _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:354:27: error: ‘mpfr_srcptr’ has not been declared
-   mpfr_setsign _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, int, mpfr_rnd_t));
-                           ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:356:28: error: ‘mpfr_srcptr’ has not been declared
-   mpfr_copysign _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_srcptr, mpfr_rnd_t));
-                            ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:356:41: error: ‘mpfr_srcptr’ has not been declared
-   mpfr_copysign _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_srcptr, mpfr_rnd_t));
-                                         ^~~~~~~~~~~
-In file included from /tools/Xilinx/Vitis_HLS/2021.1/include/floating_point_v7_0_bitacc_cmodel.h:149:0,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/hls_fpo.h:189,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/hls_half_fpo.h:64,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/hls_half.h:71,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/etc/ap_private.h:91,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/ap_common.h:653,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/ap_int.h:55,
-                 from /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/main.cpp:3:
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:371:32: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC intmax_t mpfr_get_sj _MPFR_PROTO ((mpfr_srcptr, mpfr_rnd_t));
-                                ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:371:55: error: expected primary-expression before ‘)’ token
- __MPFR_DECLSPEC intmax_t mpfr_get_sj _MPFR_PROTO ((mpfr_srcptr, mpfr_rnd_t));
-                                                       ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:371:55: error: expression list treated as compound expression in initializer [-fpermissive]
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:372:33: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC uintmax_t mpfr_get_uj _MPFR_PROTO ((mpfr_srcptr, mpfr_rnd_t));
-                                 ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:372:56: error: expected primary-expression before ‘)’ token
- __MPFR_DECLSPEC uintmax_t mpfr_get_uj _MPFR_PROTO ((mpfr_srcptr, mpfr_rnd_t));
-                                                        ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:372:56: error: expression list treated as compound expression in initializer [-fpermissive]
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:376:22: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC float mpfr_get_flt _MPFR_PROTO ((mpfr_srcptr, mpfr_rnd_t));
-                      ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:376:45: error: expected primary-expression before ‘)’ token
- __MPFR_DECLSPEC float mpfr_get_flt _MPFR_PROTO ((mpfr_srcptr, mpfr_rnd_t));
-                                             ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:376:45: error: expression list treated as compound expression in initializer [-fpermissive]
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:377:21: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC double mpfr_get_d _MPFR_PROTO ((mpfr_srcptr, mpfr_rnd_t));
-                     ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:377:44: error: expected primary-expression before ‘)’ token
- __MPFR_DECLSPEC double mpfr_get_d _MPFR_PROTO ((mpfr_srcptr, mpfr_rnd_t));
-                                            ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:377:44: error: expression list treated as compound expression in initializer [-fpermissive]
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:382:27: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC long double mpfr_get_ld _MPFR_PROTO ((mpfr_srcptr,
-                           ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:382:50: error: expected primary-expression before ‘)’ token
- __MPFR_DECLSPEC long double mpfr_get_ld _MPFR_PROTO ((mpfr_srcptr,
-                                                  ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:382:50: error: expression list treated as compound expression in initializer [-fpermissive]
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:385:33: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC double mpfr_get_d_2exp _MPFR_PROTO ((long*, mpfr_srcptr,
-                                 ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:387:39: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC long double mpfr_get_ld_2exp _MPFR_PROTO ((long*, mpfr_srcptr,
-                                       ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:389:20: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC long mpfr_get_si _MPFR_PROTO ((mpfr_srcptr, mpfr_rnd_t));
-                    ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:389:43: error: expected primary-expression before ‘)’ token
- __MPFR_DECLSPEC long mpfr_get_si _MPFR_PROTO ((mpfr_srcptr, mpfr_rnd_t));
-                                           ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:389:43: error: expression list treated as compound expression in initializer [-fpermissive]
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:390:29: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC unsigned long mpfr_get_ui _MPFR_PROTO ((mpfr_srcptr,
-                             ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:390:52: error: expected primary-expression before ‘)’ token
- __MPFR_DECLSPEC unsigned long mpfr_get_ui _MPFR_PROTO ((mpfr_srcptr,
-                                                    ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:390:52: error: expression list treated as compound expression in initializer [-fpermissive]
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:392:54: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC char*mpfr_get_str _MPFR_PROTO ((char*, mpfr_exp_t*, int, size_t,
-                                                      ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:412:46: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC size_t mpfr_out_str _MPFR_PROTO ((FILE*, int, size_t,
-                                              ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:415:30: error: ‘__gmp_const’ has not been declared
- __MPFR_DECLSPEC int mpfr_fprintf _MPFR_PROTO ((FILE*, __gmp_const char*,
-                              ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:415:46: error: two or more data types in declaration of ‘parameter’
- __MPFR_DECLSPEC int mpfr_fprintf _MPFR_PROTO ((FILE*, __gmp_const char*,
-                                              ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:415:47: error: expected ‘)’ before ‘,’ token
- __MPFR_DECLSPEC int mpfr_fprintf _MPFR_PROTO ((FILE*, __gmp_const char*,
-                                               ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:415:49: error: expected unqualified-id before ‘...’ token
- __MPFR_DECLSPEC int mpfr_fprintf _MPFR_PROTO ((FILE*, __gmp_const char*,
-                                                 ^~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:418:19: error: ‘__gmp_const’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_printf _MPFR_PROTO ((__gmp_const char*, ...));
-                   ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:418:38: error: expected primary-expression before ‘...’ token
- __MPFR_DECLSPEC int mpfr_printf _MPFR_PROTO ((__gmp_const char*, ...));
-                                      ^~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:418:41: error: expression list treated as compound expression in initializer [-fpermissive]
- __MPFR_DECLSPEC int mpfr_printf _MPFR_PROTO ((__gmp_const char*, ...));
-                                         ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:419:29: error: ‘__gmp_const’ has not been declared
- __MPFR_DECLSPEC int mpfr_asprintf _MPFR_PROTO ((char**, __gmp_const char*,
-                             ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:419:45: error: two or more data types in declaration of ‘parameter’
- __MPFR_DECLSPEC int mpfr_asprintf _MPFR_PROTO ((char**, __gmp_const char*,
-                                             ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:419:46: error: expected ‘)’ before ‘,’ token
- __MPFR_DECLSPEC int mpfr_asprintf _MPFR_PROTO ((char**, __gmp_const char*,
-                                              ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:419:48: error: expected unqualified-id before ‘...’ token
- __MPFR_DECLSPEC int mpfr_asprintf _MPFR_PROTO ((char**, __gmp_const char*,
-                                                ^~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:421:27: error: ‘__gmp_const’ has not been declared
- __MPFR_DECLSPEC int mpfr_sprintf _MPFR_PROTO ((char*, __gmp_const char*,
-                           ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:421:43: error: two or more data types in declaration of ‘parameter’
- __MPFR_DECLSPEC int mpfr_sprintf _MPFR_PROTO ((char*, __gmp_const char*,
-                                           ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:421:44: error: expected ‘)’ before ‘,’ token
- __MPFR_DECLSPEC int mpfr_sprintf _MPFR_PROTO ((char*, __gmp_const char*,
-                                            ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:421:46: error: expected unqualified-id before ‘...’ token
- __MPFR_DECLSPEC int mpfr_sprintf _MPFR_PROTO ((char*, __gmp_const char*,
-                                              ^~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:423:36: error: ‘__gmp_const’ has not been declared
- __MPFR_DECLSPEC int mpfr_snprintf _MPFR_PROTO ((char*, size_t,
-                                    ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:423:52: error: two or more data types in declaration of ‘parameter’
- __MPFR_DECLSPEC int mpfr_snprintf _MPFR_PROTO ((char*, size_t,
-                                                    ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:423:53: error: expected ‘)’ before ‘,’ token
- __MPFR_DECLSPEC int mpfr_snprintf _MPFR_PROTO ((char*, size_t,
-                                                     ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:423:55: error: expected unqualified-id before ‘...’ token
- __MPFR_DECLSPEC int mpfr_snprintf _MPFR_PROTO ((char*, size_t,
-                                                       ^~~
-In file included from /tools/Xilinx/Vitis_HLS/2021.1/include/floating_point_v7_0_bitacc_cmodel.h:149:0,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/hls_fpo.h:189,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/hls_half_fpo.h:64,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/hls_half.h:71,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/etc/ap_private.h:91,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/ap_common.h:653,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/ap_int.h:55,
-                 from /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/main.cpp:3:
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:445:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_pow _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:445:39: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_pow _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                                       ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:447:29: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_pow_si _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                             ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:449:29: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_pow_ui _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                             ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:453:48: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_ui_pow _MPFR_PROTO ((mpfr_ptr, unsigned long int,
-                                                ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:455:28: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_pow_z _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                            ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:458:27: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_sqrt _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                           ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:462:31: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_rec_sqrt _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                               ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:465:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_add _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:465:39: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_add _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                                       ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:467:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_sub _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:467:39: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_sub _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                                       ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:469:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_mul _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:469:39: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_mul _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                                       ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:471:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_div _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:471:39: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_div _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                                       ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:474:29: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_add_ui _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                             ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:476:29: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_sub_ui _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                             ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:478:44: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_ui_sub _MPFR_PROTO ((mpfr_ptr, unsigned long,
-                                            ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:480:29: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_mul_ui _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                             ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:482:29: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_div_ui _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                             ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:484:44: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_ui_div _MPFR_PROTO ((mpfr_ptr, unsigned long,
-                                            ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:487:29: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_add_si _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                             ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:489:29: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_sub_si _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                             ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:491:39: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_si_sub _MPFR_PROTO ((mpfr_ptr, long int,
-                                       ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:493:29: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_mul_si _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                             ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:495:29: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_div_si _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                             ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:497:39: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_si_div _MPFR_PROTO ((mpfr_ptr, long int,
-                                       ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:500:28: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_add_d _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                            ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:502:28: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_sub_d _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                            ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:504:36: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_d_sub _MPFR_PROTO ((mpfr_ptr, double,
-                                    ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:506:28: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_mul_d _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                            ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:508:28: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_div_d _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                            ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:510:36: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_d_div _MPFR_PROTO ((mpfr_ptr, double,
-                                    ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:513:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_sqr _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:520:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_agm _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_srcptr,
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:520:39: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_agm _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_srcptr,
-                                       ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:523:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_log _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:524:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_log2 _MPFR_PROTO ((mpfr_ptr,mpfr_srcptr,mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:525:28: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_log10 _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                            ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:527:28: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_log1p _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                            ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:530:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_exp _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:531:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_exp2 _MPFR_PROTO ((mpfr_ptr,mpfr_srcptr,mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:532:28: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_exp10 _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                            ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:534:28: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_expm1 _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                            ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:536:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_eint _MPFR_PROTO ((mpfr_ptr,mpfr_srcptr,mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:537:25: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_li2 _MPFR_PROTO ((mpfr_ptr,mpfr_srcptr,mpfr_rnd_t));
-                         ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:539:16: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_cmp  _MPFR_PROTO ((mpfr_srcptr, mpfr_srcptr));
-                ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:539:39: error: expected primary-expression before ‘)’ token
- __MPFR_DECLSPEC int mpfr_cmp  _MPFR_PROTO ((mpfr_srcptr, mpfr_srcptr));
-                                       ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:539:39: error: expression list treated as compound expression in initializer [-fpermissive]
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:540:17: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_cmp3 _MPFR_PROTO ((mpfr_srcptr, mpfr_srcptr, int));
-                 ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:540:30: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_cmp3 _MPFR_PROTO ((mpfr_srcptr, mpfr_srcptr, int));
-                              ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:540:43: error: expected primary-expression before ‘int’
- __MPFR_DECLSPEC int mpfr_cmp3 _MPFR_PROTO ((mpfr_srcptr, mpfr_srcptr, int));
-                                           ^~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:540:46: error: expression list treated as compound expression in initializer [-fpermissive]
- __MPFR_DECLSPEC int mpfr_cmp3 _MPFR_PROTO ((mpfr_srcptr, mpfr_srcptr, int));
-                                              ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:541:18: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_cmp_d _MPFR_PROTO ((mpfr_srcptr, double));
-                  ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:541:31: error: expected primary-expression before ‘double’
- __MPFR_DECLSPEC int mpfr_cmp_d _MPFR_PROTO ((mpfr_srcptr, double));
-                               ^~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:541:37: error: expression list treated as compound expression in initializer [-fpermissive]
- __MPFR_DECLSPEC int mpfr_cmp_d _MPFR_PROTO ((mpfr_srcptr, double));
-                                     ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:542:19: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_cmp_ld _MPFR_PROTO ((mpfr_srcptr, long double));
-                   ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:542:32: error: expected primary-expression before ‘long’
- __MPFR_DECLSPEC int mpfr_cmp_ld _MPFR_PROTO ((mpfr_srcptr, long double));
-                                ^~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:542:43: error: expression list treated as compound expression in initializer [-fpermissive]
- __MPFR_DECLSPEC int mpfr_cmp_ld _MPFR_PROTO ((mpfr_srcptr, long double));
-                                           ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:543:19: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_cmpabs _MPFR_PROTO ((mpfr_srcptr, mpfr_srcptr));
-                   ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:543:42: error: expected primary-expression before ‘)’ token
- __MPFR_DECLSPEC int mpfr_cmpabs _MPFR_PROTO ((mpfr_srcptr, mpfr_srcptr));
-                                          ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:543:42: error: expression list treated as compound expression in initializer [-fpermissive]
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:544:19: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_cmp_ui _MPFR_PROTO ((mpfr_srcptr, unsigned long));
-                   ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:544:32: error: expected primary-expression before ‘unsigned’
- __MPFR_DECLSPEC int mpfr_cmp_ui _MPFR_PROTO ((mpfr_srcptr, unsigned long));
-                                ^~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:544:45: error: expression list treated as compound expression in initializer [-fpermissive]
- __MPFR_DECLSPEC int mpfr_cmp_ui _MPFR_PROTO ((mpfr_srcptr, unsigned long));
-                                             ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:545:19: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_cmp_si _MPFR_PROTO ((mpfr_srcptr, long));
-                   ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:545:32: error: expected primary-expression before ‘long’
- __MPFR_DECLSPEC int mpfr_cmp_si _MPFR_PROTO ((mpfr_srcptr, long));
-                                ^~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:545:36: error: expression list treated as compound expression in initializer [-fpermissive]
- __MPFR_DECLSPEC int mpfr_cmp_si _MPFR_PROTO ((mpfr_srcptr, long));
-                                    ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:546:24: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_cmp_ui_2exp _MPFR_PROTO ((mpfr_srcptr, unsigned long,
-                        ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:546:37: error: expected primary-expression before ‘unsigned’
- __MPFR_DECLSPEC int mpfr_cmp_ui_2exp _MPFR_PROTO ((mpfr_srcptr, unsigned long,
-                                     ^~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:546:62: error: expected primary-expression before ‘)’ token
- __MPFR_DECLSPEC int mpfr_cmp_ui_2exp _MPFR_PROTO ((mpfr_srcptr, unsigned long,
-                                                              ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:546:62: error: expression list treated as compound expression in initializer [-fpermissive]
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:548:24: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_cmp_si_2exp _MPFR_PROTO ((mpfr_srcptr, long,
-                        ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:548:37: error: expected primary-expression before ‘long’
- __MPFR_DECLSPEC int mpfr_cmp_si_2exp _MPFR_PROTO ((mpfr_srcptr, long,
-                                     ^~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:548:53: error: expected primary-expression before ‘)’ token
- __MPFR_DECLSPEC int mpfr_cmp_si_2exp _MPFR_PROTO ((mpfr_srcptr, long,
-                                                     ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:548:53: error: expression list treated as compound expression in initializer [-fpermissive]
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:550:31: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC void mpfr_reldiff _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                               ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:550:44: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC void mpfr_reldiff _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                                            ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:552:15: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_eq _MPFR_PROTO((mpfr_srcptr, mpfr_srcptr,
-               ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:552:28: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_eq _MPFR_PROTO((mpfr_srcptr, mpfr_srcptr,
-                            ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:552:41: error: expected primary-expression before ‘unsigned’
- __MPFR_DECLSPEC int mpfr_eq _MPFR_PROTO((mpfr_srcptr, mpfr_srcptr,
-                                         ^~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:552:54: error: expression list treated as compound expression in initializer [-fpermissive]
- __MPFR_DECLSPEC int mpfr_eq _MPFR_PROTO((mpfr_srcptr, mpfr_srcptr,
-                                                      ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:556:31: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_mul_2exp _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                               ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:558:31: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_div_2exp _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                               ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:560:30: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_mul_2ui _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                              ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:562:30: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_div_2ui _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                              ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:564:30: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_mul_2si _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                              ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:566:30: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_div_2si _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                              ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:569:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_rint _MPFR_PROTO((mpfr_ptr,mpfr_srcptr, mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:574:33: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_rint_round _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                                 ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:576:33: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_rint_trunc _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                                 ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:578:32: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_rint_ceil _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                                ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:580:33: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_rint_floor _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                                 ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:582:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_frac _MPFR_PROTO ((mpfr_ptr,mpfr_srcptr,mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:583:37: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_modf _MPFR_PROTO ((mpfr_ptr, mpfr_ptr, mpfr_srcptr,
-                                     ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:585:36: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_remquo _MPFR_PROTO ((mpfr_ptr, long*, mpfr_srcptr,
-                                    ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:585:49: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_remquo _MPFR_PROTO ((mpfr_ptr, long*, mpfr_srcptr,
-                                                 ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:587:32: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_remainder _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                                ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:587:45: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_remainder _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                                             ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:589:27: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_fmod _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                           ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:589:40: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_fmod _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                                        ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:592:25: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_fits_ulong_p _MPFR_PROTO((mpfr_srcptr, mpfr_rnd_t));
-                         ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:592:48: error: expected primary-expression before ‘)’ token
- __MPFR_DECLSPEC int mpfr_fits_ulong_p _MPFR_PROTO((mpfr_srcptr, mpfr_rnd_t));
-                                                ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:592:48: error: expression list treated as compound expression in initializer [-fpermissive]
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:593:25: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_fits_slong_p _MPFR_PROTO((mpfr_srcptr, mpfr_rnd_t));
-                         ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:593:48: error: expected primary-expression before ‘)’ token
- __MPFR_DECLSPEC int mpfr_fits_slong_p _MPFR_PROTO((mpfr_srcptr, mpfr_rnd_t));
-                                                ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:593:48: error: expression list treated as compound expression in initializer [-fpermissive]
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:594:24: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_fits_uint_p _MPFR_PROTO((mpfr_srcptr, mpfr_rnd_t));
-                        ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:594:47: error: expected primary-expression before ‘)’ token
- __MPFR_DECLSPEC int mpfr_fits_uint_p _MPFR_PROTO((mpfr_srcptr, mpfr_rnd_t));
-                                               ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:594:47: error: expression list treated as compound expression in initializer [-fpermissive]
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:595:24: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_fits_sint_p _MPFR_PROTO((mpfr_srcptr, mpfr_rnd_t));
-                        ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:595:47: error: expected primary-expression before ‘)’ token
- __MPFR_DECLSPEC int mpfr_fits_sint_p _MPFR_PROTO((mpfr_srcptr, mpfr_rnd_t));
-                                               ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:595:47: error: expression list treated as compound expression in initializer [-fpermissive]
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:596:26: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_fits_ushort_p _MPFR_PROTO((mpfr_srcptr, mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:596:49: error: expected primary-expression before ‘)’ token
- __MPFR_DECLSPEC int mpfr_fits_ushort_p _MPFR_PROTO((mpfr_srcptr, mpfr_rnd_t));
-                                                 ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:596:49: error: expression list treated as compound expression in initializer [-fpermissive]
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:597:26: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_fits_sshort_p _MPFR_PROTO((mpfr_srcptr, mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:597:49: error: expected primary-expression before ‘)’ token
- __MPFR_DECLSPEC int mpfr_fits_sshort_p _MPFR_PROTO((mpfr_srcptr, mpfr_rnd_t));
-                                                 ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:597:49: error: expression list treated as compound expression in initializer [-fpermissive]
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:598:27: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_fits_uintmax_p _MPFR_PROTO((mpfr_srcptr,mpfr_rnd_t));
-                           ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:598:49: error: expected primary-expression before ‘)’ token
- __MPFR_DECLSPEC int mpfr_fits_uintmax_p _MPFR_PROTO((mpfr_srcptr,mpfr_rnd_t));
-                                                 ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:598:49: error: expression list treated as compound expression in initializer [-fpermissive]
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:599:26: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_fits_intmax_p _MPFR_PROTO((mpfr_srcptr, mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:599:49: error: expected primary-expression before ‘)’ token
- __MPFR_DECLSPEC int mpfr_fits_intmax_p _MPFR_PROTO((mpfr_srcptr, mpfr_rnd_t));
-                                                 ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:599:49: error: expression list treated as compound expression in initializer [-fpermissive]
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:601:30: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC void mpfr_extract _MPFR_PROTO ((mpz_ptr, mpfr_srcptr,
-                              ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:604:29: error: variable or field ‘mpfr_dump’ declared void
- __MPFR_DECLSPEC void mpfr_dump _MPFR_PROTO ((mpfr_srcptr));
-                             ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:604:18: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC void mpfr_dump _MPFR_PROTO ((mpfr_srcptr));
-                  ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:606:18: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_nan_p _MPFR_PROTO((mpfr_srcptr));
-                  ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:607:18: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_inf_p _MPFR_PROTO((mpfr_srcptr));
-                  ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:608:21: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_number_p _MPFR_PROTO((mpfr_srcptr));
-                     ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:609:22: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_integer_p _MPFR_PROTO ((mpfr_srcptr));
-                      ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:610:19: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_zero_p _MPFR_PROTO ((mpfr_srcptr));
-                   ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:611:22: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_regular_p _MPFR_PROTO ((mpfr_srcptr));
-                      ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:613:22: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_greater_p _MPFR_PROTO ((mpfr_srcptr, mpfr_srcptr));
-                      ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:613:35: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_greater_p _MPFR_PROTO ((mpfr_srcptr, mpfr_srcptr));
-                                   ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:613:46: error: expression list treated as compound expression in initializer [-fpermissive]
- __MPFR_DECLSPEC int mpfr_greater_p _MPFR_PROTO ((mpfr_srcptr, mpfr_srcptr));
-                                              ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:614:27: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_greaterequal_p _MPFR_PROTO ((mpfr_srcptr,
-                           ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:614:40: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_greaterequal_p _MPFR_PROTO ((mpfr_srcptr,
-                                        ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:614:51: error: expression list treated as compound expression in initializer [-fpermissive]
- __MPFR_DECLSPEC int mpfr_greaterequal_p _MPFR_PROTO ((mpfr_srcptr,
-                                                   ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:616:19: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_less_p _MPFR_PROTO ((mpfr_srcptr, mpfr_srcptr));
-                   ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:616:32: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_less_p _MPFR_PROTO ((mpfr_srcptr, mpfr_srcptr));
-                                ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:616:43: error: expression list treated as compound expression in initializer [-fpermissive]
- __MPFR_DECLSPEC int mpfr_less_p _MPFR_PROTO ((mpfr_srcptr, mpfr_srcptr));
-                                           ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:617:24: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_lessequal_p _MPFR_PROTO ((mpfr_srcptr, mpfr_srcptr));
-                        ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:617:37: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_lessequal_p _MPFR_PROTO ((mpfr_srcptr, mpfr_srcptr));
-                                     ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:617:48: error: expression list treated as compound expression in initializer [-fpermissive]
- __MPFR_DECLSPEC int mpfr_lessequal_p _MPFR_PROTO ((mpfr_srcptr, mpfr_srcptr));
-                                                ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:618:26: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_lessgreater_p _MPFR_PROTO((mpfr_srcptr,mpfr_srcptr));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:618:38: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_lessgreater_p _MPFR_PROTO((mpfr_srcptr,mpfr_srcptr));
-                                      ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:618:49: error: expression list treated as compound expression in initializer [-fpermissive]
- __MPFR_DECLSPEC int mpfr_lessgreater_p _MPFR_PROTO((mpfr_srcptr,mpfr_srcptr));
-                                                 ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:619:20: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_equal_p _MPFR_PROTO ((mpfr_srcptr, mpfr_srcptr));
-                    ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:619:33: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_equal_p _MPFR_PROTO ((mpfr_srcptr, mpfr_srcptr));
-                                 ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:619:44: error: expression list treated as compound expression in initializer [-fpermissive]
- __MPFR_DECLSPEC int mpfr_equal_p _MPFR_PROTO ((mpfr_srcptr, mpfr_srcptr));
-                                            ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:620:24: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_unordered_p _MPFR_PROTO ((mpfr_srcptr, mpfr_srcptr));
-                        ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:620:37: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_unordered_p _MPFR_PROTO ((mpfr_srcptr, mpfr_srcptr));
-                                     ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:620:48: error: expression list treated as compound expression in initializer [-fpermissive]
- __MPFR_DECLSPEC int mpfr_unordered_p _MPFR_PROTO ((mpfr_srcptr, mpfr_srcptr));
-                                                ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:622:27: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_atanh _MPFR_PROTO((mpfr_ptr,mpfr_srcptr,mpfr_rnd_t));
-                           ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:623:27: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_acosh _MPFR_PROTO((mpfr_ptr,mpfr_srcptr,mpfr_rnd_t));
-                           ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:624:27: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_asinh _MPFR_PROTO((mpfr_ptr,mpfr_srcptr,mpfr_rnd_t));
-                           ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:625:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_cosh _MPFR_PROTO((mpfr_ptr,mpfr_srcptr, mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:626:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_sinh _MPFR_PROTO((mpfr_ptr,mpfr_srcptr, mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:627:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_tanh _MPFR_PROTO((mpfr_ptr,mpfr_srcptr, mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:628:42: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_sinh_cosh _MPFR_PROTO ((mpfr_ptr, mpfr_ptr,
-                                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:631:27: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_sech _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,mpfr_rnd_t));
-                           ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:632:27: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_csch _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,mpfr_rnd_t));
-                           ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:633:27: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_coth _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,mpfr_rnd_t));
-                           ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:635:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_acos _MPFR_PROTO ((mpfr_ptr,mpfr_srcptr,mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:636:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_asin _MPFR_PROTO ((mpfr_ptr,mpfr_srcptr,mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:637:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_atan _MPFR_PROTO ((mpfr_ptr,mpfr_srcptr,mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:638:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_sin _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:639:40: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_sin_cos _MPFR_PROTO ((mpfr_ptr, mpfr_ptr,
-                                        ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:641:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_cos _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:642:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_tan _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:643:27: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_atan2 _MPFR_PROTO ((mpfr_ptr,mpfr_srcptr,mpfr_srcptr,
-                           ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:643:39: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_atan2 _MPFR_PROTO ((mpfr_ptr,mpfr_srcptr,mpfr_srcptr,
-                                       ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:645:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_sec _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:646:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_csc _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:647:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_cot _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:649:28: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_hypot _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                            ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:649:41: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_hypot _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                                         ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:651:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_erf _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:652:27: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_erfc _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,mpfr_rnd_t));
-                           ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:653:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_cbrt _MPFR_PROTO ((mpfr_ptr,mpfr_srcptr,mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:654:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_root _MPFR_PROTO ((mpfr_ptr,mpfr_srcptr,unsigned long,mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:655:27: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_gamma _MPFR_PROTO((mpfr_ptr,mpfr_srcptr,mpfr_rnd_t));
-                           ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:656:29: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_lngamma _MPFR_PROTO((mpfr_ptr,mpfr_srcptr,mpfr_rnd_t));
-                             ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:657:33: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_lgamma _MPFR_PROTO((mpfr_ptr,int*,mpfr_srcptr,mpfr_rnd_t));
-                                 ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:658:29: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_digamma _MPFR_PROTO((mpfr_ptr,mpfr_srcptr,mpfr_rnd_t));
-                             ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:659:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_zeta _MPFR_PROTO ((mpfr_ptr,mpfr_srcptr,mpfr_rnd_t));
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:663:25: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_j0 _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_rnd_t));
-                         ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:664:25: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_j1 _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_rnd_t));
-                         ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:665:31: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_jn _MPFR_PROTO ((mpfr_ptr, long, mpfr_srcptr,
-                               ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:667:25: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_y0 _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_rnd_t));
-                         ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:668:25: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_y1 _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_rnd_t));
-                         ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:669:31: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_yn _MPFR_PROTO ((mpfr_ptr, long, mpfr_srcptr,
-                               ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:672:25: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_ai _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_rnd_t));
-                         ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:674:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_min _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_srcptr,
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:674:39: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_min _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_srcptr,
-                                       ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:676:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_max _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_srcptr,
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:676:39: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_max _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_srcptr,
-                                       ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:678:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_dim _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_srcptr,
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:678:39: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_dim _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_srcptr,
-                                       ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:681:28: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_mul_z _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                            ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:683:28: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_div_z _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                            ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:685:28: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_add_z _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                            ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:687:28: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_sub_z _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                            ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:689:18: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_cmp_z _MPFR_PROTO ((mpfr_srcptr, mpz_srcptr));
-                  ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:689:41: error: expected primary-expression before ‘)’ token
- __MPFR_DECLSPEC int mpfr_cmp_z _MPFR_PROTO ((mpfr_srcptr, mpz_srcptr));
-                                         ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:689:41: error: expression list treated as compound expression in initializer [-fpermissive]
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:691:28: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_mul_q _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                            ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:693:28: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_div_q _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                            ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:695:28: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_add_q _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                            ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:697:28: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_sub_q _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr,
-                            ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:699:18: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_cmp_q _MPFR_PROTO ((mpfr_srcptr, mpq_srcptr));
-                  ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:699:41: error: expected primary-expression before ‘)’ token
- __MPFR_DECLSPEC int mpfr_cmp_q _MPFR_PROTO ((mpfr_srcptr, mpq_srcptr));
-                                         ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:699:41: error: expression list treated as compound expression in initializer [-fpermissive]
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:701:18: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int mpfr_cmp_f _MPFR_PROTO ((mpfr_srcptr, mpf_srcptr));
-                  ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:701:41: error: expected primary-expression before ‘)’ token
- __MPFR_DECLSPEC int mpfr_cmp_f _MPFR_PROTO ((mpfr_srcptr, mpf_srcptr));
-                                         ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:701:41: error: expression list treated as compound expression in initializer [-fpermissive]
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:703:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_fma _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_srcptr,
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:703:39: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_fma _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_srcptr,
-                                       ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:703:52: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_fma _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_srcptr,
-                                                    ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:705:26: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_fms _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_srcptr,
-                          ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:705:39: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_fms _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_srcptr,
-                                       ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:705:52: error: ‘mpfr_srcptr’ has not been declared
- __MPFR_DECLSPEC int mpfr_fms _MPFR_PROTO ((mpfr_ptr, mpfr_srcptr, mpfr_srcptr,
-                                                    ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:715:30: error: ‘__gmp_const’ has not been declared
- __MPFR_DECLSPEC int  mpfr_strtofr _MPFR_PROTO ((mpfr_ptr, __gmp_const char *,
-                              ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:715:47: error: two or more data types in declaration of ‘parameter’
- __MPFR_DECLSPEC int  mpfr_strtofr _MPFR_PROTO ((mpfr_ptr, __gmp_const char *,
-                                               ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:715:48: error: expected ‘)’ before ‘,’ token
- __MPFR_DECLSPEC int  mpfr_strtofr _MPFR_PROTO ((mpfr_ptr, __gmp_const char *,
-                                                ^
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:715:50: error: expected unqualified-id before ‘char’
- __MPFR_DECLSPEC int  mpfr_strtofr _MPFR_PROTO ((mpfr_ptr, __gmp_const char *,
-                                                  ^~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:720:38: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC void * mpfr_custom_get_significand _MPFR_PROTO ((mpfr_srcptr));
-                                      ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:721:34: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC mpfr_exp_t mpfr_custom_get_exp  _MPFR_PROTO ((mpfr_srcptr));
-                                  ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/mpfr.h:725:28: error: ‘mpfr_srcptr’ was not declared in this scope
- __MPFR_DECLSPEC int    mpfr_custom_get_kind   _MPFR_PROTO ((mpfr_srcptr));
-                            ^~~~~~~~~~~
-In file included from /tools/Xilinx/Vitis_HLS/2021.1/include/hls_fpo.h:189:0,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/hls_half_fpo.h:64,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/hls_half.h:71,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/etc/ap_private.h:91,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/ap_common.h:653,
-                 from /tools/Xilinx/Vitis_HLS/2021.1/include/ap_int.h:55,
-                 from /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/main.cpp:3:
-/tools/Xilinx/Vitis_HLS/2021.1/include/floating_point_v7_0_bitacc_cmodel.h:246:45: error: ‘mpfr_srcptr’ has not been declared
- __XIP_FPO_DLL xip_fpo_exc_t xip_fpo_set_fr      (xip_fpo_ptr, mpfr_srcptr);
-                                             ^~~~~~~~~~~
-/tools/Xilinx/Vitis_HLS/2021.1/include/floating_point_v7_0_bitacc_cmodel.h:247:53: error: ‘mpfr_srcptr’ has not been declared
- __XIP_FPO_DLL xip_fpo_exc_t xip_fpo_fix_set_fr  (xip_fpo_fix_ptr, mpfr_srcptr);
-                                                     ^~~~~~~~~~~
-make: *** [cosim.tv.mk:66: obj/main.cpp_pre.cpp.tb.o] Error 1
-ERROR: [COSIM 212-317] C++ compile error.
-ERROR: [COSIM 212-321] EXE file generate failed.
-ERROR: [COSIM 212-321] EXE file generate failed.
-ERROR: [COSIM 212-331] Aborting co-simulation: C simulation failed, compilation errors.
-ERROR: [COSIM 212-5] *** C/RTL co-simulation file generation failed. ***
-ERROR: [COSIM 212-4] *** C/RTL co-simulation finished: FAIL ***
-INFO: [HLS 200-111] Finished Command cosim_design CPU user time: 5.94 seconds. CPU system time: 0.68 seconds. Elapsed time: 6.66 seconds; current allocated memory: 280.741 MB.
-command 'ap_source' returned error code
-    while executing
-"source run_hls.tcl"
-    invoked from within
-"hls::main run_hls.tcl"
-    ("uplevel" body line 1)
-    invoked from within
-"uplevel 1 hls::main {*}$newargs"
-    (procedure "hls_proc" line 16)
-    invoked from within
-"hls_proc [info nameofexecutable] $argv"
-INFO: [HLS 200-112] Total CPU user time: 13.87 seconds. Total CPU system time: 1.77 seconds. Total elapsed time: 1376.5 seconds; peak allocated memory: 281.925 MB.
-INFO: [Common 17-206] Exiting vitis_hls at Sat Apr 27 17:11:01 2024...
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_482_1'.
+WARNING: [HLS 200-880] The II Violation in module 'process_r' (loop 'VITIS_LOOP_482_1'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('p_Val2_s_write_ln889') of variable 'state.V' on local variable '__Val2__' and 'load' operation ('p_Val2_load_1') on local variable '__Val2__'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-885] The II Violation in module 'process_r' (loop 'VITIS_LOOP_482_1'): Unable to schedule 'load' operation ('tmp.V') on array 'cipher_0_1' due to limited memory ports (II = 2). Please consider using a memory core with more ports or partitioning the array 'cipher_0_1'.
+Resolution: For help on HLS 200-885 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-885.html
+WARNING: [HLS 200-885] The II Violation in module 'process_r' (loop 'VITIS_LOOP_482_1'): Unable to schedule 'load' operation ('tmp.V') on array 'cipher_0_1' due to limited memory ports (II = 3). Please consider using a memory core with more ports or partitioning the array 'cipher_0_1'.
+Resolution: For help on HLS 200-885 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-885.html
+WARNING: [HLS 200-885] The II Violation in module 'process_r' (loop 'VITIS_LOOP_482_1'): Unable to schedule 'load' operation ('tmp.V') on array 'cipher_0_1' due to limited memory ports (II = 4). Please consider using a memory core with more ports or partitioning the array 'cipher_0_1'.
+Resolution: For help on HLS 200-885 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-885.html
+WARNING: [HLS 200-885] The II Violation in module 'process_r' (loop 'VITIS_LOOP_482_1'): Unable to schedule 'load' operation ('tmp.V') on array 'cipher_0_1' due to limited memory ports (II = 7). Please consider using a memory core with more ports or partitioning the array 'cipher_0_1'.
+Resolution: For help on HLS 200-885 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-885.html
+WARNING: [HLS 200-885] The II Violation in module 'process_r' (loop 'VITIS_LOOP_482_1'): Unable to schedule 'load' operation ('tmp.V') on array 'cipher_0_1' due to limited memory ports (II = 9). Please consider using a memory core with more ports or partitioning the array 'cipher_0_1'.
+Resolution: For help on HLS 200-885 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-885.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 10, Depth = 11, loop 'VITIS_LOOP_482_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.5 seconds. CPU system time: 0 seconds. Elapsed time: 0.5 seconds; current allocated memory: 332.585 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.18 seconds. CPU system time: 0 seconds. Elapsed time: 0.19 seconds; current allocated memory: 333.577 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'wrapper' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.22 seconds. CPU system time: 0 seconds. Elapsed time: 0.22 seconds; current allocated memory: 333.688 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 333.861 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'updateKey' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'updateKey' pipeline 'VITIS_LOOP_453_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'updateKey'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.13 seconds. CPU system time: 0 seconds. Elapsed time: 0.14 seconds; current allocated memory: 334.847 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'process_r' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'process_r' pipeline 'VITIS_LOOP_482_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mux_164_128_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'process_r'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.13 seconds. CPU system time: 0 seconds. Elapsed time: 0.14 seconds; current allocated memory: 338.305 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'wrapper' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'wrapper/intext' to 'ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'wrapper/hashsubkey' to 'ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'wrapper/key' to 'ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'wrapper/j_0' to 'ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'wrapper/tag' to 'ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'wrapper/outStrm_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on function 'wrapper' to 'ap_ctrl_hs'.
+WARNING: [RTGEN 206-101] Port 'wrapper/intext' has no fanin or fanout and is left dangling.
+               Please use C simulation to confirm this function argument can be read from or written to.
+WARNING: [RTGEN 206-101] Port 'wrapper/hashsubkey' has no fanin or fanout and is left dangling.
+               Please use C simulation to confirm this function argument can be read from or written to.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'wrapper'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.43 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.45 seconds; current allocated memory: 342.587 MB.
+INFO: [RTMG 210-279] Implementing memory 'wrapper_updateKey_Rcon' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'wrapper_process_r_cipher_0_0' using distributed ROMs.
+INFO: [RTMG 210-279] Implementing memory 'wrapper_cipher_0_1' using distributed ROMs.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.5 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.52 seconds; current allocated memory: 344.594 MB.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.17 seconds. CPU system time: 0 seconds. Elapsed time: 0.17 seconds; current allocated memory: 347.471 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for wrapper.
+INFO: [VLOG 209-307] Generating Verilog RTL for wrapper.
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were NOT satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 534.47 MHz
+INFO: [HLS 200-111] Finished Command csynth_design CPU user time: 9.44 seconds. CPU system time: 0.7 seconds. Elapsed time: 73.06 seconds; current allocated memory: 347.457 MB.
+INFO: [HLS 200-112] Total CPU user time: 14.14 seconds. Total CPU system time: 1.39 seconds. Total elapsed time: 102.04 seconds; peak allocated memory: 347.471 MB.
+INFO: [Common 17-206] Exiting vitis_hls at Tue Apr 30 15:54:45 2024...

@@ -1,14 +1,14 @@
 {"sourceFile": [{
       "name": "",
       "directive": [{
-          "functionName": "auth_test",
+          "functionName": "wrapper",
           "label": "",
           "functionLabel": "",
           "pragma": {
             "name": "TOP",
             "option": [{
                 "name": "name",
-                "value": "auth_test"
+                "value": "wrapper"
               }]
           }
         }]

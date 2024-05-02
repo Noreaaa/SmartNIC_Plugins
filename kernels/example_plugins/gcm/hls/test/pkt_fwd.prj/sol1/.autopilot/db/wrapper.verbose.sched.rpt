@@ -1,0 +1,171 @@
+
+
+================================================================
+== Vitis HLS Report for 'wrapper'
+================================================================
+* Date:           Tue Apr 30 15:54:43 2024
+
+* Version:        2021.1 (Build 3247384 on Thu Jun 10 19:36:07 MDT 2021)
+* Project:        pkt_fwd.prj
+* Solution:       sol1 (Vivado IP Flow Target)
+* Product family: virtexuplus
+* Target device:  xcvu23p-vsva1365-2LV-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  2.50 ns|  1.871 ns|     0.68 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |      119|      119|  0.297 us|  0.297 us|  120|  120|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        N/A
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 1
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 0
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 5
+* Pipeline : 0
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 4 
+4 --> 5 
+5 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 0.38>
+ST_1 : Operation 6 [1/1] (0.00ns)   --->   "%key_read = read i128 @_ssdm_op_Read.ap_auto.i128, i128 %key"   --->   Operation 6 'read' 'key_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 7 [2/2] (0.38ns)   --->   "%call_ret = call i1408 @updateKey, i128 %key_read, i8 %cipher_0_1, i8 %Rcon" [.././authenticate.hpp:38]   --->   Operation 7 'call' 'call_ret' <Predicate = true> <Delay = 0.38> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+
+State 2 <SV = 1> <Delay = 0.00>
+ST_2 : Operation 8 [1/2] (0.00ns)   --->   "%call_ret = call i1408 @updateKey, i128 %key_read, i8 %cipher_0_1, i8 %Rcon" [.././authenticate.hpp:38]   --->   Operation 8 'call' 'call_ret' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+ST_2 : Operation 9 [1/1] (0.00ns)   --->   "%cipher_key_list_V_0 = extractvalue i1408 %call_ret" [.././authenticate.hpp:38]   --->   Operation 9 'extractvalue' 'cipher_key_list_V_0' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 10 [1/1] (0.00ns)   --->   "%cipher_key_list_V_1 = extractvalue i1408 %call_ret" [.././authenticate.hpp:38]   --->   Operation 10 'extractvalue' 'cipher_key_list_V_1' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 11 [1/1] (0.00ns)   --->   "%cipher_key_list_V_2 = extractvalue i1408 %call_ret" [.././authenticate.hpp:38]   --->   Operation 11 'extractvalue' 'cipher_key_list_V_2' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 12 [1/1] (0.00ns)   --->   "%cipher_key_list_V_3 = extractvalue i1408 %call_ret" [.././authenticate.hpp:38]   --->   Operation 12 'extractvalue' 'cipher_key_list_V_3' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 13 [1/1] (0.00ns)   --->   "%cipher_key_list_V_4 = extractvalue i1408 %call_ret" [.././authenticate.hpp:38]   --->   Operation 13 'extractvalue' 'cipher_key_list_V_4' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 14 [1/1] (0.00ns)   --->   "%cipher_key_list_V_5 = extractvalue i1408 %call_ret" [.././authenticate.hpp:38]   --->   Operation 14 'extractvalue' 'cipher_key_list_V_5' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 15 [1/1] (0.00ns)   --->   "%cipher_key_list_V_6 = extractvalue i1408 %call_ret" [.././authenticate.hpp:38]   --->   Operation 15 'extractvalue' 'cipher_key_list_V_6' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 16 [1/1] (0.00ns)   --->   "%cipher_key_list_V_7 = extractvalue i1408 %call_ret" [.././authenticate.hpp:38]   --->   Operation 16 'extractvalue' 'cipher_key_list_V_7' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 17 [1/1] (0.00ns)   --->   "%cipher_key_list_V_8 = extractvalue i1408 %call_ret" [.././authenticate.hpp:38]   --->   Operation 17 'extractvalue' 'cipher_key_list_V_8' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 18 [1/1] (0.00ns)   --->   "%cipher_key_list_V_9 = extractvalue i1408 %call_ret" [.././authenticate.hpp:38]   --->   Operation 18 'extractvalue' 'cipher_key_list_V_9' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 19 [1/1] (0.00ns)   --->   "%cipher_key_list_V_10 = extractvalue i1408 %call_ret" [.././authenticate.hpp:38]   --->   Operation 19 'extractvalue' 'cipher_key_list_V_10' <Predicate = true> <Delay = 0.00>
+
+State 3 <SV = 2> <Delay = 0.68>
+ST_3 : Operation 20 [1/1] (0.00ns)   --->   "%j_0_read = read i128 @_ssdm_op_Read.ap_auto.i128, i128 %j_0"   --->   Operation 20 'read' 'j_0_read' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 21 [2/2] (0.68ns)   --->   "%gctr_out_V = call i128 @process, i128 %cipher_key_list_V_0, i128 %cipher_key_list_V_1, i128 %cipher_key_list_V_2, i128 %cipher_key_list_V_3, i128 %cipher_key_list_V_4, i128 %cipher_key_list_V_5, i128 %cipher_key_list_V_6, i128 %cipher_key_list_V_7, i128 %cipher_key_list_V_8, i128 %cipher_key_list_V_9, i128 %cipher_key_list_V_10, i128 %j_0_read, i8 %cipher_0_1, i16 %cipher_0_0" [.././authenticate.hpp:39]   --->   Operation 21 'call' 'gctr_out_V' <Predicate = true> <Delay = 0.68> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+
+State 4 <SV = 3> <Delay = 0.00>
+ST_4 : Operation 22 [1/2] (0.00ns)   --->   "%gctr_out_V = call i128 @process, i128 %cipher_key_list_V_0, i128 %cipher_key_list_V_1, i128 %cipher_key_list_V_2, i128 %cipher_key_list_V_3, i128 %cipher_key_list_V_4, i128 %cipher_key_list_V_5, i128 %cipher_key_list_V_6, i128 %cipher_key_list_V_7, i128 %cipher_key_list_V_8, i128 %cipher_key_list_V_9, i128 %cipher_key_list_V_10, i128 %j_0_read, i8 %cipher_0_1, i16 %cipher_0_0" [.././authenticate.hpp:39]   --->   Operation 22 'call' 'gctr_out_V' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+ST_4 : Operation 23 [1/1] (0.00ns)   --->   "%write_ln40 = write void @_ssdm_op_Write.ap_auto.i128P0A, i128 %tag, i128 %gctr_out_V" [.././authenticate.hpp:40]   --->   Operation 23 'write' 'write_ln40' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 24 [2/2] (0.00ns)   --->   "%write_ln174 = write void @_ssdm_op_Write.axis.volatile.i128P128A, i128 %outStrm_V, i128 %gctr_out_V" [/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:174]   --->   Operation 24 'write' 'write_ln174' <Predicate = true> <Delay = 0.00> <CoreInst = "axis">   --->   Core 123 'axis' <Latency = 0> <II = 1> <Delay = 1.00> <Adapter> <Opcode : >
+
+State 5 <SV = 4> <Delay = 0.00>
+ST_5 : Operation 25 [1/1] (0.00ns)   --->   "%spectopmodule_ln0 = spectopmodule void @_ssdm_op_SpecTopModule, void @empty_3"   --->   Operation 25 'spectopmodule' 'spectopmodule_ln0' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 26 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i128 %intext"   --->   Operation 26 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 27 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i128 %intext, void @empty, i32 0, i32 0, void @empty_0, i32 0, i32 0, void @empty_0, void @empty_0, void @empty_0, i32 0, i32 0, i32 0, i32 0, void @empty_0, void @empty_0"   --->   Operation 27 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 28 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i128 %hashsubkey"   --->   Operation 28 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 29 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i128 %hashsubkey, void @empty, i32 0, i32 0, void @empty_0, i32 0, i32 0, void @empty_0, void @empty_0, void @empty_0, i32 0, i32 0, i32 0, i32 0, void @empty_0, void @empty_0"   --->   Operation 29 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 30 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i128 %key"   --->   Operation 30 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 31 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i128 %key, void @empty, i32 0, i32 0, void @empty_0, i32 0, i32 0, void @empty_0, void @empty_0, void @empty_0, i32 0, i32 0, i32 0, i32 0, void @empty_0, void @empty_0"   --->   Operation 31 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 32 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i128 %j_0"   --->   Operation 32 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 33 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i128 %j_0, void @empty, i32 0, i32 0, void @empty_0, i32 0, i32 0, void @empty_0, void @empty_0, void @empty_0, i32 0, i32 0, i32 0, i32 0, void @empty_0, void @empty_0"   --->   Operation 33 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 34 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i128 %tag"   --->   Operation 34 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 35 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i128 %tag, void @empty, i32 0, i32 0, void @empty_0, i32 0, i32 0, void @empty_0, void @empty_0, void @empty_0, i32 0, i32 0, i32 0, i32 0, void @empty_0, void @empty_0"   --->   Operation 35 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 36 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i128 %outStrm_V, void @empty_1, i32 1, i32 1, void @empty_2, i32 0, i32 0, void @empty_0, void @empty_0, void @empty_0, i32 0, i32 0, i32 0, i32 0, void @empty_0, void @empty_0"   --->   Operation 36 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 37 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i128 %outStrm_V"   --->   Operation 37 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 38 [1/1] (0.00ns)   --->   "%specmemcore_ln38 = specmemcore void @_ssdm_op_SpecMemCore, i8 %cipher_0_1, i64 666, i64 39, i64 18446744073709551615" [.././aes.hpp:38]   --->   Operation 38 'specmemcore' 'specmemcore_ln38' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 39 [1/1] (0.00ns)   --->   "%specmemcore_ln44 = specmemcore void @_ssdm_op_SpecMemCore, i16 %cipher_0_0, i64 666, i64 39, i64 18446744073709551615" [.././aes.hpp:44]   --->   Operation 39 'specmemcore' 'specmemcore_ln44' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 40 [1/2] (0.00ns)   --->   "%write_ln174 = write void @_ssdm_op_Write.axis.volatile.i128P128A, i128 %outStrm_V, i128 %gctr_out_V" [/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_stream_39.h:174]   --->   Operation 40 'write' 'write_ln174' <Predicate = true> <Delay = 0.00> <CoreInst = "axis">   --->   Core 123 'axis' <Latency = 0> <II = 1> <Delay = 1.00> <Adapter> <Opcode : >
+ST_5 : Operation 41 [1/1] (0.00ns)   --->   "%ret_ln37 = ret" [../wrapper.cpp:37]   --->   Operation 41 'ret' 'ret_ln37' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 2.5ns, clock uncertainty: 0.675ns.
+
+ <State 1>: 0.387ns
+The critical path consists of the following:
+	wire read operation ('key_read') on port 'key' [12]  (0 ns)
+	'call' operation ('call_ret', .././authenticate.hpp:38) to 'updateKey' [27]  (0.387 ns)
+
+ <State 2>: 0ns
+The critical path consists of the following:
+
+ <State 3>: 0.687ns
+The critical path consists of the following:
+	wire read operation ('j_0_read') on port 'j_0' [11]  (0 ns)
+	'call' operation ('gctr_out.V', .././authenticate.hpp:39) to 'process' [39]  (0.687 ns)
+
+ <State 4>: 0ns
+The critical path consists of the following:
+
+ <State 5>: 0ns
+The critical path consists of the following:
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+	State 4
+	State 5
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

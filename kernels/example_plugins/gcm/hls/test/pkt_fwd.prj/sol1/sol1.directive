@@ -1,8 +1,8 @@
 <AutoPilot:ProjectResources xmlns:AutoPilot="com.autoesl.autopilot.ui.directiveView">
     <sourceFile name="">
-        <directive functionName="auth_test" label="" functionLabel="">
+        <directive functionName="wrapper" label="" functionLabel="">
             <pragma name="TOP">
-                <option name="name" value="auth_test"/>
+                <option name="name" value="wrapper"/>
             </pragma>
         </directive>
     </sourceFile>

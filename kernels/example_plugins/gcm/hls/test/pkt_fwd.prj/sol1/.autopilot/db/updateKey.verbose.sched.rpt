@@ -1,0 +1,246 @@
+
+
+================================================================
+== Vitis HLS Report for 'updateKey'
+================================================================
+* Date:           Tue Apr 30 15:54:42 2024
+
+* Version:        2021.1 (Build 3247384 on Thu Jun 10 19:36:07 MDT 2021)
+* Project:        pkt_fwd.prj
+* Solution:       sol1 (Vivado IP Flow Target)
+* Product family: virtexuplus
+* Target device:  xcvu23p-vsva1365-2LV-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  2.50 ns|  1.871 ns|     0.68 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+-----+-----+---------+
+    |  Latency (cycles) |   Latency (absolute)  |  Interval | Pipeline|
+    |   min   |   max   |    min    |    max    | min | max |   Type  |
+    +---------+---------+-----------+-----------+-----+-----+---------+
+    |       13|       13|  32.500 ns|  32.500 ns|   13|   13|       no|
+    +---------+---------+-----------+-----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                    |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |      Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_453_1  |       11|       11|         3|          1|          1|    10|       yes|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 2
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
++ Individual pipeline summary: 
+  * Pipeline-0: initiation interval (II) = 1, depth = 3
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 3
+* Pipeline : 1
+  Pipeline-0 : II = 1, D = 3, States = { 1 2 3 }
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 1.37>
+ST_1 : Operation 6 [1/1] (0.00ns)   --->   "%p_Val2_s = alloca i32 1"   --->   Operation 6 'alloca' 'p_Val2_s' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 7 [1/1] (0.00ns)   --->   "%lhs = alloca i32 1"   --->   Operation 7 'alloca' 'lhs' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 8 [1/1] (0.00ns)   --->   "%lastRound_V = alloca i32 1"   --->   Operation 8 'alloca' 'lastRound_V' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 9 [1/1] (0.00ns)   --->   "%lastRound_V_1 = alloca i32 1"   --->   Operation 9 'alloca' 'lastRound_V_1' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 10 [1/1] (0.00ns)   --->   "%lastRound_V_2 = alloca i32 1"   --->   Operation 10 'alloca' 'lastRound_V_2' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 11 [1/1] (0.00ns)   --->   "%lastRound_V_3 = alloca i32 1"   --->   Operation 11 'alloca' 'lastRound_V_3' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 12 [1/1] (0.00ns)   --->   "%lastRound_V_4 = alloca i32 1"   --->   Operation 12 'alloca' 'lastRound_V_4' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 13 [1/1] (0.00ns)   --->   "%lastRound_V_5 = alloca i32 1"   --->   Operation 13 'alloca' 'lastRound_V_5' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 14 [1/1] (0.00ns)   --->   "%lastRound_V_6 = alloca i32 1"   --->   Operation 14 'alloca' 'lastRound_V_6' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 15 [1/1] (0.00ns)   --->   "%lastRound_V_7 = alloca i32 1"   --->   Operation 15 'alloca' 'lastRound_V_7' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 16 [1/1] (0.00ns)   --->   "%lastRound_V_8 = alloca i32 1"   --->   Operation 16 'alloca' 'lastRound_V_8' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 17 [1/1] (0.00ns)   --->   "%lastRound_V_9 = alloca i32 1"   --->   Operation 17 'alloca' 'lastRound_V_9' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 18 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i8 %cipher_0_1, i64 666, i64 39, i64 18446744073709551615"   --->   Operation 18 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 19 [1/1] (0.00ns)   --->   "%cipherkey_read = read i128 @_ssdm_op_Read.ap_auto.i128, i128 %cipherkey" [.././aes.hpp:451]   --->   Operation 19 'read' 'cipherkey_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 20 [1/1] (0.38ns)   --->   "%store_ln453 = store i4 1, i4 %lhs" [.././aes.hpp:453]   --->   Operation 20 'store' 'store_ln453' <Predicate = true> <Delay = 0.38>
+ST_1 : Operation 21 [1/1] (0.38ns)   --->   "%store_ln453 = store i128 %cipherkey_read, i128 %p_Val2_s" [.././aes.hpp:453]   --->   Operation 21 'store' 'store_ln453' <Predicate = true> <Delay = 0.38>
+ST_1 : Operation 22 [1/1] (0.00ns)   --->   "%br_ln453 = br void" [.././aes.hpp:453]   --->   Operation 22 'br' 'br_ln453' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 23 [1/1] (0.00ns)   --->   "%iter_V = load i4 %lhs"   --->   Operation 23 'load' 'iter_V' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 24 [1/1] (0.65ns)   --->   "%icmp_ln1057 = icmp_eq  i4 %iter_V, i4 11"   --->   Operation 24 'icmp' 'icmp_ln1057' <Predicate = true> <Delay = 0.65> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.65> <FuncUnit> <Opcode : 'icmp'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 25 [1/1] (0.00ns)   --->   "%empty = speclooptripcount i32 @_ssdm_op_SpecLoopTripCount, i64 10, i64 10, i64 10"   --->   Operation 25 'speclooptripcount' 'empty' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 26 [1/1] (0.00ns)   --->   "%br_ln453 = br i1 %icmp_ln1057, void %.split, void" [.././aes.hpp:453]   --->   Operation 26 'br' 'br_ln453' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 27 [1/1] (0.70ns)   --->   "%ret = add i4 %iter_V, i4 15"   --->   Operation 27 'add' 'ret' <Predicate = (!icmp_ln1057)> <Delay = 0.70> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 28 [1/1] (0.00ns)   --->   "%zext_ln573 = zext i4 %ret"   --->   Operation 28 'zext' 'zext_ln573' <Predicate = (!icmp_ln1057)> <Delay = 0.00>
+ST_1 : Operation 29 [1/1] (0.00ns)   --->   "%Rcon_addr = getelementptr i8 %Rcon, i64 0, i64 %zext_ln573" [.././aes.hpp:459]   --->   Operation 29 'getelementptr' 'Rcon_addr' <Predicate = (!icmp_ln1057)> <Delay = 0.00>
+ST_1 : Operation 30 [2/2] (0.66ns)   --->   "%rhs_V = load i4 %Rcon_addr"   --->   Operation 30 'load' 'rhs_V' <Predicate = (!icmp_ln1057)> <Delay = 0.66> <CoreInst = "ROM">   --->   Core 101 'ROM' <Latency = 1> <II = 1> <Delay = 0.66> <Storage> <Opcode : 'load'> <Ports = 0> <Width = 8> <Depth = 10> <ROM>
+ST_1 : Operation 31 [1/1] (0.63ns)   --->   "%switch_ln414 = switch i4 %iter_V, void %branch10, i4 1, void %.split..split21_crit_edge, i4 2, void %branch2, i4 3, void %branch3, i4 4, void %branch4, i4 5, void %branch5, i4 6, void %branch6, i4 7, void %branch7, i4 8, void %branch8, i4 9, void %branch9"   --->   Operation 31 'switch' 'switch_ln414' <Predicate = (!icmp_ln1057)> <Delay = 0.63>
+ST_1 : Operation 32 [1/1] (0.70ns)   --->   "%add_ln870 = add i4 %iter_V, i4 1"   --->   Operation 32 'add' 'add_ln870' <Predicate = (!icmp_ln1057)> <Delay = 0.70> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 33 [1/1] (0.38ns)   --->   "%store_ln870 = store i4 %add_ln870, i4 %lhs"   --->   Operation 33 'store' 'store_ln870' <Predicate = (!icmp_ln1057)> <Delay = 0.38>
+
+State 2 <SV = 1> <Delay = 0.66>
+ST_2 : Operation 34 [1/1] (0.00ns)   --->   "%p_Val2_load = load i128 %p_Val2_s"   --->   Operation 34 'load' 'p_Val2_load' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 35 [1/1] (0.00ns)   --->   "%round_tmp_V = partselect i32 @_ssdm_op_PartSelect.i32.i128.i32.i32, i128 %p_Val2_load, i32 96, i32 127"   --->   Operation 35 'partselect' 'round_tmp_V' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 36 [1/1] (0.00ns)   --->   "%tmp = partselect i8 @_ssdm_op_PartSelect.i8.i128.i32.i32, i128 %p_Val2_load, i32 96, i32 103"   --->   Operation 36 'partselect' 'tmp' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 37 [1/1] (0.00ns)   --->   "%p_Result_s = partselect i8 @_ssdm_op_PartSelect.i8.i128.i32.i32, i128 %p_Val2_load, i32 104, i32 111"   --->   Operation 37 'partselect' 'p_Result_s' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 38 [1/1] (0.00ns)   --->   "%zext_ln708 = zext i8 %p_Result_s"   --->   Operation 38 'zext' 'zext_ln708' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 39 [1/1] (0.00ns)   --->   "%cipher_0_1_addr = getelementptr i8 %cipher_0_1, i64 0, i64 %zext_ln708" [.././aes.hpp:459]   --->   Operation 39 'getelementptr' 'cipher_0_1_addr' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 40 [2/2] (0.62ns)   --->   "%lhs_V = load i8 %cipher_0_1_addr"   --->   Operation 40 'load' 'lhs_V' <Predicate = true> <Delay = 0.62> <CoreInst = "ROM_nP_LUTRAM">   --->   Core 108 'ROM_nP_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load'> <Ports = 0> <Width = 8> <Depth = 256> <ROM>
+ST_2 : Operation 41 [1/2] (0.66ns)   --->   "%rhs_V = load i4 %Rcon_addr"   --->   Operation 41 'load' 'rhs_V' <Predicate = true> <Delay = 0.66> <CoreInst = "ROM">   --->   Core 101 'ROM' <Latency = 1> <II = 1> <Delay = 0.66> <Storage> <Opcode : 'load'> <Ports = 0> <Width = 8> <Depth = 10> <ROM>
+ST_2 : Operation 42 [1/1] (0.00ns)   --->   "%p_Result_2 = partselect i8 @_ssdm_op_PartSelect.i8.i128.i32.i32, i128 %p_Val2_load, i32 112, i32 119"   --->   Operation 42 'partselect' 'p_Result_2' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 43 [1/1] (0.00ns)   --->   "%zext_ln708_1 = zext i8 %p_Result_2"   --->   Operation 43 'zext' 'zext_ln708_1' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 44 [1/1] (0.00ns)   --->   "%cipher_0_1_addr_1 = getelementptr i8 %cipher_0_1, i64 0, i64 %zext_ln708_1"   --->   Operation 44 'getelementptr' 'cipher_0_1_addr_1' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 45 [2/2] (0.62ns)   --->   "%cipher_0_1_load = load i8 %cipher_0_1_addr_1"   --->   Operation 45 'load' 'cipher_0_1_load' <Predicate = true> <Delay = 0.62> <CoreInst = "ROM_nP_LUTRAM">   --->   Core 108 'ROM_nP_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load'> <Ports = 0> <Width = 8> <Depth = 256> <ROM>
+ST_2 : Operation 46 [1/1] (0.00ns)   --->   "%p_Result_4 = partselect i8 @_ssdm_op_PartSelect.i8.i128.i32.i32, i128 %p_Val2_load, i32 120, i32 127"   --->   Operation 46 'partselect' 'p_Result_4' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 47 [1/1] (0.00ns)   --->   "%zext_ln708_2 = zext i8 %p_Result_4"   --->   Operation 47 'zext' 'zext_ln708_2' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 48 [1/1] (0.00ns)   --->   "%cipher_0_1_addr_2 = getelementptr i8 %cipher_0_1, i64 0, i64 %zext_ln708_2"   --->   Operation 48 'getelementptr' 'cipher_0_1_addr_2' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 49 [2/2] (0.62ns)   --->   "%cipher_0_1_load_1 = load i8 %cipher_0_1_addr_2"   --->   Operation 49 'load' 'cipher_0_1_load_1' <Predicate = true> <Delay = 0.62> <CoreInst = "ROM_nP_LUTRAM">   --->   Core 108 'ROM_nP_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load'> <Ports = 0> <Width = 8> <Depth = 256> <ROM>
+ST_2 : Operation 50 [1/1] (0.00ns)   --->   "%zext_ln708_3 = zext i8 %tmp"   --->   Operation 50 'zext' 'zext_ln708_3' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 51 [1/1] (0.00ns)   --->   "%cipher_0_1_addr_3 = getelementptr i8 %cipher_0_1, i64 0, i64 %zext_ln708_3"   --->   Operation 51 'getelementptr' 'cipher_0_1_addr_3' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 52 [2/2] (0.62ns)   --->   "%cipher_0_1_load_2 = load i8 %cipher_0_1_addr_3"   --->   Operation 52 'load' 'cipher_0_1_load_2' <Predicate = true> <Delay = 0.62> <CoreInst = "ROM_nP_LUTRAM">   --->   Core 108 'ROM_nP_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load'> <Ports = 0> <Width = 8> <Depth = 256> <ROM>
+ST_2 : Operation 53 [1/1] (0.00ns)   --->   "%p_Result_1 = partselect i32 @_ssdm_op_PartSelect.i32.i128.i32.i32, i128 %p_Val2_load, i32 32, i32 63"   --->   Operation 53 'partselect' 'p_Result_1' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 54 [1/1] (0.00ns)   --->   "%p_Result_3 = partselect i32 @_ssdm_op_PartSelect.i32.i128.i32.i32, i128 %p_Val2_load, i32 64, i32 95"   --->   Operation 54 'partselect' 'p_Result_3' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 91 [1/1] (0.00ns)   --->   "%lastRound_V_load = load i128 %lastRound_V" [.././aes.hpp:471]   --->   Operation 91 'load' 'lastRound_V_load' <Predicate = (icmp_ln1057)> <Delay = 0.00>
+ST_2 : Operation 92 [1/1] (0.00ns)   --->   "%lastRound_V_1_load = load i128 %lastRound_V_1" [.././aes.hpp:471]   --->   Operation 92 'load' 'lastRound_V_1_load' <Predicate = (icmp_ln1057)> <Delay = 0.00>
+ST_2 : Operation 93 [1/1] (0.00ns)   --->   "%lastRound_V_2_load = load i128 %lastRound_V_2" [.././aes.hpp:471]   --->   Operation 93 'load' 'lastRound_V_2_load' <Predicate = (icmp_ln1057)> <Delay = 0.00>
+ST_2 : Operation 94 [1/1] (0.00ns)   --->   "%lastRound_V_3_load = load i128 %lastRound_V_3" [.././aes.hpp:471]   --->   Operation 94 'load' 'lastRound_V_3_load' <Predicate = (icmp_ln1057)> <Delay = 0.00>
+ST_2 : Operation 95 [1/1] (0.00ns)   --->   "%lastRound_V_4_load = load i128 %lastRound_V_4" [.././aes.hpp:471]   --->   Operation 95 'load' 'lastRound_V_4_load' <Predicate = (icmp_ln1057)> <Delay = 0.00>
+ST_2 : Operation 96 [1/1] (0.00ns)   --->   "%lastRound_V_5_load = load i128 %lastRound_V_5" [.././aes.hpp:471]   --->   Operation 96 'load' 'lastRound_V_5_load' <Predicate = (icmp_ln1057)> <Delay = 0.00>
+ST_2 : Operation 97 [1/1] (0.00ns)   --->   "%lastRound_V_6_load = load i128 %lastRound_V_6" [.././aes.hpp:471]   --->   Operation 97 'load' 'lastRound_V_6_load' <Predicate = (icmp_ln1057)> <Delay = 0.00>
+ST_2 : Operation 98 [1/1] (0.00ns)   --->   "%lastRound_V_7_load = load i128 %lastRound_V_7" [.././aes.hpp:471]   --->   Operation 98 'load' 'lastRound_V_7_load' <Predicate = (icmp_ln1057)> <Delay = 0.00>
+ST_2 : Operation 99 [1/1] (0.00ns)   --->   "%lastRound_V_8_load = load i128 %lastRound_V_8" [.././aes.hpp:471]   --->   Operation 99 'load' 'lastRound_V_8_load' <Predicate = (icmp_ln1057)> <Delay = 0.00>
+ST_2 : Operation 100 [1/1] (0.00ns)   --->   "%lastRound_V_9_load = load i128 %lastRound_V_9" [.././aes.hpp:471]   --->   Operation 100 'load' 'lastRound_V_9_load' <Predicate = (icmp_ln1057)> <Delay = 0.00>
+ST_2 : Operation 101 [1/1] (0.00ns)   --->   "%mrv = insertvalue i1408 <undef>, i128 %cipherkey_read" [.././aes.hpp:471]   --->   Operation 101 'insertvalue' 'mrv' <Predicate = (icmp_ln1057)> <Delay = 0.00>
+ST_2 : Operation 102 [1/1] (0.00ns)   --->   "%mrv_1 = insertvalue i1408 %mrv, i128 %lastRound_V_3_load" [.././aes.hpp:471]   --->   Operation 102 'insertvalue' 'mrv_1' <Predicate = (icmp_ln1057)> <Delay = 0.00>
+ST_2 : Operation 103 [1/1] (0.00ns)   --->   "%mrv_2 = insertvalue i1408 %mrv_1, i128 %lastRound_V_6_load" [.././aes.hpp:471]   --->   Operation 103 'insertvalue' 'mrv_2' <Predicate = (icmp_ln1057)> <Delay = 0.00>
+ST_2 : Operation 104 [1/1] (0.00ns)   --->   "%mrv_3 = insertvalue i1408 %mrv_2, i128 %lastRound_V_9_load" [.././aes.hpp:471]   --->   Operation 104 'insertvalue' 'mrv_3' <Predicate = (icmp_ln1057)> <Delay = 0.00>
+ST_2 : Operation 105 [1/1] (0.00ns)   --->   "%mrv_4 = insertvalue i1408 %mrv_3, i128 %lastRound_V_8_load" [.././aes.hpp:471]   --->   Operation 105 'insertvalue' 'mrv_4' <Predicate = (icmp_ln1057)> <Delay = 0.00>
+ST_2 : Operation 106 [1/1] (0.00ns)   --->   "%mrv_5 = insertvalue i1408 %mrv_4, i128 %lastRound_V_7_load" [.././aes.hpp:471]   --->   Operation 106 'insertvalue' 'mrv_5' <Predicate = (icmp_ln1057)> <Delay = 0.00>
+ST_2 : Operation 107 [1/1] (0.00ns)   --->   "%mrv_6 = insertvalue i1408 %mrv_5, i128 %lastRound_V_5_load" [.././aes.hpp:471]   --->   Operation 107 'insertvalue' 'mrv_6' <Predicate = (icmp_ln1057)> <Delay = 0.00>
+ST_2 : Operation 108 [1/1] (0.00ns)   --->   "%mrv_7 = insertvalue i1408 %mrv_6, i128 %lastRound_V_4_load" [.././aes.hpp:471]   --->   Operation 108 'insertvalue' 'mrv_7' <Predicate = (icmp_ln1057)> <Delay = 0.00>
+ST_2 : Operation 109 [1/1] (0.00ns)   --->   "%mrv_8 = insertvalue i1408 %mrv_7, i128 %lastRound_V_2_load" [.././aes.hpp:471]   --->   Operation 109 'insertvalue' 'mrv_8' <Predicate = (icmp_ln1057)> <Delay = 0.00>
+ST_2 : Operation 110 [1/1] (0.00ns)   --->   "%mrv_9 = insertvalue i1408 %mrv_8, i128 %lastRound_V_1_load" [.././aes.hpp:471]   --->   Operation 110 'insertvalue' 'mrv_9' <Predicate = (icmp_ln1057)> <Delay = 0.00>
+ST_2 : Operation 111 [1/1] (0.00ns)   --->   "%mrv_s = insertvalue i1408 %mrv_9, i128 %lastRound_V_load" [.././aes.hpp:471]   --->   Operation 111 'insertvalue' 'mrv_s' <Predicate = (icmp_ln1057)> <Delay = 0.00>
+ST_2 : Operation 112 [1/1] (0.00ns)   --->   "%ret_ln471 = ret i1408 %mrv_s" [.././aes.hpp:471]   --->   Operation 112 'ret' 'ret_ln471' <Predicate = (icmp_ln1057)> <Delay = 0.00>
+
+State 3 <SV = 2> <Delay = 1.87>
+ST_3 : Operation 55 [1/1] (0.00ns)   --->   "%specpipeline_ln674 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, void @empty_0"   --->   Operation 55 'specpipeline' 'specpipeline_ln674' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 56 [1/1] (0.00ns)   --->   "%specloopname_ln674 = specloopname void @_ssdm_op_SpecLoopName, void @empty_4"   --->   Operation 56 'specloopname' 'specloopname_ln674' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 57 [1/2] (0.62ns)   --->   "%lhs_V = load i8 %cipher_0_1_addr"   --->   Operation 57 'load' 'lhs_V' <Predicate = true> <Delay = 0.62> <CoreInst = "ROM_nP_LUTRAM">   --->   Core 108 'ROM_nP_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load'> <Ports = 0> <Width = 8> <Depth = 256> <ROM>
+ST_3 : Operation 58 [1/1] (0.00ns) (grouped into LUT with out node xor_ln1529)   --->   "%ret_1 = xor i8 %rhs_V, i8 %lhs_V"   --->   Operation 58 'xor' 'ret_1' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 74 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.21> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_3 : Operation 59 [1/2] (0.62ns)   --->   "%cipher_0_1_load = load i8 %cipher_0_1_addr_1"   --->   Operation 59 'load' 'cipher_0_1_load' <Predicate = true> <Delay = 0.62> <CoreInst = "ROM_nP_LUTRAM">   --->   Core 108 'ROM_nP_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load'> <Ports = 0> <Width = 8> <Depth = 256> <ROM>
+ST_3 : Operation 60 [1/2] (0.62ns)   --->   "%cipher_0_1_load_1 = load i8 %cipher_0_1_addr_2"   --->   Operation 60 'load' 'cipher_0_1_load_1' <Predicate = true> <Delay = 0.62> <CoreInst = "ROM_nP_LUTRAM">   --->   Core 108 'ROM_nP_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load'> <Ports = 0> <Width = 8> <Depth = 256> <ROM>
+ST_3 : Operation 61 [1/2] (0.62ns)   --->   "%cipher_0_1_load_2 = load i8 %cipher_0_1_addr_3"   --->   Operation 61 'load' 'cipher_0_1_load_2' <Predicate = true> <Delay = 0.62> <CoreInst = "ROM_nP_LUTRAM">   --->   Core 108 'ROM_nP_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load'> <Ports = 0> <Width = 8> <Depth = 256> <ROM>
+ST_3 : Operation 62 [1/1] (0.00ns) (grouped into LUT with out node xor_ln1529)   --->   "%p_Result_7 = bitconcatenate i32 @_ssdm_op_BitConcatenate.i32.i8.i8.i8.i8, i8 %cipher_0_1_load_2, i8 %cipher_0_1_load_1, i8 %cipher_0_1_load, i8 %ret_1"   --->   Operation 62 'bitconcatenate' 'p_Result_7' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 63 [1/1] (0.00ns) (grouped into LUT with out node xor_ln1529)   --->   "%trunc_ln674 = trunc i128 %p_Val2_load"   --->   Operation 63 'trunc' 'trunc_ln674' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 64 [1/1] (0.22ns) (out node of the LUT)   --->   "%xor_ln1529 = xor i32 %trunc_ln674, i32 %p_Result_7"   --->   Operation 64 'xor' 'xor_ln1529' <Predicate = true> <Delay = 0.22> <CoreInst = "LogicGate">   --->   Core 74 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.21> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_3 : Operation 65 [1/1] (0.21ns)   --->   "%xor_ln1529_1 = xor i32 %xor_ln1529, i32 %p_Result_1"   --->   Operation 65 'xor' 'xor_ln1529_1' <Predicate = true> <Delay = 0.21> <CoreInst = "LogicGate">   --->   Core 74 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.21> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_3 : Operation 66 [1/1] (0.21ns)   --->   "%xor_ln1529_2 = xor i32 %xor_ln1529_1, i32 %p_Result_3"   --->   Operation 66 'xor' 'xor_ln1529_2' <Predicate = true> <Delay = 0.21> <CoreInst = "LogicGate">   --->   Core 74 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.21> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_3 : Operation 67 [1/1] (0.21ns)   --->   "%xor_ln1529_3 = xor i32 %xor_ln1529_2, i32 %round_tmp_V"   --->   Operation 67 'xor' 'xor_ln1529_3' <Predicate = true> <Delay = 0.21> <CoreInst = "LogicGate">   --->   Core 74 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.21> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_3 : Operation 68 [1/1] (0.00ns)   --->   "%p_Result_8 = bitconcatenate i128 @_ssdm_op_BitConcatenate.i128.i32.i32.i32.i32, i32 %xor_ln1529_3, i32 %xor_ln1529_2, i32 %xor_ln1529_1, i32 %xor_ln1529"   --->   Operation 68 'bitconcatenate' 'p_Result_8' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 69 [1/1] (0.00ns)   --->   "%store_ln414 = store i128 %p_Result_8, i128 %lastRound_V_1"   --->   Operation 69 'store' 'store_ln414' <Predicate = (iter_V == 9)> <Delay = 0.00>
+ST_3 : Operation 70 [1/1] (0.00ns)   --->   "%br_ln414 = br void %.split21"   --->   Operation 70 'br' 'br_ln414' <Predicate = (iter_V == 9)> <Delay = 0.00>
+ST_3 : Operation 71 [1/1] (0.00ns)   --->   "%store_ln414 = store i128 %p_Result_8, i128 %lastRound_V_2"   --->   Operation 71 'store' 'store_ln414' <Predicate = (iter_V == 8)> <Delay = 0.00>
+ST_3 : Operation 72 [1/1] (0.00ns)   --->   "%br_ln414 = br void %.split21"   --->   Operation 72 'br' 'br_ln414' <Predicate = (iter_V == 8)> <Delay = 0.00>
+ST_3 : Operation 73 [1/1] (0.00ns)   --->   "%store_ln414 = store i128 %p_Result_8, i128 %lastRound_V_4"   --->   Operation 73 'store' 'store_ln414' <Predicate = (iter_V == 7)> <Delay = 0.00>
+ST_3 : Operation 74 [1/1] (0.00ns)   --->   "%br_ln414 = br void %.split21"   --->   Operation 74 'br' 'br_ln414' <Predicate = (iter_V == 7)> <Delay = 0.00>
+ST_3 : Operation 75 [1/1] (0.00ns)   --->   "%store_ln414 = store i128 %p_Result_8, i128 %lastRound_V_5"   --->   Operation 75 'store' 'store_ln414' <Predicate = (iter_V == 6)> <Delay = 0.00>
+ST_3 : Operation 76 [1/1] (0.00ns)   --->   "%br_ln414 = br void %.split21"   --->   Operation 76 'br' 'br_ln414' <Predicate = (iter_V == 6)> <Delay = 0.00>
+ST_3 : Operation 77 [1/1] (0.00ns)   --->   "%store_ln414 = store i128 %p_Result_8, i128 %lastRound_V_7"   --->   Operation 77 'store' 'store_ln414' <Predicate = (iter_V == 5)> <Delay = 0.00>
+ST_3 : Operation 78 [1/1] (0.00ns)   --->   "%br_ln414 = br void %.split21"   --->   Operation 78 'br' 'br_ln414' <Predicate = (iter_V == 5)> <Delay = 0.00>
+ST_3 : Operation 79 [1/1] (0.00ns)   --->   "%store_ln414 = store i128 %p_Result_8, i128 %lastRound_V_8"   --->   Operation 79 'store' 'store_ln414' <Predicate = (iter_V == 4)> <Delay = 0.00>
+ST_3 : Operation 80 [1/1] (0.00ns)   --->   "%br_ln414 = br void %.split21"   --->   Operation 80 'br' 'br_ln414' <Predicate = (iter_V == 4)> <Delay = 0.00>
+ST_3 : Operation 81 [1/1] (0.00ns)   --->   "%store_ln414 = store i128 %p_Result_8, i128 %lastRound_V_9"   --->   Operation 81 'store' 'store_ln414' <Predicate = (iter_V == 3)> <Delay = 0.00>
+ST_3 : Operation 82 [1/1] (0.00ns)   --->   "%br_ln414 = br void %.split21"   --->   Operation 82 'br' 'br_ln414' <Predicate = (iter_V == 3)> <Delay = 0.00>
+ST_3 : Operation 83 [1/1] (0.00ns)   --->   "%store_ln414 = store i128 %p_Result_8, i128 %lastRound_V_6"   --->   Operation 83 'store' 'store_ln414' <Predicate = (iter_V == 2)> <Delay = 0.00>
+ST_3 : Operation 84 [1/1] (0.00ns)   --->   "%br_ln414 = br void %.split21"   --->   Operation 84 'br' 'br_ln414' <Predicate = (iter_V == 2)> <Delay = 0.00>
+ST_3 : Operation 85 [1/1] (0.00ns)   --->   "%store_ln414 = store i128 %p_Result_8, i128 %lastRound_V_3"   --->   Operation 85 'store' 'store_ln414' <Predicate = (iter_V == 1)> <Delay = 0.00>
+ST_3 : Operation 86 [1/1] (0.00ns)   --->   "%br_ln414 = br void %.split21"   --->   Operation 86 'br' 'br_ln414' <Predicate = (iter_V == 1)> <Delay = 0.00>
+ST_3 : Operation 87 [1/1] (0.00ns)   --->   "%store_ln414 = store i128 %p_Result_8, i128 %lastRound_V"   --->   Operation 87 'store' 'store_ln414' <Predicate = (iter_V == 15) | (iter_V == 14) | (iter_V == 13) | (iter_V == 12) | (iter_V == 11) | (iter_V == 10) | (iter_V == 0)> <Delay = 0.00>
+ST_3 : Operation 88 [1/1] (0.00ns)   --->   "%br_ln414 = br void %.split21"   --->   Operation 88 'br' 'br_ln414' <Predicate = (iter_V == 15) | (iter_V == 14) | (iter_V == 13) | (iter_V == 12) | (iter_V == 11) | (iter_V == 10) | (iter_V == 0)> <Delay = 0.00>
+ST_3 : Operation 89 [1/1] (0.38ns)   --->   "%store_ln414 = store i128 %p_Result_8, i128 %p_Val2_s"   --->   Operation 89 'store' 'store_ln414' <Predicate = true> <Delay = 0.38>
+ST_3 : Operation 90 [1/1] (0.00ns)   --->   "%br_ln0 = br void"   --->   Operation 90 'br' 'br_ln0' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 2.5ns, clock uncertainty: 0.675ns.
+
+ <State 1>: 1.38ns
+The critical path consists of the following:
+	'alloca' operation ('lhs') [5]  (0 ns)
+	'load' operation ('iter.V') on local variable 'lhs' [22]  (0 ns)
+	'add' operation ('ret') [35]  (0.708 ns)
+	'getelementptr' operation ('Rcon_addr', .././aes.hpp:459) [37]  (0 ns)
+	'load' operation ('rhs.V') on array 'Rcon' [39]  (0.667 ns)
+
+ <State 2>: 0.667ns
+The critical path consists of the following:
+	'load' operation ('rhs.V') on array 'Rcon' [39]  (0.667 ns)
+
+ <State 3>: 1.87ns
+The critical path consists of the following:
+	'load' operation ('lhs.V') on array 'cipher_0_1' [38]  (0.626 ns)
+	'xor' operation ('ret') [40]  (0 ns)
+	'xor' operation ('xor_ln1529') [54]  (0.228 ns)
+	'xor' operation ('xor_ln1529_1') [56]  (0.21 ns)
+	'xor' operation ('xor_ln1529_2') [58]  (0.21 ns)
+	'xor' operation ('xor_ln1529_3') [59]  (0.21 ns)
+	'store' operation ('store_ln414') of variable '__Result__' on local variable '__Val2__' [95]  (0.387 ns)
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

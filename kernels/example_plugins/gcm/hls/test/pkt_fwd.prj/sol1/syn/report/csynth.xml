@@ -6,7 +6,7 @@
         <unit>ns</unit>
         <ProductFamily>virtexuplus</ProductFamily>
         <Part>xcvu23p-vsva1365-2LV-e</Part>
-        <TopModelName>auth_test</TopModelName>
+        <TopModelName>wrapper</TopModelName>
         <TargetClockPeriod>2.50</TargetClockPeriod>
         <ClockUncertainty>0.68</ClockUncertainty>
         <FlowTarget>vivado</FlowTarget>
@@ -15,26 +15,26 @@
         <PipelineType>no</PipelineType>
         <SummaryOfTimingAnalysis>
             <unit>ns</unit>
-            <EstimatedClockPeriod>0.000</EstimatedClockPeriod>
+            <EstimatedClockPeriod>1.871</EstimatedClockPeriod>
         </SummaryOfTimingAnalysis>
         <SummaryOfOverallLatency>
             <unit>clock cycles</unit>
-            <Best-caseLatency>0</Best-caseLatency>
-            <Average-caseLatency>0</Average-caseLatency>
-            <Worst-caseLatency>0</Worst-caseLatency>
-            <Best-caseRealTimeLatency>0 ns</Best-caseRealTimeLatency>
-            <Average-caseRealTimeLatency>0 ns</Average-caseRealTimeLatency>
-            <Worst-caseRealTimeLatency>0 ns</Worst-caseRealTimeLatency>
-            <Interval-min>1</Interval-min>
-            <Interval-max>1</Interval-max>
+            <Best-caseLatency>119</Best-caseLatency>
+            <Average-caseLatency>119</Average-caseLatency>
+            <Worst-caseLatency>119</Worst-caseLatency>
+            <Best-caseRealTimeLatency>0.297 us</Best-caseRealTimeLatency>
+            <Average-caseRealTimeLatency>0.297 us</Average-caseRealTimeLatency>
+            <Worst-caseRealTimeLatency>0.297 us</Worst-caseRealTimeLatency>
+            <Interval-min>120</Interval-min>
+            <Interval-max>120</Interval-max>
         </SummaryOfOverallLatency>
     </PerformanceEstimates>
     <AreaEstimates>
         <Resources>
             <BRAM_18K>0</BRAM_18K>
+            <FF>3843</FF>
+            <LUT>1707</LUT>
             <DSP>0</DSP>
-            <FF>0</FF>
-            <LUT>0</LUT>
             <URAM>0</URAM>
         </Resources>
         <AvailableResources>
@@ -47,8 +47,30 @@
     </AreaEstimates>
     <InterfaceSummary>
         <RtlPorts>
+            <name>ap_clk</name>
+            <Object>wrapper</Object>
+            <Type>return value</Type>
+            <Scope/>
+            <IOProtocol>ap_ctrl_hs</IOProtocol>
+            <IOConfig/>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+        </RtlPorts>
+        <RtlPorts>
+            <name>ap_rst_n</name>
+            <Object>wrapper</Object>
+            <Type>return value</Type>
+            <Scope/>
+            <IOProtocol>ap_ctrl_hs</IOProtocol>
+            <IOConfig/>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+        </RtlPorts>
+        <RtlPorts>
             <name>ap_start</name>
-            <Object>auth_test</Object>
+            <Object>wrapper</Object>
             <Type>return value</Type>
             <Scope/>
             <IOProtocol>ap_ctrl_hs</IOProtocol>
@@ -59,7 +81,7 @@
         </RtlPorts>
         <RtlPorts>
             <name>ap_done</name>
-            <Object>auth_test</Object>
+            <Object>wrapper</Object>
             <Type>return value</Type>
             <Scope/>
             <IOProtocol>ap_ctrl_hs</IOProtocol>
@@ -70,7 +92,7 @@
         </RtlPorts>
         <RtlPorts>
             <name>ap_idle</name>
-            <Object>auth_test</Object>
+            <Object>wrapper</Object>
             <Type>return value</Type>
             <Scope/>
             <IOProtocol>ap_ctrl_hs</IOProtocol>
@@ -81,7 +103,7 @@
         </RtlPorts>
         <RtlPorts>
             <name>ap_ready</name>
-            <Object>auth_test</Object>
+            <Object>wrapper</Object>
             <Type>return value</Type>
             <Scope/>
             <IOProtocol>ap_ctrl_hs</IOProtocol>
@@ -90,29 +112,264 @@
             <Bits>1</Bits>
             <Attribute>control</Attribute>
         </RtlPorts>
+        <RtlPorts>
+            <name>intext</name>
+            <Object>intext</Object>
+            <Type>scalar</Type>
+            <Scope/>
+            <IOProtocol>ap_none</IOProtocol>
+            <IOConfig/>
+            <Dir>in</Dir>
+            <Bits>128</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>hashsubkey</name>
+            <Object>hashsubkey</Object>
+            <Type>scalar</Type>
+            <Scope/>
+            <IOProtocol>ap_none</IOProtocol>
+            <IOConfig/>
+            <Dir>in</Dir>
+            <Bits>128</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>key</name>
+            <Object>key</Object>
+            <Type>scalar</Type>
+            <Scope/>
+            <IOProtocol>ap_none</IOProtocol>
+            <IOConfig/>
+            <Dir>in</Dir>
+            <Bits>128</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>j_0</name>
+            <Object>j_0</Object>
+            <Type>scalar</Type>
+            <Scope/>
+            <IOProtocol>ap_none</IOProtocol>
+            <IOConfig/>
+            <Dir>in</Dir>
+            <Bits>128</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>tag</name>
+            <Object>tag</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>ap_vld</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>128</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>tag_ap_vld</name>
+            <Object>tag</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>ap_vld</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>outStrm_V_TDATA</name>
+            <Object>outStrm_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>out</Dir>
+            <Bits>128</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>outStrm_V_TVALID</name>
+            <Object>outStrm_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>outStrm_V_TREADY</name>
+            <Object>outStrm_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
     </InterfaceSummary>
     <RTLDesignHierarchy>
-        <TopModule MAX_DEPTH="1">
-            <ModuleName>auth_test</ModuleName>
+        <TopModule MAX_DEPTH="3">
+            <ModuleName>wrapper</ModuleName>
+            <InstancesList>
+                <Instance>
+                    <InstName>grp_updateKey_fu_82</InstName>
+                    <ModuleName>updateKey</ModuleName>
+                    <IsCompInst>true</IsCompInst>
+                    <ID>82</ID>
+                    <BindInstances>ret_fu_225_p2 add_ln870_fu_236_p2 Rcon_U</BindInstances>
+                </Instance>
+                <Instance>
+                    <InstName>grp_process_r_fu_92</InstName>
+                    <ModuleName>process_r</ModuleName>
+                    <IsCompInst>true</IsCompInst>
+                    <ID>92</ID>
+                </Instance>
+            </InstancesList>
+            <BindInstances>cipher_0_1_U</BindInstances>
         </TopModule>
     </RTLDesignHierarchy>
     <ModuleInformation>
         <Module>
-            <Name>auth_test</Name>
+            <Name>updateKey</Name>
+            <Loops>
+                <VITIS_LOOP_453_1/>
+            </Loops>
             <PerformanceEstimates>
                 <SummaryOfTimingAnalysis>
                     <TargetClockPeriod>2.50</TargetClockPeriod>
                     <ClockUncertainty>0.68</ClockUncertainty>
-                    <EstimatedClockPeriod>0.000</EstimatedClockPeriod>
+                    <EstimatedClockPeriod>1.871</EstimatedClockPeriod>
                 </SummaryOfTimingAnalysis>
                 <SummaryOfOverallLatency>
-                    <Best-caseLatency>0</Best-caseLatency>
-                    <Average-caseLatency>0</Average-caseLatency>
-                    <Worst-caseLatency>0</Worst-caseLatency>
-                    <Best-caseRealTimeLatency>0 ns</Best-caseRealTimeLatency>
-                    <Average-caseRealTimeLatency>0 ns</Average-caseRealTimeLatency>
-                    <Worst-caseRealTimeLatency>0 ns</Worst-caseRealTimeLatency>
-                    <PipelineInitiationInterval>1</PipelineInitiationInterval>
+                    <Best-caseLatency>13</Best-caseLatency>
+                    <Average-caseLatency>13</Average-caseLatency>
+                    <Worst-caseLatency>13</Worst-caseLatency>
+                    <Best-caseRealTimeLatency>32.500 ns</Best-caseRealTimeLatency>
+                    <Average-caseRealTimeLatency>32.500 ns</Average-caseRealTimeLatency>
+                    <Worst-caseRealTimeLatency>32.500 ns</Worst-caseRealTimeLatency>
+                    <PipelineInitiationInterval>13</PipelineInitiationInterval>
+                    <PipelineType>no</PipelineType>
+                </SummaryOfOverallLatency>
+                <SummaryOfLoopLatency>
+                    <VITIS_LOOP_453_1>
+                        <Name>VITIS_LOOP_453_1</Name>
+                        <TripCount>10</TripCount>
+                        <Latency>11</Latency>
+                        <AbsoluteTimeLatency>27.500 ns</AbsoluteTimeLatency>
+                        <PipelineII>1</PipelineII>
+                        <PipelineDepth>3</PipelineDepth>
+                        <PipelineType>yes</PipelineType>
+                    </VITIS_LOOP_453_1>
+                </SummaryOfLoopLatency>
+            </PerformanceEstimates>
+            <AreaEstimates>
+                <Resources>
+                    <BRAM_18K>0</BRAM_18K>
+                    <AVAIL_BRAM>4224</AVAIL_BRAM>
+                    <UTIL_BRAM>0</UTIL_BRAM>
+                    <FF>1666</FF>
+                    <AVAIL_FF>2059200</AVAIL_FF>
+                    <UTIL_FF>~0</UTIL_FF>
+                    <LUT>324</LUT>
+                    <AVAIL_LUT>1029600</AVAIL_LUT>
+                    <UTIL_LUT>~0</UTIL_LUT>
+                    <DSP>0</DSP>
+                    <AVAIL_DSP>1320</AVAIL_DSP>
+                    <UTIL_DSP>0</UTIL_DSP>
+                    <URAM>0</URAM>
+                    <AVAIL_URAM>352</AVAIL_URAM>
+                    <UTIL_URAM>0</UTIL_URAM>
+                </Resources>
+            </AreaEstimates>
+            <BindNodes>
+                <BindNode BINDTYPE="op" BRAM="0" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_453_1" OPTYPE="add" PRAGMA="" RTLNAME="ret_fu_225_p2" SOURCE="/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_int_base.h:1526" URAM="0" VARIABLE="ret"/>
+                <BindNode BINDTYPE="op" BRAM="0" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_453_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln870_fu_236_p2" SOURCE="/tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_int_base.h:870" URAM="0" VARIABLE="add_ln870"/>
+                <BindNode BINDTYPE="storage" BRAM="0" DISPNAME="bind_storage rom_1p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="rom_1p" PRAGMA="" RTLNAME="Rcon_U" SOURCE="" URAM="0" VARIABLE="Rcon"/>
+            </BindNodes>
+        </Module>
+        <Module>
+            <Name>process_r</Name>
+            <Loops>
+                <VITIS_LOOP_482_1/>
+            </Loops>
+            <PerformanceEstimates>
+                <SummaryOfTimingAnalysis>
+                    <TargetClockPeriod>2.50</TargetClockPeriod>
+                    <ClockUncertainty>0.68</ClockUncertainty>
+                    <EstimatedClockPeriod>1.674</EstimatedClockPeriod>
+                </SummaryOfTimingAnalysis>
+                <SummaryOfOverallLatency>
+                    <Best-caseLatency>102</Best-caseLatency>
+                    <Average-caseLatency>102</Average-caseLatency>
+                    <Worst-caseLatency>102</Worst-caseLatency>
+                    <Best-caseRealTimeLatency>0.255 us</Best-caseRealTimeLatency>
+                    <Average-caseRealTimeLatency>0.255 us</Average-caseRealTimeLatency>
+                    <Worst-caseRealTimeLatency>0.255 us</Worst-caseRealTimeLatency>
+                    <PipelineInitiationInterval>102</PipelineInitiationInterval>
+                    <PipelineType>no</PipelineType>
+                </SummaryOfOverallLatency>
+                <SummaryOfLoopLatency>
+                    <VITIS_LOOP_482_1>
+                        <Name>VITIS_LOOP_482_1</Name>
+                        <TripCount>10</TripCount>
+                        <Latency>100</Latency>
+                        <AbsoluteTimeLatency>0.250 us</AbsoluteTimeLatency>
+                        <PipelineII>10</PipelineII>
+                        <PipelineDepth>10</PipelineDepth>
+                        <PipelineType>yes</PipelineType>
+                    </VITIS_LOOP_482_1>
+                </SummaryOfLoopLatency>
+            </PerformanceEstimates>
+            <AreaEstimates>
+                <Resources>
+                    <FF>754</FF>
+                    <AVAIL_FF>2059200</AVAIL_FF>
+                    <UTIL_FF>~0</UTIL_FF>
+                    <LUT>1234</LUT>
+                    <AVAIL_LUT>1029600</AVAIL_LUT>
+                    <UTIL_LUT>~0</UTIL_LUT>
+                    <BRAM_18K>0</BRAM_18K>
+                    <AVAIL_BRAM>4224</AVAIL_BRAM>
+                    <UTIL_BRAM>0</UTIL_BRAM>
+                    <DSP>0</DSP>
+                    <AVAIL_DSP>1320</AVAIL_DSP>
+                    <UTIL_DSP>0</UTIL_DSP>
+                    <URAM>0</URAM>
+                    <AVAIL_URAM>352</AVAIL_URAM>
+                    <UTIL_URAM>0</UTIL_URAM>
+                </Resources>
+            </AreaEstimates>
+        </Module>
+        <Module>
+            <Name>wrapper</Name>
+            <PerformanceEstimates>
+                <SummaryOfTimingAnalysis>
+                    <TargetClockPeriod>2.50</TargetClockPeriod>
+                    <ClockUncertainty>0.68</ClockUncertainty>
+                    <EstimatedClockPeriod>1.871</EstimatedClockPeriod>
+                </SummaryOfTimingAnalysis>
+                <SummaryOfOverallLatency>
+                    <Best-caseLatency>119</Best-caseLatency>
+                    <Average-caseLatency>119</Average-caseLatency>
+                    <Worst-caseLatency>119</Worst-caseLatency>
+                    <Best-caseRealTimeLatency>0.297 us</Best-caseRealTimeLatency>
+                    <Average-caseRealTimeLatency>0.297 us</Average-caseRealTimeLatency>
+                    <Worst-caseRealTimeLatency>0.297 us</Worst-caseRealTimeLatency>
+                    <PipelineInitiationInterval>120</PipelineInitiationInterval>
                     <PipelineType>no</PipelineType>
                 </SummaryOfOverallLatency>
             </PerformanceEstimates>
@@ -121,25 +378,84 @@
                     <BRAM_18K>0</BRAM_18K>
                     <AVAIL_BRAM>4224</AVAIL_BRAM>
                     <UTIL_BRAM>0</UTIL_BRAM>
+                    <FF>3843</FF>
+                    <AVAIL_FF>2059200</AVAIL_FF>
+                    <UTIL_FF>~0</UTIL_FF>
+                    <LUT>1707</LUT>
+                    <AVAIL_LUT>1029600</AVAIL_LUT>
+                    <UTIL_LUT>~0</UTIL_LUT>
                     <DSP>0</DSP>
                     <AVAIL_DSP>1320</AVAIL_DSP>
                     <UTIL_DSP>0</UTIL_DSP>
-                    <FF>0</FF>
-                    <AVAIL_FF>2059200</AVAIL_FF>
-                    <UTIL_FF>0</UTIL_FF>
-                    <LUT>0</LUT>
-                    <AVAIL_LUT>1029600</AVAIL_LUT>
-                    <UTIL_LUT>0</UTIL_LUT>
                     <URAM>0</URAM>
                     <AVAIL_URAM>352</AVAIL_URAM>
                     <UTIL_URAM>0</UTIL_URAM>
                 </Resources>
             </AreaEstimates>
+            <BindNodes>
+                <BindNode BINDTYPE="storage" BRAM="0" DISPNAME="bind_storage rom_np" DSP="0" ID="" IMPL="lutram" LATENCY="1" LOOP="" OPTYPE="rom_np" PRAGMA="pragma" RTLNAME="cipher_0_1_U" SOURCE=".././aes.hpp:38" URAM="0" VARIABLE="cipher_0_1"/>
+            </BindNodes>
         </Module>
     </ModuleInformation>
     <FIFOInformation/>
     <UserConfigCommands/>
+    <Args>
+        <Arg ArgName="intext" index="0" direction="in" srcType="ap_uint&lt;128&gt;" srcSize="128">
+            <hwRefs>
+                <hwRef type="port" interface="intext" name="intext" usage="data" direction="in"/>
+            </hwRefs>
+        </Arg>
+        <Arg ArgName="hashsubkey" index="1" direction="in" srcType="ap_uint&lt;128&gt;" srcSize="128">
+            <hwRefs>
+                <hwRef type="port" interface="hashsubkey" name="hashsubkey" usage="data" direction="in"/>
+            </hwRefs>
+        </Arg>
+        <Arg ArgName="key" index="2" direction="in" srcType="ap_uint&lt;128&gt;" srcSize="128">
+            <hwRefs>
+                <hwRef type="port" interface="key" name="key" usage="data" direction="in"/>
+            </hwRefs>
+        </Arg>
+        <Arg ArgName="j_0" index="3" direction="in" srcType="ap_uint&lt;128&gt;" srcSize="128">
+            <hwRefs>
+                <hwRef type="port" interface="j_0" name="j_0" usage="data" direction="in"/>
+            </hwRefs>
+        </Arg>
+        <Arg ArgName="tag" index="4" direction="out" srcType="ap_uint&lt;128&gt;&amp;" srcSize="128">
+            <hwRefs>
+                <hwRef type="port" interface="tag" name="tag" usage="data" direction="out"/>
+                <hwRef type="port" interface="tag_ap_vld" name="tag_ap_vld" usage="control" direction="out"/>
+            </hwRefs>
+        </Arg>
+        <Arg ArgName="outStrm" index="5" direction="out" srcType="stream&lt;ap_uint&lt;128&gt;, 0&gt;&amp;" srcSize="128">
+            <hwRefs>
+                <hwRef type="interface" interface="outStrm_V" name="" usage="data" direction="out"/>
+            </hwRefs>
+        </Arg>
+    </Args>
     <Interfaces>
+        <Interface InterfaceName="ap_clk" type="clock" busTypeName="clock" mode="slave">
+            <busParams>
+                <busParam busParamName="ASSOCIATED_BUSIF">outStrm_V</busParam>
+                <busParam busParamName="ASSOCIATED_RESET">ap_rst_n</busParam>
+            </busParams>
+            <portMaps>
+                <portMap portMapName="ap_clk">CLK</portMap>
+            </portMaps>
+            <ports>
+                <port>ap_clk</port>
+            </ports>
+        </Interface>
+        <Interface InterfaceName="ap_rst_n" type="reset" busTypeName="reset" mode="slave">
+            <busParams>
+                <busParam busParamName="POLARITY">ACTIVE_LOW</busParam>
+            </busParams>
+            <portMaps>
+                <portMap portMapName="ap_rst_n">RST</portMap>
+            </portMaps>
+            <ports>
+                <port>ap_rst_n</port>
+            </ports>
+        </Interface>
         <Interface InterfaceName="ap_ctrl" type="ap_ctrl" busTypeName="acc_handshake" mode="slave">
             <portMaps>
                 <portMap portMapName="ap_start">start</portMap>
@@ -154,19 +470,126 @@
                 <port>ap_start</port>
             </ports>
         </Interface>
+        <Interface InterfaceName="intext" type="data" busTypeName="data" protocol="ap_none" mode="slave" dataWidth="128">
+            <portMaps>
+                <portMap portMapName="intext">DATA</portMap>
+            </portMaps>
+            <ports>
+                <port>intext</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="ap_none" register_option="0" argName="intext"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="hashsubkey" type="data" busTypeName="data" protocol="ap_none" mode="slave" dataWidth="128">
+            <portMaps>
+                <portMap portMapName="hashsubkey">DATA</portMap>
+            </portMaps>
+            <ports>
+                <port>hashsubkey</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="ap_none" register_option="0" argName="hashsubkey"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="key" type="data" busTypeName="data" protocol="ap_none" mode="slave" dataWidth="128">
+            <portMaps>
+                <portMap portMapName="key">DATA</portMap>
+            </portMaps>
+            <ports>
+                <port>key</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="ap_none" register_option="0" argName="key"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="j_0" type="data" busTypeName="data" protocol="ap_none" mode="slave" dataWidth="128">
+            <portMaps>
+                <portMap portMapName="j_0">DATA</portMap>
+            </portMaps>
+            <ports>
+                <port>j_0</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="ap_none" register_option="0" argName="j_0"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="tag" type="data" busTypeName="data" protocol="ap_vld" mode="master" dataWidth="128">
+            <portMaps>
+                <portMap portMapName="tag">DATA</portMap>
+            </portMaps>
+            <ports>
+                <port>tag</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="ap_none" register_option="0" argName="tag"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="outStrm_V" type="axi4stream" busTypeName="axis" mode="master" dataWidth="128" portPrefix="outStrm_V_">
+            <ports>
+                <port>outStrm_V_TDATA</port>
+                <port>outStrm_V_TREADY</port>
+                <port>outStrm_V_TVALID</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="axis" register_option="0" register_mode="both" argName="outStrm"/>
+            </constraints>
+        </Interface>
     </Interfaces>
     <ReportHWInterface>
         <section name="HW Interfaces" level="0">
+            <item name="AXIS">
+                <table isCollapsed="0">
+                    <keys size="5">Interface, Register Mode, TDATA, TREADY, TVALID</keys>
+                    <column name="outStrm_V">both, 128, 1, 1</column>
+                </table>
+            </item>
+            <item name="REGISTER">
+                <table isCollapsed="0">
+                    <keys size="3">Interface, Mode, Bitwidth</keys>
+                    <column name="hashsubkey">ap_none, 128</column>
+                    <column name="intext">ap_none, 128</column>
+                    <column name="j_0">ap_none, 128</column>
+                    <column name="key">ap_none, 128</column>
+                    <column name="tag">ap_none, 128</column>
+                </table>
+            </item>
             <item name="TOP LEVEL CONTROL">
                 <table isCollapsed="0">
                     <keys size="3">Interface, Type, Ports</keys>
+                    <column name="ap_clk">clock, ap_clk</column>
+                    <column name="ap_rst_n">reset, ap_rst_n</column>
                     <column name="ap_ctrl">ap_ctrl_hs, ap_done ap_idle ap_ready ap_start</column>
                 </table>
             </item>
         </section>
     </ReportHWInterface>
     <ReportSWInterface>
-        <section name="SW I/O Information" level="0"/>
+        <section name="SW I/O Information" level="0">
+            <item name="Top Function Arguments">
+                <table isCollapsed="1">
+                    <keys size="3">Argument, Direction, Datatype</keys>
+                    <column name="intext">in, ap_uint&lt;128&gt;</column>
+                    <column name="hashsubkey">in, ap_uint&lt;128&gt;</column>
+                    <column name="key">in, ap_uint&lt;128&gt;</column>
+                    <column name="j_0">in, ap_uint&lt;128&gt;</column>
+                    <column name="tag">out, ap_uint&lt;128&gt;&amp;</column>
+                    <column name="outStrm">out, stream&lt;ap_uint&lt;128&gt; 0&gt;&amp;</column>
+                </table>
+            </item>
+            <item name="SW-to-HW Mapping">
+                <table isCollapsed="1">
+                    <keys size="3">Argument, HW Name, HW Type</keys>
+                    <column name="intext">intext, port</column>
+                    <column name="hashsubkey">hashsubkey, port</column>
+                    <column name="key">key, port</column>
+                    <column name="j_0">j_0, port</column>
+                    <column name="tag">tag, port</column>
+                    <column name="tag">tag_ap_vld, port</column>
+                    <column name="outStrm">outStrm_V, interface</column>
+                </table>
+            </item>
+        </section>
     </ReportSWInterface>
     <ReportBurst>
         <section name="M_AXI Burst Information" level="0"/>

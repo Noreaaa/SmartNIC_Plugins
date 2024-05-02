@@ -3,8 +3,8 @@
 
 set WORKDIR [file dirname [file normalize [info script]]]
 cd $WORKDIR
-#set KERNEL "gcm_unified_send"
-set KERNEL "auth_test"
+set KERNEL "wrapper"
+#set KERNEL "auth_test"
 
 source settings.tcl
 
@@ -16,9 +16,9 @@ set XPART xcvu23p-vsva1365-2LV-e
 open_project -reset $PROJ
 
 # for testing Csim & Cosim
-#add_files "../gcm_unified_send.cpp" -cflags "-I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5"
-add_files "../main.cpp" -cflags "-I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5"
-add_files -tb "test.cpp test_nop.bin test_drop.bin" -cflags "-I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1"
+add_files "../wrapper.cpp" -cflags "-I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5"
+add_files -tb "../main.cpp" -cflags "-I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5"
+# add_files -tb "test.cpp test_nop.bin test_drop.bin" -cflags "-I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1"
 
 set_top $KERNEL
 
@@ -28,11 +28,11 @@ enable_beta_device xcvu*
 set_part $XPART
 create_clock -period $CLKP
 
-if {$CSIM == 0} {
+if {$CSIM == 1} {
   csim_design
 }
 
-if {$COSIM == 0} {
+if {$COSIM == 1} {
   csynth_design
   cosim_design
 }

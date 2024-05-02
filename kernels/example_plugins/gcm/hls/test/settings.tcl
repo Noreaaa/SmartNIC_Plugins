@@ -3,4 +3,4 @@
 
 set CSIM 1
 set COSIM 0
-set CSYN 0
+set CSYN 1

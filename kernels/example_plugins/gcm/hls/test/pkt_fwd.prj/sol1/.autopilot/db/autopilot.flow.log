@@ -1,4 +1,4 @@
-INFO-FLOW: Workspace /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1 opened at Sat Apr 27 16:54:59 CDT 2024
+INFO-FLOW: Workspace /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1 opened at Tue Apr 30 15:53:28 CDT 2024
 Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
 INFO: [HLS 200-1505] Using default flow_target 'vivado'
 Execute     get_config_interface -m_axi_latency 
@@ -6,7 +6,6 @@ Execute     get_config_interface -m_axi_alignment_byte_size
 Execute     get_config_interface -m_axi_max_widen_bitwidth 
 Execute     get_config_interface -default_interface 
 Execute     get_config_rtl -register_reset_num 
-Command   open_solution done; 61.46 sec.
 Execute   enable_beta_device xcvu* 
 Execute     ap_enable_part -beta -part xcvu* 
 DBG:HLSDevice: Trying to load device library: /tools/Xilinx/Vitis_HLS/2021.1/lib/lnx64.o/librdi_hlsvwrap.so
@@ -33,15 +32,23 @@ Execute       source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/ip/
 Execute       source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/ip/xfir.gen 
 Execute       source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/ip/util.gen 
 Execute       source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/DSP48/dsp48.gen 
-Command     ap_source done; 30.73 sec.
 Execute     ap_part_info -name xcvu23p-vsva1365-2LV-e -data info 
 Execute     config_compile -quiet -complex-mul-dsp=0 
-Command   set_part done; 152.81 sec.
+Command   set_part done; 0.13 sec.
 Execute   create_clock -period 2.5 
 INFO: [HLS 200-1510] Running: create_clock -period 2.5 
 Execute     ap_set_clock -name default -period 2.5 -default=false 
 INFO: [SYN 201-201] Setting up clock 'default' with a period of 2.5ns.
-Command   create_clock done; 61.45 sec.
+Execute   csim_design 
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch GCC as the compiler.
+Execute     ap_part_info -name xcvu23p-vsva1365-2LV-e -data info 
+Execute     source run_sim.tcl 
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+Command   csim_design done; 2.79 sec.
+INFO: [HLS 200-111] Finished Command csim_design CPU user time: 3.23 seconds. CPU system time: 0.35 seconds. Elapsed time: 2.79 seconds; current allocated memory: 250.368 MB.
 Execute   csynth_design 
 INFO: [HLS 200-1510] Running: csynth_design 
 Execute     get_config_compile -effort 
@@ -56,51 +63,56 @@ Execute     get_config_compile -skip_transform
 Execute     get_config_compile -pre_tcl 
 Execute     get_config_compile -keep_printf 
 Execute     elaborate -effort=medium -skip_syncheck=0 -keep_printf=0 -skip_cdt=0 -skip_transform=0 -ng=0 -g=0 -opt_fp=0 -from_csynth_design=1 
-INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.01 seconds; current allocated memory: 250.030 MB.
-INFO: [HLS 200-10] Analyzing design file '../main.cpp' ... 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 250.571 MB.
+INFO: [HLS 200-10] Analyzing design file '../wrapper.cpp' ... 
 INFO-FLOW: Compiling one TU...
 Execute       get_config_compile -pragma_strict_mode 
-INFO-FLOW: Handling ../main.cpp as C++
+INFO-FLOW: Handling ../wrapper.cpp as C++
 Execute       ap_part_info -name xcvu23p-vsva1365-2LV-e -data info 
 INFO-FLOW: Running: GCC PP 39
 INFO-FLOW: Source preprocessing
-Execute       ap_eval exec -ignorestderr /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/clang ../main.cpp -foptimization-record-file=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.main.cpp.diag.yml -mllvm -pass-remarks-missed=reflow|pasta|unroll -mllvm -pass-remarks=reflow|pasta|unroll|inline -fno-limit-debug-info -gcc-toolchain /tools/Xilinx/Vitis_HLS/2021.1/tps/lnx64/gcc-6.2.0 -fhls -fno-exceptions -E -I../. -I../include/hw/. -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5 -fno-math-errno -c -emit-llvm -mllvm -disable-llvm-optzns -Werror=implicit-function-declaration -Werror=implicit-hls-streams -Werror=return-type -Wpragmas -Wunused-parameter -fno-threadsafe-statics -fno-use-cxa-atexit -std=gnu++14 -target fpga64-xilinx-linux-gnu -fno-threadsafe-statics -fno-use-cxa-atexit -I /tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/39 -D__VITIS_HLS__ -DAESL_SYN -D__SYNTHESIS__ -D__HLS_SYN__ -I /tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot -I /tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_sysc -include etc/autopilot_ssdm_op.h -D__DSP48E2__ -I /usr/include/x86_64-linux-gnu -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/main.pp.0.cpp -hls-platform-db-name=/tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/common/platform.db -hls-platform-name=virtexuplus_medium > /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.main.cpp.out.log 2> /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.main.cpp.err.log 
-Command       ap_eval done; 61.46 sec.
-INFO-FLOW: Done: GCC PP 39 time: 61.5 seconds per iteration
-Execute       set_directive_top auth_test -name=auth_test 
+Execute       ap_eval exec -ignorestderr /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/clang ../wrapper.cpp -foptimization-record-file=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.wrapper.cpp.diag.yml -mllvm -pass-remarks-missed=reflow|pasta|unroll -mllvm -pass-remarks=reflow|pasta|unroll|inline -fno-limit-debug-info -gcc-toolchain /tools/Xilinx/Vitis_HLS/2021.1/tps/lnx64/gcc-6.2.0 -fhls -fno-exceptions -E -I../. -I../include/hw/. -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5 -fno-math-errno -c -emit-llvm -mllvm -disable-llvm-optzns -Werror=implicit-function-declaration -Werror=implicit-hls-streams -Werror=return-type -Wpragmas -Wunused-parameter -fno-threadsafe-statics -fno-use-cxa-atexit -std=gnu++14 -target fpga64-xilinx-linux-gnu -fno-threadsafe-statics -fno-use-cxa-atexit -I /tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/39 -D__VITIS_HLS__ -DAESL_SYN -D__SYNTHESIS__ -D__HLS_SYN__ -I /tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot -I /tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_sysc -include etc/autopilot_ssdm_op.h -D__DSP48E2__ -I /usr/include/x86_64-linux-gnu -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.pp.0.cpp -hls-platform-db-name=/tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/common/platform.db -hls-platform-name=virtexuplus_medium > /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.wrapper.cpp.out.log 2> /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.wrapper.cpp.err.log 
+INFO-FLOW: Done: GCC PP 39 time: 0.1 seconds per iteration
+Execute       set_directive_top wrapper -name=wrapper 
 Execute       source /tools/Xilinx/Vitis_HLS/2021.1/tps/tcl/tcllib1.11.1/yaml/huddle.tcl 
 Execute       source /tools/Xilinx/Vitis_HLS/2021.1/tps/tcl/tcllib1.11.1/yaml/json2huddle.tcl 
 Execute         source /tools/Xilinx/Vitis_HLS/2021.1/tps/tcl/tcllib1.11.1/try/try.tcl 
 Execute       list_core -type functional_unit 
-Execute       ap_eval exec -ignorestderr /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/clang -foptimization-record-file=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.diag.yml -mllvm -pass-remarks-missed=reflow|pasta|unroll -mllvm -pass-remarks=reflow|pasta|unroll|inline -fsyntax-only -fhls -target fpga64-xilinx-linux-gnu /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/main.pp.0.cpp -hls-platform-db-name=/tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/common/platform.db -hls-platform-name=virtexuplus_medium > /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.out.log 2> /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.err.log 
-Command       ap_eval done; 0.43 sec.
+Execute       ap_eval exec -ignorestderr /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/clang -foptimization-record-file=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.diag.yml -mllvm -pass-remarks-missed=reflow|pasta|unroll -mllvm -pass-remarks=reflow|pasta|unroll|inline -fsyntax-only -fhls -target fpga64-xilinx-linux-gnu /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.pp.0.cpp -hls-platform-db-name=/tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/common/platform.db -hls-platform-name=virtexuplus_medium > /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.out.log 2> /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.err.log 
+Command       ap_eval done; 0.44 sec.
+WARNING: [HLS 207-4827] equality comparison with extraneous parentheses: /usr/include/x86_64-linux-gnu/gmp.h:2142:345
+INFO: [HLS 207-4181] remove extraneous parentheses around the comparison to silence this warning: /usr/include/x86_64-linux-gnu/gmp.h:2142:345
+INFO: [HLS 207-4182] use '=' to turn this equality comparison into an assignment: /usr/include/x86_64-linux-gnu/gmp.h:2142:345
 WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: .././aes.hpp:44:9
 WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: .././aes.hpp:45:9
-Execute       clang_tidy xilinx-systemc-detector /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/main.pp.0.cpp std=gnu++14 -target fpga  -directive=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/.systemc_flag 
-INFO-FLOW: exec /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/clang-tidy -header-filter=.* --checks=-*,xilinx-systemc-detector -import-directive=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/.systemc_flag -fix-errors /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/main.pp.0.cpp -- -std=gnu++14 -target fpga -fhls -ferror-limit=0
-Command       clang_tidy done; 30.72 sec.
+Execute       clang_tidy xilinx-systemc-detector /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.pp.0.cpp std=gnu++14 -target fpga  -directive=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/.systemc_flag 
+INFO-FLOW: exec /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/clang-tidy -header-filter=.* --checks=-*,xilinx-systemc-detector -import-directive=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/.systemc_flag -fix-errors /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.pp.0.cpp -- -std=gnu++14 -target fpga -fhls -ferror-limit=0
+Command       clang_tidy done; 0.42 sec.
 INFO-FLOW: Running: clang-tidy CDT preprocess 39
-Execute       clang_tidy xilinx-directive2pragma /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/main.pp.0.cpp std=gnu++14 -target fpga  -directive=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/all.directive.json 
-INFO-FLOW: exec /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/clang-tidy -header-filter=.* --checks=-*,xilinx-directive2pragma -import-directive=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/all.directive.json -fix-errors /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/main.pp.0.cpp -- -std=gnu++14 -target fpga -fhls -ferror-limit=0
-Command       clang_tidy done; 30.78 sec.
-Execute       clang_tidy xilinx-constantarray-param,xilinx-remove-assert /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/main.pp.0.cpp std=gnu++14 -target fpga  
-INFO-FLOW: exec /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/clang-tidy -header-filter=.* --checks=-*,xilinx-constantarray-param,xilinx-remove-assert -fix-errors /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/main.pp.0.cpp -- -std=gnu++14 -target fpga -fhls -ferror-limit=0
-Command       clang_tidy done; 0.47 sec.
-INFO-FLOW: Done: clang-tidy CDT preprocess 39 time: 31.2 seconds per iteration
+Execute       clang_tidy xilinx-directive2pragma /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.pp.0.cpp std=gnu++14 -target fpga  -directive=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/all.directive.json 
+INFO-FLOW: exec /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/clang-tidy -header-filter=.* --checks=-*,xilinx-directive2pragma -import-directive=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/all.directive.json -fix-errors /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.pp.0.cpp -- -std=gnu++14 -target fpga -fhls -ferror-limit=0
+Command       clang_tidy done; 0.56 sec.
+Execute       clang_tidy xilinx-constantarray-param,xilinx-remove-assert /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.pp.0.cpp std=gnu++14 -target fpga  
+INFO-FLOW: exec /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/clang-tidy -header-filter=.* --checks=-*,xilinx-constantarray-param,xilinx-remove-assert -fix-errors /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.pp.0.cpp -- -std=gnu++14 -target fpga -fhls -ferror-limit=0
+Command       clang_tidy done; 0.5 sec.
+INFO-FLOW: Done: clang-tidy CDT preprocess 39 time: 1.1 seconds per iteration
 INFO-FLOW: Calling xilinx-label-all-loops ... 
 INFO-FLOW: Calling xilinx-aggregate-on-hls-vector ... 
-Execute       clang_tidy -errorcheck xilinx-label-all-loops,xilinx-aggregate-on-hls-vector,,xilinx-warn-mayneed-no-ctor-attribute /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/main.pp.0.cpp std=gnu++14 -target fpga  
-Execute         ap_eval exec -ignorestderr /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/clang-tidy -export-fixes=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang-tidy.main.pp.0.cpp.diag.yml -header-filter=.* --checks=-*,xilinx-label-all-loops,xilinx-aggregate-on-hls-vector,,xilinx-warn-mayneed-no-ctor-attribute -fix-errors /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/main.pp.0.cpp -- -std=gnu++14 -target fpga -fhls -ferror-limit=0 > /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang-tidy.main.pp.0.cpp.out.log 2> /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang-tidy.main.pp.0.cpp.err.log 
-Command         ap_eval done; 30.22 sec.
+Execute       clang_tidy -errorcheck xilinx-label-all-loops,xilinx-aggregate-on-hls-vector,,xilinx-warn-mayneed-no-ctor-attribute /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.pp.0.cpp std=gnu++14 -target fpga  
+Execute         ap_eval exec -ignorestderr /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/clang-tidy -export-fixes=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang-tidy.wrapper.pp.0.cpp.diag.yml -header-filter=.* --checks=-*,xilinx-label-all-loops,xilinx-aggregate-on-hls-vector,,xilinx-warn-mayneed-no-ctor-attribute -fix-errors /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.pp.0.cpp -- -std=gnu++14 -target fpga -fhls -ferror-limit=0 > /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang-tidy.wrapper.pp.0.cpp.out.log 2> /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang-tidy.wrapper.pp.0.cpp.err.log 
+Command         ap_eval done; 0.84 sec.
 Execute         source /tools/Xilinx/Vitis_HLS/2021.1/tps/tcl/tcllib1.11.1/yaml/yaml.tcl 
-Command       clang_tidy done; 30.27 sec.
+Command       clang_tidy done; 0.94 sec.
 Execute       get_config_dataflow -strict_mode 
-Execute       ap_eval exec -ignorestderr /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/xilinx-dataflow-lawyer -export-fixes=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/xilinx-dataflow-lawyer.main.pp.0.cpp.diag.yml /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/main.pp.0.cpp -- -std=gnu++14 -target fpga -fhls -ferror-limit=0 -fstrict-dataflow > /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/xilinx-dataflow-lawyer.main.pp.0.cpp.out.log 2> /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/xilinx-dataflow-lawyer.main.pp.0.cpp.err.log 
-Command       ap_eval done; 0.4 sec.
+Execute       ap_eval exec -ignorestderr /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/xilinx-dataflow-lawyer -export-fixes=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/xilinx-dataflow-lawyer.wrapper.pp.0.cpp.diag.yml /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.pp.0.cpp -- -std=gnu++14 -target fpga -fhls -ferror-limit=0 -fstrict-dataflow > /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/xilinx-dataflow-lawyer.wrapper.pp.0.cpp.out.log 2> /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/xilinx-dataflow-lawyer.wrapper.pp.0.cpp.err.log 
+Command       ap_eval done; 0.41 sec.
 Execute       ap_part_info -name xcvu23p-vsva1365-2LV-e -data info 
 INFO-FLOW: compiling source code to llvm bc
-Execute       ap_eval exec -ignorestderr /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/clang -foptimization-record-file=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.main.pp.0.cpp.diag.yml -mllvm -pass-remarks-missed=reflow|pasta|unroll -mllvm -pass-remarks=reflow|pasta|unroll|inline -fno-limit-debug-info -fhls -flto -fno-exceptions -Wno-error=c++11-narrowing /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/main.pp.0.cpp -I../. -I../include/hw/. -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5 -fno-math-errno -c -emit-llvm -mllvm -disable-llvm-optzns -Werror=implicit-function-declaration -Werror=implicit-hls-streams -Werror=return-type -Wpragmas -Wunused-parameter -fno-threadsafe-statics -fno-use-cxa-atexit -std=gnu++14 -target fpga64-xilinx-linux-gnu -D__VITIS_HLS__ -DAESL_SYN -D__SYNTHESIS__ -D__HLS_SYN__ -I /tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot -I /tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_sysc -include etc/autopilot_ssdm_op.h -D__DSP48E2__ -g -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/main.bc -hls-platform-db-name=/tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/common/platform.db -hls-platform-name=virtexuplus_medium > /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.main.pp.0.cpp.out.log 2> /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.main.pp.0.cpp.err.log 
-Command       ap_eval done; 0.45 sec.
+Execute       ap_eval exec -ignorestderr /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/clang -foptimization-record-file=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.wrapper.pp.0.cpp.diag.yml -mllvm -pass-remarks-missed=reflow|pasta|unroll -mllvm -pass-remarks=reflow|pasta|unroll|inline -fno-limit-debug-info -fhls -flto -fno-exceptions -Wno-error=c++11-narrowing /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.pp.0.cpp -I../. -I../include/hw/. -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5 -fno-math-errno -c -emit-llvm -mllvm -disable-llvm-optzns -Werror=implicit-function-declaration -Werror=implicit-hls-streams -Werror=return-type -Wpragmas -Wunused-parameter -fno-threadsafe-statics -fno-use-cxa-atexit -std=gnu++14 -target fpga64-xilinx-linux-gnu -D__VITIS_HLS__ -DAESL_SYN -D__SYNTHESIS__ -D__HLS_SYN__ -I /tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot -I /tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_sysc -include etc/autopilot_ssdm_op.h -D__DSP48E2__ -g -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.bc -hls-platform-db-name=/tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/common/platform.db -hls-platform-name=virtexuplus_medium > /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.wrapper.pp.0.cpp.out.log 2> /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.wrapper.pp.0.cpp.err.log 
+Command       ap_eval done; 0.47 sec.
+WARNING: [HLS 207-4827] equality comparison with extraneous parentheses: /usr/include/x86_64-linux-gnu/gmp.h:2142:383
+INFO: [HLS 207-4181] remove extraneous parentheses around the comparison to silence this warning: /usr/include/x86_64-linux-gnu/gmp.h:2142:383
+INFO: [HLS 207-4182] use '=' to turn this equality comparison into an assignment: /usr/include/x86_64-linux-gnu/gmp.h:2142:383
 WARNING: [HLS 207-5301] unused parameter 'print': /tools/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/ap_int_base.h:792:16
 WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: .././aes.hpp:44:9
 WARNING: [HLS 207-5514] 'Resource pragma' is deprecated, and it will be removed in future release. It is suggested to replace it with 'bind_op/bind_storage pragma'.: .././aes.hpp:45:9
@@ -111,22 +123,11 @@ WARNING: [HLS 207-5301] unused parameter 'ciphertext': .././aes.hpp:155:78
 WARNING: [HLS 207-5301] unused parameter 'cipherkey': .././aes.hpp:210:55
 WARNING: [HLS 207-5301] unused parameter 'cipherkey': .././aes.hpp:366:55
 WARNING: [HLS 207-5301] unused parameter 'cipherkey': .././aes.hpp:473:55
-WARNING: [HLS 207-5301] unused parameter 'intext': .././authenticate.hpp:29:29
-WARNING: [HLS 207-5301] unused parameter 'hashsubkey': .././authenticate.hpp:29:50
-WARNING: [HLS 207-5301] unused parameter 'key': .././authenticate.hpp:29:75
-WARNING: [HLS 207-5301] unused parameter 'j_0': .././authenticate.hpp:30:34
-WARNING: [HLS 207-5301] unused parameter 'tag': .././authenticate.hpp:30:51
-WARNING: [HLS 207-5301] unused parameter 'in_x': .././authenticate.hpp:33:39
-WARNING: [HLS 207-5301] unused parameter 'in_y': .././authenticate.hpp:33:58
-WARNING: [HLS 207-5301] unused parameter 'out': .././authenticate.hpp:33:78
-WARNING: [HLS 207-5301] unused parameter 'intext': .././authenticate.hpp:34:27
-WARNING: [HLS 207-5301] unused parameter 'hashsubkey': .././authenticate.hpp:34:48
-WARNING: [HLS 207-5301] unused parameter 'outtext': .././authenticate.hpp:34:74
-INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 3.29 seconds. CPU system time: 0.35 seconds. Elapsed time: 645.35 seconds; current allocated memory: 252.332 MB.
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 3.52 seconds. CPU system time: 0.38 seconds. Elapsed time: 3.9 seconds; current allocated memory: 252.770 MB.
 INFO-FLOW: Linking Debug ...
 INFO-FLOW: Linking dut bc code.
-Execute       run_link_or_opt -out /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.0.bc -args  "/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/main.g.bc"  
-Execute         ap_eval exec -ignorestderr /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/llvm-link /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/main.g.bc -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.0.bc > /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/llvm-link.a.g.ld.0.bc.out.log 2> /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/llvm-link.a.g.ld.0.bc.err.log 
+Execute       run_link_or_opt -out /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.0.bc -args  "/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.g.bc"  
+Execute         ap_eval exec -ignorestderr /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/llvm-link /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.g.bc -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.0.bc > /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/llvm-link.a.g.ld.0.bc.out.log 2> /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/llvm-link.a.g.ld.0.bc.err.log 
 INFO-FLOW: 
 Execute       run_link_or_opt -opt -out /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.1.lower.bc -args /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.0.bc -reflow-lower-math-intrinsics 
 Execute         ap_eval exec -ignorestderr /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/opt -pass-remarks-missed=reflow|pasta|unroll -pass-remarks=reflow|pasta|unroll|inline -pass-remarks-output=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/opt.a.g.ld.1.lower.bc.diag.yml /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.0.bc -reflow-lower-math-intrinsics -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.1.lower.bc > /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/opt.a.g.ld.1.lower.bc.out.log 2> /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/opt.a.g.ld.1.lower.bc.err.log 
@@ -134,19 +135,19 @@ INFO-FLOW:
 INFO-FLOW: Linking math bc lib
 Execute       run_link_or_opt -out /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.2.m1.bc -args /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.1.lower.bc -only-needed /tools/Xilinx/Vitis_HLS/2021.1/lnx64/lib/libhlsm_39.bc /tools/Xilinx/Vitis_HLS/2021.1/lnx64/lib/libhlsmc++_39.bc 
 Execute         ap_eval exec -ignorestderr /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/llvm-link /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.1.lower.bc -only-needed /tools/Xilinx/Vitis_HLS/2021.1/lnx64/lib/libhlsm_39.bc /tools/Xilinx/Vitis_HLS/2021.1/lnx64/lib/libhlsmc++_39.bc -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.2.m1.bc > /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/llvm-link.a.g.ld.2.m1.bc.out.log 2> /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/llvm-link.a.g.ld.2.m1.bc.err.log 
-Command         ap_eval done; 1.61 sec.
+Command         ap_eval done; 1.62 sec.
 INFO-FLOW: 
 Command       run_link_or_opt done; 1.62 sec.
-Execute       run_link_or_opt -opt -out /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.3.fpc.bc -args /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.2.m1.bc -reflow-globaldce -hls-top-function-name=auth_test -reflow-float-conversion 
-Execute         ap_eval exec -ignorestderr /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/opt -pass-remarks-missed=reflow|pasta|unroll -pass-remarks=reflow|pasta|unroll|inline -pass-remarks-output=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/opt.a.g.ld.3.fpc.bc.diag.yml /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.2.m1.bc -reflow-globaldce -hls-top-function-name=auth_test -reflow-float-conversion -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.3.fpc.bc > /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/opt.a.g.ld.3.fpc.bc.out.log 2> /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/opt.a.g.ld.3.fpc.bc.err.log 
-Command         ap_eval done; 0.54 sec.
+Execute       run_link_or_opt -opt -out /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.3.fpc.bc -args /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.2.m1.bc -reflow-globaldce -hls-top-function-name=wrapper -reflow-float-conversion 
+Execute         ap_eval exec -ignorestderr /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/opt -pass-remarks-missed=reflow|pasta|unroll -pass-remarks=reflow|pasta|unroll|inline -pass-remarks-output=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/opt.a.g.ld.3.fpc.bc.diag.yml /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.2.m1.bc -reflow-globaldce -hls-top-function-name=wrapper -reflow-float-conversion -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.3.fpc.bc > /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/opt.a.g.ld.3.fpc.bc.out.log 2> /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/opt.a.g.ld.3.fpc.bc.err.log 
+Command         ap_eval done; 0.58 sec.
 INFO-FLOW: 
-Command       run_link_or_opt done; 0.54 sec.
+Command       run_link_or_opt done; 0.58 sec.
 Execute       run_link_or_opt -out /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.4.m2.bc -args /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.3.fpc.bc -only-needed /tools/Xilinx/Vitis_HLS/2021.1/lnx64/lib/libfloatconversion_39.bc 
 Execute         ap_eval exec -ignorestderr /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/llvm-link /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.3.fpc.bc -only-needed /tools/Xilinx/Vitis_HLS/2021.1/lnx64/lib/libfloatconversion_39.bc -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.4.m2.bc > /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/llvm-link.a.g.ld.4.m2.bc.out.log 2> /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/llvm-link.a.g.ld.4.m2.bc.err.log 
 INFO-FLOW: 
-Execute       run_link_or_opt -opt -out /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.5.gdce.bc -args /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.4.m2.bc -reflow-globaldce -hls-top-function-name=auth_test 
-Execute         ap_eval exec -ignorestderr /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/opt -pass-remarks-missed=reflow|pasta|unroll -pass-remarks=reflow|pasta|unroll|inline -pass-remarks-output=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/opt.a.g.ld.5.gdce.bc.diag.yml /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.4.m2.bc -reflow-globaldce -hls-top-function-name=auth_test -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.5.gdce.bc > /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/opt.a.g.ld.5.gdce.bc.out.log 2> /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/opt.a.g.ld.5.gdce.bc.err.log 
+Execute       run_link_or_opt -opt -out /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.5.gdce.bc -args /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.4.m2.bc -reflow-globaldce -hls-top-function-name=wrapper 
+Execute         ap_eval exec -ignorestderr /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/opt -pass-remarks-missed=reflow|pasta|unroll -pass-remarks=reflow|pasta|unroll|inline -pass-remarks-output=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/opt.a.g.ld.5.gdce.bc.diag.yml /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.4.m2.bc -reflow-globaldce -hls-top-function-name=wrapper -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.5.gdce.bc > /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/opt.a.g.ld.5.gdce.bc.out.log 2> /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/opt.a.g.ld.5.gdce.bc.err.log 
 INFO-FLOW: 
 Execute       get_solution -flow_target 
 Execute       get_config_export -xo 
@@ -187,136 +188,346 @@ Execute       send_msg_by_id INFO @200-777@%s Vivado
 INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
 Execute       is_m_axi_addr64 
 INFO-FLOW: Doing LTO.
-Execute       ap_eval exec -ignorestderr /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/clang -foptimization-record-file=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.a.g.ld.0.bc.diag.yml -mllvm -pass-remarks-missed=reflow|pasta|unroll -mllvm -pass-remarks=reflow|pasta|unroll|inline -fhls -mllvm -hls-top-function-name=auth_test -mllvm -hls-db-dir -mllvm /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db -emit-llvm -c -target fpga64-xilinx-none -mllvm -xcl-xmlinfo=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/kernel.internal.xml -mllvm -top-io-mapping-info=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/top-io-fe.xml -mllvm -hls-bitcode-version=3.1 -mllvm -reflow-enable-slave-interface-default-setting=true -mllvm -gen-kernel-xml=false -mllvm -default-maxi-offset=slave -mllvm -maxi-latency=0 -mllvm -hls-maxi-data-size-in-bits=8 -mllvm -hls-maxi-max-data-size-in-bits=1024 -mllvm -hls-max-widen-size-in-bits=0 -mllvm -xcl-kernel-max-mem-ports=0 -mllvm -maxi-read-trans=16 -mllvm -maxi-write-trans=16 -mllvm -maxi-read-burst-len=16 -mllvm -maxi-write-burst-len=16 -mllvm -reflow-enable-saxi-64bits=0 -mllvm -reflow-basic-block-instr-threshhold=200000 -mllvm -assume-maxi-align=0 -mllvm -no-unaligned-maxi-accesses -mllvm -reflow-pipeline-style-llvm-setting=0 -mllvm -reflow-auto-array-partition-mode=default -mllvm -reflow-enable-auto-array-partition=true -mllvm -reflow-aggregate-bitwidth-threshold=4096 -mllvm -reflow-disaggregate-bitwidth-threshold=4096 -mllvm -hls -mllvm -disable-inlined-alloca-merging=true -x ir /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.5.gdce.bc -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.lto.bc -hls-platform-db-name=/tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/common/platform.db -hls-platform-name=virtexuplus_medium > /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.a.g.ld.0.bc.out.log 2> /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.a.g.ld.0.bc.err.log 
+Execute       ap_eval exec -ignorestderr /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/clang -foptimization-record-file=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.a.g.ld.0.bc.diag.yml -mllvm -pass-remarks-missed=reflow|pasta|unroll -mllvm -pass-remarks=reflow|pasta|unroll|inline -fhls -mllvm -hls-top-function-name=wrapper -mllvm -hls-db-dir -mllvm /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db -emit-llvm -c -target fpga64-xilinx-none -mllvm -xcl-xmlinfo=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/kernel.internal.xml -mllvm -top-io-mapping-info=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/top-io-fe.xml -mllvm -hls-bitcode-version=3.1 -mllvm -reflow-enable-slave-interface-default-setting=true -mllvm -gen-kernel-xml=false -mllvm -default-maxi-offset=slave -mllvm -maxi-latency=0 -mllvm -hls-maxi-data-size-in-bits=8 -mllvm -hls-maxi-max-data-size-in-bits=1024 -mllvm -hls-max-widen-size-in-bits=0 -mllvm -xcl-kernel-max-mem-ports=0 -mllvm -maxi-read-trans=16 -mllvm -maxi-write-trans=16 -mllvm -maxi-read-burst-len=16 -mllvm -maxi-write-burst-len=16 -mllvm -reflow-enable-saxi-64bits=0 -mllvm -reflow-basic-block-instr-threshhold=200000 -mllvm -assume-maxi-align=0 -mllvm -no-unaligned-maxi-accesses -mllvm -reflow-pipeline-style-llvm-setting=0 -mllvm -reflow-auto-array-partition-mode=default -mllvm -reflow-enable-auto-array-partition=true -mllvm -reflow-aggregate-bitwidth-threshold=4096 -mllvm -reflow-disaggregate-bitwidth-threshold=4096 -mllvm -hls -mllvm -disable-inlined-alloca-merging=true -x ir /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.ld.5.gdce.bc -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.lto.bc -hls-platform-db-name=/tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/common/platform.db -hls-platform-name=virtexuplus_medium > /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.a.g.ld.0.bc.out.log 2> /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/clang.a.g.ld.0.bc.err.log 
+Command       ap_eval done; 0.35 sec.
 INFO: [HLS 214-279] Initial Interval estimation mode is set into default.
 INFO: [HLS 214-284] Auto array partition mode is set into default.
+INFO: [HLS 214-131] Inlining function 'xf::security::aesTable::aesTable()' into 'xf::security::aesEnc<128>::aesEnc()' (.././aes.hpp:443:5)
+INFO: [HLS 214-131] Inlining function 'xf::security::aesEnc<128>::aesEnc()' into 'authenticate<128, 128, 128>::process(ap_uint<128>, ap_uint<128>, ap_uint<128>, ap_uint<128>, ap_uint<128>&)' (.././authenticate.hpp:34:35)
+INFO: [HLS 214-131] Inlining function 'hls::stream<ap_uint<128>, 0>::write(ap_uint<128> const&)' into 'wrapper' (../wrapper.cpp:36:13)
+INFO: [HLS 214-210] Disaggregating variable 'cipher' (.././authenticate.hpp:34:35)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_484_2' (.././aes.hpp:484:31) in function 'xf::security::aesEnc<128>::process' completely with a factor of 16 (.././aes.hpp:473:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_510_3' (.././aes.hpp:510:31) in function 'xf::security::aesEnc<128>::process' completely with a factor of 16 (.././aes.hpp:473:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_520_4' (.././aes.hpp:520:35) in function 'xf::security::aesEnc<128>::process' completely with a factor of 4 (.././aes.hpp:473:0)
+INFO: [HLS 214-178] Inlining function 'authenticate<128, 128, 128>::multiply_blocks(ap_uint<128>, ap_uint<128>, ap_uint<128>&)' into 'authenticate<128, 128, 128>::ghash(ap_uint<128>, ap_uint<128>, ap_uint<128>&)' (.././authenticate.hpp:66:0)
+INFO: [HLS 214-178] Inlining function 'authenticate<128, 128, 128>::ghash(ap_uint<128>, ap_uint<128>, ap_uint<128>&)' into 'authenticate<128, 128, 128>::process(ap_uint<128>, ap_uint<128>, ap_uint<128>, ap_uint<128>, ap_uint<128>&)' (.././authenticate.hpp:30:0)
+INFO: [HLS 214-178] Inlining function 'authenticate<128, 128, 128>::process(ap_uint<128>, ap_uint<128>, ap_uint<128>, ap_uint<128>, ap_uint<128>&)' into 'wrapper' (../wrapper.cpp:22:0)
+INFO: [HLS 214-241] Aggregating scalar variable 'tag' with field bit alignment mode in 128-bits (../wrapper.cpp:22:0)
 INFO: [HLS 214-270] Starting automatic array partition analysis...
+INFO: [HLS 214-131] Inlining function '_llvm.fpga.pack.none.i128.s_struct.ap_uints' into 'wrapper' (.././authenticate.hpp:40:13)
 INFO-FLOW: DBG:PUTS: copy_raw_kernel_xml ap_link_39: kernel.xml not generated: /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/kernel.internal.xml
-INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 2.21 seconds. CPU system time: 0.24 seconds. Elapsed time: 2.47 seconds; current allocated memory: 253.041 MB.
-INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 253.042 MB.
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 3 seconds. CPU system time: 0.26 seconds. Elapsed time: 33.36 seconds; current allocated memory: 254.949 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 254.951 MB.
 Execute       opt_and_import_c a -opt_level=2 -skip_syncheck=0 -ng=0 -keep_printf=0 
 Execute         cleanup_all_models 
 INFO: [HLS 200-10] Starting code transformations ...
 INFO-FLOW: Running Standard Transforms...
-Execute         transform -hls -share-std-xform -demangle-name -inline-byval-memcpy -always-inline -promote-dbg-pointer -interface-preproc -mem2reg -scalarrepl -mem2reg -keep-read-access -instcombine -dce -promote-dbg-pointer -bitop-raise -loop-simplify -indvarspre -indvars -loop-simplify -xunroll -constprop -instcombine -simplifycfg -indvars -simplifycfg -dce -globaldce -basicaa -simplifycfg -mem2reg -globalopt -global-constprop -deadargelim -instcombine -simplifycfg -scalarrepl -instcombine -reassociate -licm -simplifycfg -loop-simplify -indvars -instcombine -simplifycfg -mem2reg -loop-simplify -indvars -instcombine -gvn -gvn -instcombine -adce -break-crit-edges -simplifycfg -loop-delete -global-array-opt -dce -dse -adce -find-syn-modules -top auth_test -deadargelim -mem2reg -instcombine -dce -presyn-prepare -auto-rom-infer -interface-preproc -syn-check -check-rec-only -find-region -simplifycfg -func-extr -function-inline -globaldce -mem2reg -instcombine -dce -gvn -globaldce -adce -adse -constprop -instcombine -bit-constprop -instcombine -dce -simplifycfg -bitop-raise -simplifycfg -dce -loop-delete -reassociate -globalopt -global-privatize -mem2reg -dce -global-constprop -pointer-simplify -constprop -dce -func-inst -deadargelim -auto-shift-reg-idiom -promote-dbg-pointer -norm-name /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.0.bc -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.1.bc -f -phase std-opt 
-INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 255.890 MB.
+Execute         transform -hls -share-std-xform -demangle-name -inline-byval-memcpy -always-inline -promote-dbg-pointer -interface-preproc -mem2reg -scalarrepl -mem2reg -keep-read-access -instcombine -dce -promote-dbg-pointer -bitop-raise -loop-simplify -indvarspre -indvars -loop-simplify -xunroll -constprop -instcombine -simplifycfg -indvars -simplifycfg -dce -globaldce -basicaa -simplifycfg -mem2reg -globalopt -global-constprop -deadargelim -instcombine -simplifycfg -scalarrepl -instcombine -reassociate -licm -simplifycfg -loop-simplify -indvars -instcombine -simplifycfg -mem2reg -loop-simplify -indvars -instcombine -gvn -gvn -instcombine -adce -break-crit-edges -simplifycfg -loop-delete -global-array-opt -dce -dse -adce -find-syn-modules -top wrapper -deadargelim -mem2reg -instcombine -dce -presyn-prepare -auto-rom-infer -interface-preproc -syn-check -check-rec-only -find-region -simplifycfg -func-extr -function-inline -globaldce -mem2reg -instcombine -dce -gvn -globaldce -adce -adse -constprop -instcombine -bit-constprop -instcombine -dce -simplifycfg -bitop-raise -simplifycfg -dce -loop-delete -reassociate -globalopt -global-privatize -mem2reg -dce -global-constprop -pointer-simplify -constprop -dce -func-inst -deadargelim -auto-shift-reg-idiom -promote-dbg-pointer -norm-name /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.0.bc -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.1.bc -f -phase std-opt 
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.05 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.07 seconds; current allocated memory: 265.263 MB.
 INFO: [HLS 200-10] Checking synthesizability ...
 INFO-FLOW: Checking Synthesizability 1/2..
 Execute         transform -hls -syn-check -check-rec-only -scalarrepl -norm-name -dce -mem2reg -instcombine -function-uniquify -directive-preproc -mem2reg -dse -dce -auto-rom-infer -dce -pag -array-normalize -instcombine -dce -array-seg-normalize -instcombine -dce -data-pack -instcombine -dce -inst-simplify -array-flatten -instcombine -dce -array-burst -dce -deadargelim -promote-global-argument -simplifycfg -mem2reg -globaldce -dce -deadargelim -dce -instcombine -function-inline -globaldce -dce -doublePtrSimplify -doublePtrElim -dce -doublePtrSimplify -promote-dbg-pointer -dce -scalarrepl -dse -adse -instcombine -ptrLegalization -simplifycfg -dce -instcombine -pointer-simplify -ptrArgReplace -dce -instcombine -resolve-double-ptr -scalarrepl -norm-name -dce -mem2reg -instcombine -ptrLegalization -simplifycfg -deadargelim -instcombine -dce -inst-simplify -function-uniquify -directive-preproc -mem2reg -dse -dce -globaldce -check-dspbuiltin /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.1.bc -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.2.prechk.bc -f 
 INFO-FLOW: Checking Synthesizability 2/2..
 Execute         transform -syn-check /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.2.prechk.bc -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.2.bc -f -phase syn-check 
-INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.01 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.02 seconds; current allocated memory: 258.556 MB.
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 276.620 MB.
 INFO-FLOW: Compiler optimizing ...
 INFO-FLOW: Share syncheck's 1.bc for syn flow: copy /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.g.1.bc to /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.o.1.bc
 INFO-FLOW: Presyn 1...
 Execute         transform -hls -tmp /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db -interface-port-rename -function-uniquify -directive-preproc -mem2reg -dse -dce -scalarrepl -norm-name -deadargelim -mem2reg -instcombine -dce -simplifycfg -auto-rom-infer -dce -function-uniquify -resource-proc -clib-intrinsic-prepare -dce -func-buffer -dce -pag -array-normalize -func-legal -instcombine -gvn -constprop -dce -simplifycfg -mem2reg -globaldce -resolve-double-ptr -dce -deadargelim -dce -instcombine -ptrArgReplace -mem2reg -dce -array-seg-normalize -deadargelim -instcombine -dce -function-uniquify -directive-preproc -mem2reg -dse -dce -pointer-simplify -dce -port-alignment -dce -interface-preproc -data-pack -instcombine -dce -basicaa -aggr-aa -aggrmodref-aa -aggr-aa -gvn -gvn -basicaa -aggr-aa -aggrmodref-aa -aggr-aa -dse -adse -adce -loop-simplify -indvars -instcombine -gvn -loop-simplify -mem2reg -dce -find-region -instcombine -auto-loop-pipeline -inst-simplify -interface-preproc -cfgopt -instcombine -indvars -auto-loop-unroll -loop-simplify -loop-bound -xunroll -constprop -instcombine -simplifycfg -indvars -simplifycfg -dce -globaldce -clean-region -attach-range -gvn -inst-simplify -constprop -simplifycfg -dce -pointer-simplify -dce -globalopt -constprop -dce -array-promote -constprop -dce -ptrArgReplace -mem2reg -simplifycfg -dce -instcombine -dce -array-transform-check -array-reshape -instcombine -simplifycfg -dce -ptrArgReplace -deadargelim -mem2reg -instcombine -simplifycfg -dce -indvars -loop-simplify -loop-bound -xunroll -constprop -instcombine -simplifycfg -indvars -simplifycfg -dce -globaldce -basicaa -aggr-aa -aggrmodref-aa -aggr-aa -dse -duplicate-dataflow-processes -globaldce -instcombine -array-partition -instcombine -simplifycfg -dce -ptrArgReplace -global-constprop -deadargelim -mem2reg -func-legal -dce -global-constprop -deadargelim -mem2reg -simplifycfg -dce -merge-param -deadargelim -globalopt -constprop -dce -array-promote -constprop -dce -ptrArgReplace -mem2reg -simplifycfg -dce -mem-intrinsic-preproc -dce -global-internalize -global-privatize -mem2reg -globaldce -promote-global-argument -ptrArgReplace -mem2reg -dce -globalopt -mergereturn -simplify-global-access -mem2reg -dce -pointer-simplify -dce -functionattrs -basicaa -aggr-aa -aggrmodref-aa -aggr-aa -gvn -gvn -basicaa -aggr-aa -aggrmodref-aa -aggr-aa -dse -adse -adce -dce -norm-name -basicaa -aggr-aa -aggrmodref-aa -aggr-aa -accesses-merge -function-inline -complex-op-raise -inst-simplify -globaldce -func-inst -constprop -instcombine -simplifycfg -dce -func-legal -dce -loop-bound -arraycheck -bitwidthmin2 -bitwidthmin2 -on-by-dataflow -loop-delete -instcombine -simplifycfg -globaldce -dce -gvn -deadargelim -dce -loop-simplify -clean-region -simplifycfg -propagate-stable-arguments -loop-stream -instcombine -simplifycfg -dce -globaldce -duplicate-dataflow-processes -stream-intrinsic-preproc -dce -check-ap-stream -loop-simplify -eliminate-keepreads -extract-dataflow-in-loop -loop-simplify -dce -gvn -deadargelim -dse -duplicate-dataflow-processes -check-dataflow-syntax -legalize-stream-variable -legalize-global -extract-subproc -dce -dead-channel-elimination -canonicalize-gep -globaldce -dce -gvn -hls-dead-arg-elim -deadargelim -directive-preproc -annotate-dataflow-channels -scalar-preprocessing -scalar-propagation2 -deadargelim -globaldce -mem2reg -check-dataflow-channels -function-stream -dce -globaldce -prop-fifo-spec -internal-stream-gen -canonicalize-gep -globaldce -dce -gvn -deadargelim -mergereturn -indvars -loop-simplify -instcombine -array-stream -array-seg-normalize -array-partition -func-legal -instcombine -simplifycfg -dce -bundle-memfifo-ops -deadargelim -function-uniquify -directive-preproc -mem2reg -dse -dce -group-axi-access -licm -simplifycfg -dce -loop-delete -hls-display -norm-name /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.o.1.bc -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.o.1.tmp.bc -f 
+INFO: [XFORM 203-510] Pipelining loop 'VITIS_LOOP_482_1' (.././aes.hpp:474) in function 'xf::security::aesEnc<128>::process' automatically.
+INFO: [XFORM 203-101] Partitioning array 'cipher.key_list.V' (.././authenticate.hpp:34) in dimension 1 completely.
+Command         transform done; 0.12 sec.
 INFO-FLOW: Presyn 2...
 Execute         transform -hls -keep-callgraph -scalarrepl -mem2reg -port-alignment -attach-range -dce -pipe-mux-gen -indvars -loop-bound -inst-simplify -instcombine -dce -merge-array-access -mem2reg -dce -clean-region -mergereturn -if-conv -instcombine -dce -constprop -basicaa -aggr-aa -aggrmodref-aa -aggr-aa -gvn -gvn -basicaa -aggr-aa -aggrmodref-aa -aggr-aa -dse -adse -adce -scalarrepl -mem2reg -global-constprop -deadargelim -deadargelim -instcombine -dce -simplifycfg -ptrArgReplace -mem2reg -function-inline -globaldce -mem2reg -instcombine -dce -expr-balance -instcombine -dce -bitwidthmin2 -bitwidthmin2 -interface-preproc -directive-preproc -inst-rectify -instcombine -dce -functionattrs -constprop -instcombine -bit-constprop -simplify-global-access -globalopt -globaldce -inst-simplify -instcombine -elimdeaddata -dce -loop-delete -simplifycfg -loop-simplify -auto-burst -barrier -norm-name /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.o.1.tmp.bc -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.o.2.bc -f -phase presyn 
-INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 281.925 MB.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (.././aes.hpp:474:47) in function 'xf::security::aesEnc<128>::process'... converting 3 basic blocks.
+INFO: [XFORM 203-11] Balancing expressions in function 'xf::security::aesEnc<128>::process' (.././aes.hpp:474:37)...48 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.18 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.18 seconds; current allocated memory: 311.225 MB.
 Execute         get_config_compile -enable_auto_rewind 
 Execute         get_config_compile -enable_loop_extract 
 INFO-FLOW: Building ssdm...
 Execute         transform -hls -function-uniquify -auto-function-inline -globaldce -ptrArgReplace -mem2reg -dce -reset-lda -loop-simplify -indvars -aggr-aa -licm -loop-dep -loop-bound -licm -loop-simplify -flattenloopnest -array-flatten -gvn -instcombine -dce -array-map -dce -func-legal -gvn -adce -instcombine -cfgopt -simplifycfg -loop-simplify -array-burst -promote-global-argument -dce -array-seg-normalize -basicaa -aggrmodref-aa -globalsmodref-aa -aggr-aa -gvn -gvn -basicaa -aggrmodref-aa -globalsmodref-aa -aggr-aa -dse -adse -adce -licm -inst-simplify -dce -globaldce -instcombine -array-stream -eliminate-keepreads -instcombine -dce -deadargelim -doublePtrSimplify -doublePtrElim -dce -doublePtrSimplify -promote-dbg-pointer -dce -scalarrepl -mem2reg -norm-name -mem2reg -instcombine -dse -adse -adce -ptrLegalization -dce -auto-rom-infer -array-flatten -dce -instcombine -check-doubleptr -loop-rot -constprop -cfgopt -simplifycfg -loop-simplify -indvars -pointer-simplify -dce -loop-bound -loop-simplify -loop-preproc -constprop -global-constprop -gvn -mem2reg -instcombine -dce -loop-bound -loop-merge -dce -deadargelim -dce -canonicalize-dataflow -dce -scalar-propagation2 -deadargelim -globaldce -mem2reg -load-elim -read-loop-dep -loop-simplify -loop-extract-inner -directive-preproc -bitwidthmin2 -bitwidthmin2 -read-loop-dep -interface-preproc -directive-preproc -interface-gen -bram-byte-enable -deadargelim -inst-simplify -dce -gvn -mem2reg -instcombine -dce -adse -loop-bound -instcombine -cfgopt -simplifycfg -loop-simplify -clean-region -io-protocol -find-region -mem2reg -bitop-raise -complex-op-raise -inst-simplify -inst-rectify -instcombine -adce -deadargelim -float-op-raise -loop-simplify -phi-opt -bitop-raise -cfgopt -simplifycfg -strip-dead-prototypes -interface-lower -bitop-lower -intrinsic-lower -auto-function-inline -basicaa -aggrmodref-aa -globalsmodref-aa -aggr-aa -inst-simplify -simplifycfg -loop-simplify -mergereturn -inst-simplify -inst-rectify -dce -load-elim -bitop-lower -float-op-raise -fma-raise -loop-rewind -pointer-simplify -dce -cfgopt -dce -loop-bound -loop-dep -read-loop-dep -dce -dyn-mem-reuse -dce -recurrence-min -dce -check-stream -norm-name -legalize -validate-dataflow -inst-clarity -bitwidth -dump-loop-dep-to-ir -check-all-ssdm -cdfg-build /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.o.2.bc -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/a.o.3.bc -f -phase build-ssdm 
-INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 275.013 MB.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.1 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 330.621 MB.
 INFO-FLOW: Finish building internal data model.
-Command     elaborate done; 678.56 sec.
+Command       opt_and_import_c done; 32.75 sec.
+Command     elaborate done; 70.01 sec.
 Execute     ap_eval exec zip -j /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/dut.hcp $dbDir/a.o.3.bc $dbDir/${topname}.rtl_wrap.cfg.tcl $dbDir/apatb_${topname}.cpp $dbDir/apatb_${topname}_util.cpp $dbDir/apatb_${topname}_ir.ll $dbDir/mapper_${topname}.cpp $dbDir/top-io-fe.xml $dbDir/kernel.internal.xml $workdir/../hls.app 
 Execute     autosyn -from_csynth_design=1 
 INFO: [HLS 200-10] Starting hardware synthesis ...
 INFO-FLOW: Synthesizing C/C++ design ...
-INFO: [HLS 200-10] Synthesizing 'auth_test' ...
-Execute       ap_set_top_model auth_test 
-Execute       get_model_list auth_test -filter all-wo-channel -topdown 
-Execute       preproc_iomode -model auth_test 
-Execute       get_model_list auth_test -filter all-wo-channel 
-INFO-FLOW: Model list for configure: auth_test
-INFO-FLOW: Configuring Module : auth_test ...
-Execute       set_default_model auth_test 
-Execute       apply_spec_resource_limit auth_test 
-INFO-FLOW: Model list for preprocess: auth_test
-INFO-FLOW: Preprocessing Module: auth_test ...
-Execute       set_default_model auth_test 
-Execute       cdfg_preprocess -model auth_test 
-Execute       rtl_gen_preprocess auth_test 
-INFO-FLOW: Model list for synthesis: auth_test
+INFO: [HLS 200-10] Synthesizing 'wrapper' ...
+Execute       ap_set_top_model wrapper 
+Execute       get_model_list wrapper -filter all-wo-channel -topdown 
+Execute       preproc_iomode -model wrapper 
+Execute       preproc_iomode -model process 
+Execute       preproc_iomode -model updateKey 
+Execute       get_model_list wrapper -filter all-wo-channel 
+INFO-FLOW: Model list for configure: updateKey process wrapper
+INFO-FLOW: Configuring Module : updateKey ...
+Execute       set_default_model updateKey 
+Execute       apply_spec_resource_limit updateKey 
+INFO-FLOW: Configuring Module : process ...
+Execute       set_default_model process 
+Execute       apply_spec_resource_limit process 
+INFO-FLOW: Configuring Module : wrapper ...
+Execute       set_default_model wrapper 
+Execute       apply_spec_resource_limit wrapper 
+INFO-FLOW: Model list for preprocess: updateKey process wrapper
+INFO-FLOW: Preprocessing Module: updateKey ...
+Execute       set_default_model updateKey 
+Execute       cdfg_preprocess -model updateKey 
+Execute       rtl_gen_preprocess updateKey 
+INFO-FLOW: Preprocessing Module: process ...
+Execute       set_default_model process 
+Execute       cdfg_preprocess -model process 
+Execute       rtl_gen_preprocess process 
+WARNING: [SYN 201-103] Legalizing function name 'process' to 'process_r'.
+INFO-FLOW: Preprocessing Module: wrapper ...
+Execute       set_default_model wrapper 
+Execute       cdfg_preprocess -model wrapper 
+Execute       rtl_gen_preprocess wrapper 
+INFO-FLOW: Model list for synthesis: updateKey process wrapper
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'auth_test' 
+INFO: [HLS 200-42] -- Implementing module 'updateKey' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-Execute       set_default_model auth_test 
-Execute       schedule -model auth_test 
+Execute       set_default_model updateKey 
+Execute       schedule -model updateKey 
 INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_453_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'VITIS_LOOP_453_1'
+WARNING: [HLS 200-871] Estimated clock period (1.871ns) exceeds the target (target clock period: 2.5ns, clock uncertainty: 0.675ns, effective delay budget: 1.825ns).
+WARNING: [HLS 200-1016] The critical path in module 'updateKey' consists of the following:	'load' operation ('lhs.V') on array 'cipher_0_1' [38]  (0.626 ns)
+	'xor' operation ('ret') [40]  (0 ns)
+	'xor' operation ('xor_ln1529') [54]  (0.228 ns)
+	'xor' operation ('xor_ln1529_1') [56]  (0.21 ns)
+	'xor' operation ('xor_ln1529_2') [58]  (0.21 ns)
+	'xor' operation ('xor_ln1529_3') [59]  (0.21 ns)
+	'store' operation ('p_Val2_s_write_ln414') of variable '__Result__' on local variable '__Val2__' [95]  (0.387 ns)
+
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.04 seconds; current allocated memory: 275.260 MB.
-Execute       syn_report -verbosereport -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.verbose.sched.rpt 
+Command       schedule done; 0.17 sec.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.09 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.35 seconds; current allocated memory: 331.120 MB.
+Execute       syn_report -verbosereport -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/updateKey.verbose.sched.rpt 
 Execute         AP::get_flow_target_display_name
 Execute           get_solution -flow_target 
-Execute       db_write -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.sched.adb -f 
-INFO-FLOW: Finish scheduling auth_test.
-Execute       set_default_model auth_test 
-Execute       bind -model auth_test 
+Execute       db_write -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/updateKey.sched.adb -f 
+INFO-FLOW: Finish scheduling updateKey.
+Execute       set_default_model updateKey 
+Execute       bind -model updateKey 
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 275.309 MB.
-Execute       syn_report -verbosereport -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.verbose.bind.rpt 
+Command       bind done; 0.2 sec.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.23 seconds; current allocated memory: 331.584 MB.
+Execute       syn_report -verbosereport -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/updateKey.verbose.bind.rpt 
 Execute         AP::get_flow_target_display_name
 Execute           get_solution -flow_target 
-Execute       db_write -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.bind.adb -f 
-INFO-FLOW: Finish binding auth_test.
-Execute       get_model_list auth_test -filter all-wo-channel 
-INFO-FLOW: Preprocessing for RTLGen ...
-Execute       rtl_gen_preprocess auth_test 
-INFO-FLOW: Model list for RTL generation: auth_test
+Execute       db_write -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/updateKey.bind.adb -f 
+INFO-FLOW: Finish binding updateKey.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'auth_test' 
+INFO: [HLS 200-42] -- Implementing module 'process_r' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+Execute       set_default_model process 
+Execute       schedule -model process 
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_482_1'.
+WARNING: [HLS 200-880] The II Violation in module 'process_r' (loop 'VITIS_LOOP_482_1'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('p_Val2_s_write_ln889') of variable 'state.V' on local variable '__Val2__' and 'load' operation ('p_Val2_load_1') on local variable '__Val2__'.
+WARNING: [HLS 200-885] The II Violation in module 'process_r' (loop 'VITIS_LOOP_482_1'): Unable to schedule 'load' operation ('tmp.V') on array 'cipher_0_1' due to limited memory ports (II = 2). Please consider using a memory core with more ports or partitioning the array 'cipher_0_1'.
+WARNING: [HLS 200-885] The II Violation in module 'process_r' (loop 'VITIS_LOOP_482_1'): Unable to schedule 'load' operation ('tmp.V') on array 'cipher_0_1' due to limited memory ports (II = 3). Please consider using a memory core with more ports or partitioning the array 'cipher_0_1'.
+WARNING: [HLS 200-885] The II Violation in module 'process_r' (loop 'VITIS_LOOP_482_1'): Unable to schedule 'load' operation ('tmp.V') on array 'cipher_0_1' due to limited memory ports (II = 4). Please consider using a memory core with more ports or partitioning the array 'cipher_0_1'.
+WARNING: [HLS 200-885] The II Violation in module 'process_r' (loop 'VITIS_LOOP_482_1'): Unable to schedule 'load' operation ('tmp.V') on array 'cipher_0_1' due to limited memory ports (II = 7). Please consider using a memory core with more ports or partitioning the array 'cipher_0_1'.
+WARNING: [HLS 200-885] The II Violation in module 'process_r' (loop 'VITIS_LOOP_482_1'): Unable to schedule 'load' operation ('tmp.V') on array 'cipher_0_1' due to limited memory ports (II = 9). Please consider using a memory core with more ports or partitioning the array 'cipher_0_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 10, Depth = 11, loop 'VITIS_LOOP_482_1'
+INFO: [SCHED 204-11] Finished scheduling.
+Command       schedule done; 0.46 sec.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.5 seconds. CPU system time: 0 seconds. Elapsed time: 0.5 seconds; current allocated memory: 332.585 MB.
+Execute       syn_report -verbosereport -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/process_r.verbose.sched.rpt 
+Execute         AP::get_flow_target_display_name
+Execute           get_solution -flow_target 
+Command       syn_report done; 0.12 sec.
+Execute       db_write -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/process_r.sched.adb -f 
+INFO-FLOW: Finish scheduling process.
+Execute       set_default_model process 
+Execute       bind -model process 
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.18 seconds. CPU system time: 0 seconds. Elapsed time: 0.19 seconds; current allocated memory: 333.577 MB.
+Execute       syn_report -verbosereport -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/process_r.verbose.bind.rpt 
+Execute         AP::get_flow_target_display_name
+Execute           get_solution -flow_target 
+Command       syn_report done; 0.19 sec.
+Execute       db_write -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/process_r.bind.adb -f 
+INFO-FLOW: Finish binding process.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'wrapper' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+Execute       set_default_model wrapper 
+Execute       schedule -model wrapper 
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.22 seconds. CPU system time: 0 seconds. Elapsed time: 0.22 seconds; current allocated memory: 333.688 MB.
+Execute       syn_report -verbosereport -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.verbose.sched.rpt 
+Execute         AP::get_flow_target_display_name
+Execute           get_solution -flow_target 
+Execute       db_write -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.sched.adb -f 
+INFO-FLOW: Finish scheduling wrapper.
+Execute       set_default_model wrapper 
+Execute       bind -model wrapper 
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 333.861 MB.
+Execute       syn_report -verbosereport -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.verbose.bind.rpt 
+Execute         AP::get_flow_target_display_name
+Execute           get_solution -flow_target 
+Command       syn_report done; 0.11 sec.
+Execute       db_write -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.bind.adb -f 
+INFO-FLOW: Finish binding wrapper.
+Execute       get_model_list wrapper -filter all-wo-channel 
+INFO-FLOW: Preprocessing for RTLGen ...
+Execute       rtl_gen_preprocess updateKey 
+Execute       rtl_gen_preprocess process 
+Execute       rtl_gen_preprocess wrapper 
+INFO-FLOW: Model list for RTL generation: updateKey process wrapper
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'updateKey' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+Execute       get_config_rtl -module_prefix 
+Execute       get_config_rtl -module_auto_prefix 
+Execute       get_config_rtl -module_prefix 
+Execute       get_config_rtl -module_auto_prefix 
+Execute       create_rtl_model updateKey -top_prefix wrapper_ -sub_prefix wrapper_ -mg_file /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/updateKey.compgen.tcl 
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'updateKey' pipeline 'VITIS_LOOP_453_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'updateKey'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.13 seconds. CPU system time: 0 seconds. Elapsed time: 0.14 seconds; current allocated memory: 334.847 MB.
+Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.rtl_wrap.cfg.tcl 
+Execute       gen_rtl updateKey -style xilinx -f -lang vhdl -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/syn/vhdl/wrapper_updateKey 
+Execute       gen_rtl updateKey -style xilinx -f -lang vlog -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/syn/verilog/wrapper_updateKey 
+Execute       syn_report -csynth -model updateKey -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/syn/report/updateKey_csynth.rpt 
+Execute         AP::get_flow_target_display_name
+Execute           get_solution -flow_target 
+Execute       syn_report -rtlxml -model updateKey -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/syn/report/updateKey_csynth.xml 
+Execute         get_solution -flow_target
+Execute           get_solution -flow_target 
+Execute       syn_report -verbosereport -model updateKey -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/updateKey.verbose.rpt 
+Execute         AP::get_flow_target_display_name
+Execute           get_solution -flow_target 
+Execute       db_write -model updateKey -f -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/updateKey.adb 
+Execute       db_write -model updateKey -bindview -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/design.bindinfo.xml 
+Execute       gen_tb_info updateKey -p /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/updateKey 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'process_r' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+Execute       get_config_rtl -module_prefix 
+Execute       get_config_rtl -module_auto_prefix 
+Execute       get_config_rtl -module_prefix 
+Execute       get_config_rtl -module_auto_prefix 
+Execute       create_rtl_model process -top_prefix wrapper_ -sub_prefix wrapper_ -mg_file /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/process_r.compgen.tcl 
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'process_r' pipeline 'VITIS_LOOP_482_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mux_164_128_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'process_r'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.13 seconds. CPU system time: 0 seconds. Elapsed time: 0.14 seconds; current allocated memory: 338.305 MB.
+Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.rtl_wrap.cfg.tcl 
+Execute       gen_rtl process -style xilinx -f -lang vhdl -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/syn/vhdl/wrapper_process_r 
+Execute       gen_rtl process -style xilinx -f -lang vlog -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/syn/verilog/wrapper_process_r 
+Execute       syn_report -csynth -model process -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/syn/report/process_r_csynth.rpt 
+Execute         AP::get_flow_target_display_name
+Execute           get_solution -flow_target 
+Execute       syn_report -rtlxml -model process -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/syn/report/process_r_csynth.xml 
+Execute         get_solution -flow_target
+Execute           get_solution -flow_target 
+Execute       syn_report -verbosereport -model process -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/process_r.verbose.rpt 
+Execute         AP::get_flow_target_display_name
+Execute           get_solution -flow_target 
+Command       syn_report done; 0.23 sec.
+Execute       db_write -model process -f -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/process_r.adb 
+Execute       db_write -model process -bindview -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/design.bindinfo.xml 
+Execute       gen_tb_info process -p /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/process_r 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'wrapper' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 Execute       get_config_rtl -module_prefix 
 Execute       get_config_rtl -module_prefix 
 Execute       get_config_rtl -module_auto_prefix 
-Execute       create_rtl_model auth_test -top_prefix  -sub_prefix auth_test_ -mg_file /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.compgen.tcl 
-INFO: [RTGEN 206-500] Setting interface mode on function 'auth_test' to 'ap_ctrl_hs'.
-INFO: [RTGEN 206-100] Finished creating RTL model for 'auth_test'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 275.427 MB.
-Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.rtl_wrap.cfg.tcl 
-Execute       gen_rtl auth_test -istop -style xilinx -f -lang vhdl -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/syn/vhdl/auth_test 
-Execute       gen_rtl auth_test -istop -style xilinx -f -lang vlog -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/syn/verilog/auth_test 
-Execute       syn_report -csynth -model auth_test -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/syn/report/auth_test_csynth.rpt 
+Execute       create_rtl_model wrapper -top_prefix  -sub_prefix wrapper_ -mg_file /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.compgen.tcl 
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'wrapper/intext' to 'ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'wrapper/hashsubkey' to 'ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'wrapper/key' to 'ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'wrapper/j_0' to 'ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'wrapper/tag' to 'ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'wrapper/outStrm_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on function 'wrapper' to 'ap_ctrl_hs'.
+WARNING: [RTGEN 206-101] Port 'wrapper/intext' has no fanin or fanout and is left dangling.
+               Please use C simulation to confirm this function argument can be read from or written to.
+WARNING: [RTGEN 206-101] Port 'wrapper/hashsubkey' has no fanin or fanout and is left dangling.
+               Please use C simulation to confirm this function argument can be read from or written to.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'wrapper'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.43 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.45 seconds; current allocated memory: 342.587 MB.
+Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.rtl_wrap.cfg.tcl 
+Execute       gen_rtl wrapper -istop -style xilinx -f -lang vhdl -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/syn/vhdl/wrapper 
+Execute       gen_rtl wrapper -istop -style xilinx -f -lang vlog -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/syn/verilog/wrapper 
+Execute       syn_report -csynth -model wrapper -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/syn/report/wrapper_csynth.rpt 
 Execute         AP::get_flow_target_display_name
 Execute           get_solution -flow_target 
-Execute       syn_report -rtlxml -model auth_test -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/syn/report/auth_test_csynth.xml 
+Execute       syn_report -rtlxml -model wrapper -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/syn/report/wrapper_csynth.xml 
 Execute         get_solution -flow_target
 Execute           get_solution -flow_target 
-Execute       syn_report -verbosereport -model auth_test -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.verbose.rpt 
+Execute       syn_report -verbosereport -model wrapper -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.verbose.rpt 
 Execute         AP::get_flow_target_display_name
 Execute           get_solution -flow_target 
-Execute       db_write -model auth_test -f -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.adb 
-Execute       db_write -model auth_test -bindview -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/design.bindinfo.xml 
-Execute       gen_tb_info auth_test -p /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test 
-Execute       export_constraint_db -f -tool general -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.constraint.tcl 
-Execute       syn_report -designview -model auth_test -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.design.xml 
-Execute       syn_report -csynthDesign -model auth_test -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/syn/report/csynth.rpt 
+Command       syn_report done; 0.12 sec.
+Execute       db_write -model wrapper -f -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.adb 
+Execute       db_write -model wrapper -bindview -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/design.bindinfo.xml 
+Execute       gen_tb_info wrapper -p /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper 
+Execute       export_constraint_db -f -tool general -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.constraint.tcl 
+Execute       syn_report -designview -model wrapper -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.design.xml 
+Execute       syn_report -csynthDesign -model wrapper -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/syn/report/csynth.rpt 
 Execute         AP::get_flow_target_display_name
 Execute           get_solution -flow_target 
 Execute       get_config_rtl -disable_wave_debug 
-Execute       syn_report -wcfg -model auth_test -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test_dataflow_ana.wcfg 
-Execute       syn_report -protoinst -model auth_test -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.protoinst 
+Execute       syn_report -wcfg -model wrapper -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper_dataflow_ana.wcfg 
+Execute       syn_report -protoinst -model wrapper -o /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.protoinst 
 Execute       get_config_debug -directory 
-Execute       sc_get_clocks auth_test 
+Execute       sc_get_clocks wrapper 
 Execute       get_config_export -vivado_clock 
 Execute       get_config_rtl -module_prefix 
 Execute       get_config_rtl -module_prefix 
 Execute       get_config_rtl -module_auto_prefix 
-Execute       sc_get_portdomain auth_test 
-INFO-FLOW: Model list for RTL component generation: auth_test
-INFO-FLOW: Handling components in module [auth_test] ... 
-Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.compgen.tcl 
-INFO-FLOW: Append model auth_test
+Execute       sc_get_portdomain wrapper 
+INFO-FLOW: Model list for RTL component generation: updateKey process wrapper
+INFO-FLOW: Handling components in module [updateKey] ... 
+Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/updateKey.compgen.tcl 
+INFO-FLOW: Found component wrapper_updateKey_Rcon.
+INFO-FLOW: Append model wrapper_updateKey_Rcon
+INFO-FLOW: Found component wrapper_flow_control_loop_pipe_sequential_init.
+INFO-FLOW: Append model wrapper_flow_control_loop_pipe_sequential_init
+INFO-FLOW: Handling components in module [process_r] ... 
+Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/process_r.compgen.tcl 
+INFO-FLOW: Found component wrapper_mux_164_128_1_1.
+INFO-FLOW: Append model wrapper_mux_164_128_1_1
+INFO-FLOW: Found component wrapper_process_r_cipher_0_0.
+INFO-FLOW: Append model wrapper_process_r_cipher_0_0
+INFO-FLOW: Found component wrapper_flow_control_loop_pipe_sequential_init.
+INFO-FLOW: Append model wrapper_flow_control_loop_pipe_sequential_init
+INFO-FLOW: Handling components in module [wrapper] ... 
+Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.compgen.tcl 
+INFO-FLOW: Found component wrapper_cipher_0_1.
+INFO-FLOW: Append model wrapper_cipher_0_1
+INFO-FLOW: Found component wrapper_regslice_both.
+INFO-FLOW: Append model wrapper_regslice_both
+INFO-FLOW: Append model updateKey
+INFO-FLOW: Append model process_r
+INFO-FLOW: Append model wrapper
 INFO-FLOW: Generating RTL model list ...
-INFO-FLOW: All models in this session: auth_test
+INFO-FLOW: All models in this session: wrapper_updateKey_Rcon wrapper_flow_control_loop_pipe_sequential_init wrapper_mux_164_128_1_1 wrapper_process_r_cipher_0_0 wrapper_flow_control_loop_pipe_sequential_init wrapper_cipher_0_1 wrapper_regslice_both updateKey process_r wrapper
 INFO-FLOW: Generating /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/autopilot.rtl.models.txt file...
-INFO-FLOW: To file: write model auth_test
+INFO-FLOW: To file: write model wrapper_updateKey_Rcon
+INFO-FLOW: To file: write model wrapper_flow_control_loop_pipe_sequential_init
+INFO-FLOW: To file: write model wrapper_mux_164_128_1_1
+INFO-FLOW: To file: write model wrapper_process_r_cipher_0_0
+INFO-FLOW: To file: write model wrapper_flow_control_loop_pipe_sequential_init
+INFO-FLOW: To file: write model wrapper_cipher_0_1
+INFO-FLOW: To file: write model wrapper_regslice_both
+INFO-FLOW: To file: write model updateKey
+INFO-FLOW: To file: write model process_r
+INFO-FLOW: To file: write model wrapper
 INFO-FLOW: Generating /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/autopilot.rtl.models.tcl file...
 INFO-FLOW: Finished generating RTL model list.
 
@@ -351,20 +562,62 @@ Execute         source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/i
 Execute         source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/ip/util.gen 
 Execute         source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/DSP48/dsp48.gen 
 INFO-FLOW: DBG:PUTS:   using AESL_AUTOCG::g_clock_period=2.500 (was NA)
-INFO-FLOW: DBG:PROC: ::AESL_AUTOMG::generate_ip_cores gen_sim_model='1' gen_fp_models='0' gen_for_export='0' dstSCDir='' dstVhdlDir='/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/vhdl' dstVlogDir='/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/vlog' tclDir='/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db' modelList='auth_test
+INFO-FLOW: DBG:PROC: ::AESL_AUTOMG::generate_ip_cores gen_sim_model='1' gen_fp_models='0' gen_for_export='0' dstSCDir='' dstVhdlDir='/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/vhdl' dstVlogDir='/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/vlog' tclDir='/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db' modelList='wrapper_updateKey_Rcon
+wrapper_flow_control_loop_pipe_sequential_init
+wrapper_mux_164_128_1_1
+wrapper_process_r_cipher_0_0
+wrapper_flow_control_loop_pipe_sequential_init
+wrapper_cipher_0_1
+wrapper_regslice_both
+updateKey
+process_r
+wrapper
 ' expOnly='0'
 Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/global.setting.tcl 
 Execute       ap_part_info -name xcvu23p-vsva1365-2LV-e -data names -quiet 
 Execute       ap_part_info -name xcvu23p-vsva1365-2LV-e -data info -quiet 
 Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/global.setting.tcl 
 Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/global.setting.tcl 
-Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.compgen.tcl 
-INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.1 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 277.059 MB.
+Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/updateKey.compgen.tcl 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data names -quiet 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data info -quiet 
+INFO: [RTMG 210-279] Implementing memory 'wrapper_updateKey_Rcon' using auto ROMs.
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data names -quiet 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data info -quiet 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data names -quiet 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data info -quiet 
+Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/process_r.compgen.tcl 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data names -quiet 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data info -quiet 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data names -quiet 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data info -quiet 
+INFO: [RTMG 210-279] Implementing memory 'wrapper_process_r_cipher_0_0' using distributed ROMs.
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data names -quiet 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data info -quiet 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data names -quiet 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data info -quiet 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data names -quiet 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data info -quiet 
+Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.compgen.tcl 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data names -quiet 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data info -quiet 
+INFO: [RTMG 210-279] Implementing memory 'wrapper_cipher_0_1' using distributed ROMs.
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data names -quiet 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data info -quiet 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data names -quiet 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data info -quiet 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data names -quiet 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data info -quiet 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data names -quiet 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data info -quiet 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data names -quiet 
+Execute         ap_part_info -name xcvu23p-vsva1365-2LV-e -data info -quiet 
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.5 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.52 seconds; current allocated memory: 344.594 MB.
 INFO-FLOW: DBG:PROC: ::AP::create_csynth_xml outfile=''
 INFO-FLOW: Running: create_csynth_xml read xml data
 INFO-FLOW: Done: create_csynth_xml read xml data time: 0 seconds per iteration
 INFO-FLOW: Running: create_csynth_xml bind info
-INFO-FLOW: No bind nodes found for module_name auth_test
+INFO-FLOW: No bind nodes found for module_name process_r
 INFO-FLOW: Done: create_csynth_xml bind info time: 0 seconds per iteration
 INFO-FLOW: Running: create_csynth_xml config info
 Execute       get_config_op mul -impl 
@@ -539,7 +792,16 @@ INFO-FLOW: Done: create_csynth_xml config info time: 0 seconds per iteration
 INFO-FLOW: Running: create_csynth_xml write xml
 INFO-FLOW: Done: create_csynth_xml write xml time: 0 seconds per iteration
 INFO-FLOW: DBG:PUTS:       create_csynth_xml wrote csynth_xml=/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/syn/report/csynth.xml
-INFO-FLOW: DBG:PROC: ::AP::DESIGN_DATA::generate_json generate_bd_files='0' generate_xo_files='0' modelList='auth_test
+INFO-FLOW: DBG:PROC: ::AP::DESIGN_DATA::generate_json generate_bd_files='0' generate_xo_files='0' modelList='wrapper_updateKey_Rcon
+wrapper_flow_control_loop_pipe_sequential_init
+wrapper_mux_164_128_1_1
+wrapper_process_r_cipher_0_0
+wrapper_flow_control_loop_pipe_sequential_init
+wrapper_cipher_0_1
+wrapper_regslice_both
+updateKey
+process_r
+wrapper
 ' rtl_lang='both' bootstrap_tcl='false' outdir='' outfilename=''
 Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/global.setting.tcl 
 Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/global.setting.tcl 
@@ -547,13 +809,15 @@ Execute       get_solution -flow_target
 Execute       get_config_export -xo 
 Execute       get_config_export -format 
 Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/top-io-be.tcl 
-Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.tbgen.tcl 
-Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.rtl_wrap.cfg.tcl 
-Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.compgen.dataonly.tcl 
+Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.tbgen.tcl 
+Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.rtl_wrap.cfg.tcl 
+Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.compgen.dataonly.tcl 
 Execute       get_config_export -format 
 Execute       ap_part_info -name xcvu23p-vsva1365-2LV-e -data names -quiet 
 Execute       ap_part_info -name xcvu23p-vsva1365-2LV-e -data info -quiet 
-Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.tbgen.tcl 
+Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/updateKey.tbgen.tcl 
+Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/process_r.tbgen.tcl 
+Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.tbgen.tcl 
 Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/global.setting.tcl 
 Execute       ap_part_info -name xcvu23p-vsva1365-2LV-e -data names -quiet 
 Execute       ap_part_info -name xcvu23p-vsva1365-2LV-e -data info -quiet 
@@ -562,7 +826,8 @@ Execute       get_config_rtl -kernel_profile
 Execute       get_config_rtl -kernel_profile 
 Execute       get_config_rtl -stall_sig_gen 
 Execute       get_config_rtl -profile 
-Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.constraint.tcl 
+Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/wrapper.constraint.tcl 
+Execute       sc_get_clocks wrapper 
 Execute       source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/global.setting.tcl 
 Execute       get_config_export -ip_xdc_file 
 Execute       get_config_export -ip_xdc_ooc_file 
@@ -571,73 +836,13 @@ INFO-FLOW: DBG:PROC: ::AP::add_csynth_report_sections
 INFO-FLOW: DBG:PUTS:       update_csynth_reports json2reportxml
 INFO-FLOW: DBG:PUTS:       update_csynth_reports wrote xml
 INFO-FLOW: DBG:PUTS:       update_csynth_reports appended to csynth rpt file
-INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.07 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 278.768 MB.
-INFO: [VHDL 208-304] Generating VHDL RTL for auth_test.
-INFO: [VLOG 209-307] Generating Verilog RTL for auth_test.
-Execute       syn_report -model auth_test -printsummary 
-INFO: [HLS 200-789] **** Estimated Fmax: 0.00 MHz
-Command     autosyn done; 0.23 sec.
-Command   csynth_design done; 678.81 sec.
-INFO: [HLS 200-111] Finished Command csynth_design CPU user time: 5.76 seconds. CPU system time: 0.64 seconds. Elapsed time: 678.81 seconds; current allocated memory: 278.752 MB.
-Execute   cosim_design 
-INFO: [HLS 200-1510] Running: cosim_design 
-Execute     source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/global.setting.tcl 
-Execute     source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/global.setting.tcl 
-Execute     source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/global.setting.tcl 
-INFO-FLOW: DBG:PUTS: read_platform_lib /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/global.setting.tcl
-Execute     source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/generic/autopilot/common.gen 
-Execute       source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/generic/autopilot/APCoreGen.gen 
-Execute     source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/generic/autopilot/op.gen 
-Execute     source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/generic/autopilot/op_simcore.gen 
-Execute     source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/generic/autopilot/interface.gen 
-Execute     source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/global.setting.tcl 
-Execute     source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/common/xilinx.gen 
-Execute       source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/interface/plb46.gen 
-Execute       source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/interface/axi4.gen 
-Execute       source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/interface/nativeAXI4.gen 
-Execute         source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/interface/saxilite.gen 
-Execute         source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/interface/maxi.gen 
-Execute       source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
-Execute       source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
-Execute       source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/ip/dds_compiler.gen 
-Execute       source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/ip/xfft.gen 
-Execute       source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/ip/xfir.gen 
-Execute       source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/ip/util.gen 
-Execute       source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/DSP48/dsp48.gen 
-Execute     ap_part_info -name xcvu23p-vsva1365-2LV-e -data names -quiet 
-Execute     ap_part_info -name xcvu23p-vsva1365-2LV-e -data info -quiet 
-Execute     source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/global.setting.tcl 
-Execute     source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.rtl_wrap.cfg.tcl 
-Execute     source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.tbgen.tcl 
-Execute     source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.tbgen.tcl 
-Execute     source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.tbgen.tcl 
-INFO: [COSIM 212-47] Using XSIM for RTL simulation.
-INFO: [COSIM 212-14] Instrumenting C test bench ...
-Execute     ap_part_info -name xcvu23p-vsva1365-2LV-e -data info 
-INFO-FLOW: TB processing: /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/test.cpp /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/./sim/autowrap/testbench/test.cpp_pre.cpp
-Execute     clang_tidy xilinx-tb-process /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/./sim/autowrap/testbench/test.cpp_pre.cpp.tb.cpp std=c++11 
-INFO-FLOW: exec /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/clang-tidy -header-filter=.* --checks=-*,xilinx-tb-process -fix-errors /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/./sim/autowrap/testbench/test.cpp_pre.cpp.tb.cpp -- -std=c++11 -fhls -ferror-limit=0
-Command     clang_tidy done; 1.56 sec.
-Execute     ap_part_info -name xcvu23p-vsva1365-2LV-e -data info 
-INFO-FLOW: TB processing: /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/main.cpp /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/./sim/autowrap/testbench/main.cpp_pre.cpp
-Execute     clang_tidy xilinx-tb-process /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/./sim/autowrap/testbench/main.cpp_pre.cpp.tb.cpp std=c++11 
-INFO-FLOW: exec /tools/Xilinx/Vitis_HLS/2021.1/lnx64/tools/clang-3.9-csynth/bin/clang-tidy -header-filter=.* --checks=-*,xilinx-tb-process -fix-errors /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/./sim/autowrap/testbench/main.cpp_pre.cpp.tb.cpp -- -std=c++11 -fhls -ferror-limit=0
-Command     clang_tidy done; 1.65 sec.
-Execute     source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/./sim/autowrap/testbench/tb.status.tcl 
-Execute     source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/global.setting.tcl 
-Execute     source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.rtl_wrap.cfg.tcl 
-Execute     source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.rtl_wrap.cfg.tcl 
-Execute     source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.rtl_wrap.cfg.tcl 
-Execute     source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.tbgen.tcl 
-Execute     source /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/.autopilot/db/auth_test.tbgen.tcl 
-Execute     ap_part_info -name xcvu23p-vsva1365-2LV-e -data info 
-ERROR: [COSIM 212-317] C++ compile error.
-ERROR: [COSIM 212-321] EXE file generate failed.
-ERROR: [COSIM 212-321] EXE file generate failed.
-ERROR: [COSIM 212-331] Aborting co-simulation: C simulation failed, compilation errors.
-ERROR: [COSIM 212-5] *** C/RTL co-simulation file generation failed. ***
-ERROR: [COSIM 212-4] *** C/RTL co-simulation finished: FAIL ***
-Command   cosim_design done; error code: 2; 6.66 sec.
-INFO: [HLS 200-111] Finished Command cosim_design CPU user time: 5.94 seconds. CPU system time: 0.68 seconds. Elapsed time: 6.66 seconds; current allocated memory: 280.741 MB.
-Command ap_source done; error code: 1; 1376.33 sec.
-Execute cleanup_all 
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.17 seconds. CPU system time: 0 seconds. Elapsed time: 0.17 seconds; current allocated memory: 347.471 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for wrapper.
+INFO: [VLOG 209-307] Generating Verilog RTL for wrapper.
+Execute       syn_report -model wrapper -printsummary 
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were NOT satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 534.47 MHz
+Command     autosyn done; 3.02 sec.
+Command   csynth_design done; 73.06 sec.
+INFO: [HLS 200-111] Finished Command csynth_design CPU user time: 9.44 seconds. CPU system time: 0.7 seconds. Elapsed time: 73.06 seconds; current allocated memory: 347.457 MB.
+Execute   cleanup_all 
