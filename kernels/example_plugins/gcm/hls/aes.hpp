@@ -85,23 +85,34 @@ class aesEnc<128> : public aesTable {
         for (ap_uint<5> iter = 1; iter < 11; iter++) {
 #pragma HLS pipeline II = 1
 
-            ap_uint<32> round_tmp = lastRound.range(127, 96);
+            ap_uint<32> round_tmp = lastRound.range(31, 0);
 
-            std::cout << "round_tmp" << round_tmp << std::endl; 
+            //std::cout << "round_tmp" << round_tmp << std::endl; 
             round_tmp = (round_tmp << 8) | (round_tmp >> 24);
-            std::cout << "after rot word" << round_tmp << std::endl; 
+            //std::cout << "after rot word" << round_tmp << std::endl; 
 
             round_tmp.range(7, 0) = ssbox[round_tmp.range(7, 0)];
             round_tmp.range(15, 8) = ssbox[round_tmp.range(15, 8)];
             round_tmp.range(23, 16) = ssbox[round_tmp.range(23, 16)];
-            round_tmp.range(31, 24) = ssbox[round_tmp.range(31, 24)] ^ Rcon[iter - 1];
+            round_tmp.range(31, 24) = ssbox[round_tmp.range(31, 24)];
 
-            std::cout << "after subword" << round_tmp << std::endl; 
+           // round_tmp.range(31, 24) = ssbox[round_tmp.range(31, 24)] ^ Rcon[iter - 1];
 
-            key_list[iter].range(31, 0) = lastRound.range(31, 0) ^ round_tmp;
-            key_list[iter].range(63, 32) = lastRound.range(63, 32) ^ key_list[iter].range(31, 0);
-            key_list[iter].range(95, 64) = lastRound.range(95, 64) ^ key_list[iter].range(63, 32);
-            key_list[iter].range(127, 96) = lastRound.range(127, 96) ^ key_list[iter].range(95, 64);
+            //std::cout << "after subword" << round_tmp << std::endl; 
+
+            round_tmp.range(31, 24) = round_tmp.range(31, 24) ^ Rcon[iter - 1];
+
+            //std::cout << "after xor with rcon" << round_tmp << std::endl; 
+
+            // key_list[iter].range(31, 0) = lastRound.range(31, 0) ^ round_tmp;
+            // key_list[iter].range(63, 32) = lastRound.range(63, 32) ^ key_list[iter].range(31, 0);
+            // key_list[iter].range(95, 64) = lastRound.range(95, 64) ^ key_list[iter].range(63, 32);
+            // key_list[iter].range(127, 96) = lastRound.range(127, 96) ^ key_list[iter].range(95, 64);
+
+            key_list[iter].range(127, 96) = lastRound.range(127, 96) ^ round_tmp;
+            key_list[iter].range(95, 64) = lastRound.range(95, 64) ^ key_list[iter].range(127, 96);
+            key_list[iter].range(63, 32) = lastRound.range(63, 32) ^ key_list[iter].range(95, 64);
+            key_list[iter].range(31, 0) = lastRound.range(31, 0) ^ key_list[iter].range(63, 32);
 
             lastRound.range(127, 0) = key_list[iter];
 

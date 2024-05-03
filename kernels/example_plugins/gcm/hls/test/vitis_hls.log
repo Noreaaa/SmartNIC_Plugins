@@ -1,16 +1,17 @@
 
-****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2021.1 (64-bit)
-  **** SW Build 3247384 on Thu Jun 10 19:36:07 MDT 2021
-  **** IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
-    ** Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
+****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2022.1 (64-bit)
+  **** SW Build 3526262 on Mon Apr 18 15:47:01 MDT 2022
+  **** IP Build 3524634 on Mon Apr 18 20:55:01 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 
-source /tools/Xilinx/Vitis_HLS/2021.1/scripts/vitis_hls/hls.tcl -notrace
-INFO: Applying HLS Y2K22 patch v1.2 for IP revision
-INFO: [HLS 200-10] Running '/tools/Xilinx/Vitis_HLS/2021.1/bin/unwrapped/lnx64.o/vitis_hls'
-INFO: [HLS 200-10] For user 'mlanz2' on host 'escad-smartnic-000' (Linux_x86_64 version 5.15.0-102-generic) on Fri May 03 10:56:21 CDT 2024
+source /tools/Xilinx/Vitis_HLS/2022.1/scripts/vitis_hls/hls.tcl -notrace
+INFO: [HLS 200-10] Running '/tools/Xilinx/Vitis_HLS/2022.1/bin/unwrapped/lnx64.o/vitis_hls'
+INFO: [HLS 200-10] For user 'mlanz2' on host 'escad-smartnic-000' (Linux_x86_64 version 5.15.0-102-generic) on Fri May 03 14:16:23 CDT 2024
 INFO: [HLS 200-10] On os Ubuntu 20.04.6 LTS
 INFO: [HLS 200-10] In directory '/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test'
 Sourcing Tcl script 'run_hls.tcl'
+INFO: [HLS 200-1510] Running: source run_hls.tcl
+INFO: [HLS 200-1510] Running: source settings.tcl
 INFO: [HLS 200-1510] Running: open_project -reset pkt_fwd.prj 
 INFO: [HLS 200-10] Opening and resetting project '/home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj'.
 WARNING: [HLS 200-40] No /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/sol1.aps file found.
@@ -26,7 +27,8 @@ INFO: [HLS 200-10] Creating and opening solution '/home/mlanz2/aes_hls/kernels/e
 INFO: [HLS 200-10] Cleaning up the solution database.
 WARNING: [HLS 200-40] No /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1/sol1.aps file found.
 INFO: [HLS 200-1505] Using default flow_target 'vivado'
-Resolution: For help on HLS 200-1505 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-1505.html
+Resolution: For help on HLS 200-1505 see www.xilinx.com/cgi-bin/docs/rdoc?v=2022.1;t=hls+guidance;d=200-1505.html
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vivado' configuration: config_interface -m_axi_latency=0
 INFO: [HLS 200-1510] Running: set_part xcvu23p-vsva1365-2LV-e 
 INFO: [HLS 200-1611] Setting target device to 'xcvu23p-vsva1365-2LV-e'
 INFO: [HLS 200-1510] Running: create_clock -period 2.5 
@@ -39,49 +41,20 @@ INFO: [SIM 211-4] CSIM will launch GCC as the compiler.
    Generating csim.exe
 Vi_1: 0xCAFEBABEFACEDBADDECAF888
 j_0: 0xCAFEBABEFACEDBADDECAF88800000001
-cipherkey: 0x09CF4F3CABF7158828AED2A62B7E1516
-round_tmp0x09cf4f3c
-after rot word0xcf4f3c09
-after subword0x8b84eb01
-key_list: 0x2A6C760523A3393988542CB1A0FAFE17
-round_tmp0x2a6c7605
-after rot word0x6c76052a
-after subword0x52386be5
-key_list: 0x7359F67F5935807A7A96B943F2C295F2
-round_tmp0x7359f67f
-after rot word0x59f67f73
-after subword0xcf42d28f
-key_list: 0x6D7A883B1E237E444716FE3E3D80477D
-round_tmp0x6d7a883b
-after rot word0x7a883b6d
-after subword0xd2c4e23c
-key_list: 0xDB0BAD00B671253BA8525B7FEF44A541
-round_tmp0xdb0bad00
-after rot word0x0bad00db
-after subword0x3b9563b9
-key_list: 0x11F915BCCAF2B8BC7C839D87D4D1C6F8
-round_tmp0x11f915bc
-after rot word0xf915bc11
-after subword0xb9596582
-key_list: 0xCA0093FDDBF98641110B3EFD6D88A37A
-round_tmp0xca0093fd
-after rot word0x093fdca
-after subword0x23dc5474
-key_list: 0x4EA6DC4F84A64FB25F5FC9F34E54F70E
-round_tmp0x4ea6dc4f
-after rot word0xa6dc4f4e
-after subword0xa486842f
-key_list: 0x7F8D292F312BF560B58DBAD2EAD27321
-round_tmp0x7f8d292f
-after rot word0x8d292f7f
-after subword0x46a515d2
-key_list: 0x575C006E28D1294119FADC21AC7766F3
-round_tmp0x575c006e
-after rot word0x5c006e57
-after subword0x7c639f5b
-key_list: 0xB6630CA6E13F0CC8C9EE2589D014F9A8
-hash subkey in test.cpp: beb0cdddfc26e0ff3a857cca485ccc9b
+cipherkey: 0x2B7E151628AED2A6ABF7158809CF4F3C
+key_list: 0xA0FAFE1788542CB123A339392A6C7605
+key_list: 0xF2C295F27A96B9435935807A7359F67F
+key_list: 0x3D80477D4716FE3E1E237E446D7A883B
+key_list: 0xEF44A541A8525B7FB671253BDB0BAD00
+key_list: 0xD4D1C6F87C839D87CAF2B8BC11F915BC
+key_list: 0x6D88A37A110B3EFDDBF98641CA0093FD
+key_list: 0x4E54F70E5F5FC9F384A64FB24EA6DC4F
+key_list: 0xEAD27321B58DBAD2312BF5607F8D292F
+key_list: 0xAC7766F319FADC2128D12941575C006E
+key_list: 0xD014F9A8C9EE2589E13F0CC8B6630CA6
+hash subkey in test.cpp: 6b74ac5ac97da4c90eaa36061b2f2ebf
 INFO: [SIM 211-1] CSim done with 0 errors.
 INFO: [SIM 211-3] *************** CSIM finish ***************
-INFO: [HLS 200-111] Finished Command csim_design CPU user time: 3.57 seconds. CPU system time: 0.48 seconds. Elapsed time: 3.26 seconds; current allocated memory: 250.371 MB.
-INFO: [Common 17-206] Exiting vitis_hls at Fri May  3 10:56:25 2024...
+INFO: [HLS 200-111] Finished Command csim_design CPU user time: 3.66 seconds. CPU system time: 0.49 seconds. Elapsed time: 3.38 seconds; current allocated memory: -1033.656 MB.
+INFO: [HLS 200-112] Total CPU user time: 5.66 seconds. Total CPU system time: 1.02 seconds. Total elapsed time: 375.39 seconds; peak allocated memory: 459.441 MB.
+INFO: [Common 17-206] Exiting vitis_hls at Fri May  3 14:22:38 2024...

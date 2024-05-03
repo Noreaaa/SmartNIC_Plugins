@@ -47,9 +47,9 @@ int main(){
     std::string correctCTValue = "2ccda4a5415cb91e135c2a0f78c9b2fd";
     std::string correctTagValue = "b36d1df9b9d5e596f83e8b7f52971cb3";
     //std::string keyVal = "FEFFE9928665731C6D6A8F9467308308";
-    //std::string keyVal = "2b7e151628aed2a6abf7158809cf4f3c";
+    std::string keyVal = "2b7e151628aed2a6abf7158809cf4f3c";
     //std::string keyVal = "c3f4fc90 88517fba 6a2dea82 6151e7b2";
-    std::string keyVal = "09cf4f3cabf7158828aed2a62b7e1516";
+    //std::string keyVal = "09cf4f3cabf7158828aed2a62b7e1516";
 
 
     // Convert the hexadecimal string to an ap_uint<96> value
