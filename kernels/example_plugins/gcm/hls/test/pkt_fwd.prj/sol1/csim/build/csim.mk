@@ -1,7 +1,6 @@
 # ==============================================================
-# Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2022.1 (64-bit)
-# Tool Version Limit: 2022.04
-# Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+# Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2021.1 (64-bit)
+# Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 # ==============================================================
 CSIM_DESIGN = 1
 
@@ -23,7 +22,7 @@ HLS_SOURCES = ../../../../test.cpp ../../../../../wrapper.cpp
 
 override TARGET := csim.exe
 
-AUTOPILOT_ROOT := /tools/Xilinx/Vitis_HLS/2022.1
+AUTOPILOT_ROOT := /tools/Xilinx/Vitis_HLS/2021.1
 AUTOPILOT_MACH := lnx64
 ifdef AP_GCC_M32
   AUTOPILOT_MACH := Linux_x86
@@ -31,7 +30,7 @@ ifdef AP_GCC_M32
 endif
 IFLAG += -fPIC
 ifndef AP_GCC_PATH
-  AP_GCC_PATH := /tools/Xilinx/Vitis_HLS/2022.1/tps/lnx64/gcc-8.3.0/bin
+  AP_GCC_PATH := /tools/Xilinx/Vitis_HLS/2021.1/tps/lnx64/gcc-6.2.0/bin
 endif
 AUTOPILOT_TOOL := ${AUTOPILOT_ROOT}/${AUTOPILOT_MACH}/tools
 AP_CLANG_PATH := ${AUTOPILOT_TOOL}/clang-3.9/bin

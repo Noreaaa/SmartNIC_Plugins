@@ -152,7 +152,7 @@ class aesEnc<128> : public aesTable {
 
         // state init and add roundkey[0]
         state = plaintext ^ key_list[0];
-        //std::cout << "the state is " <<state<< std::endl;
+        std::cout << "the state is " <<state<< std::endl;
 
         // Start 10 rounds of process
         for (round_counter = 1; round_counter <= 10; round_counter++) {
@@ -162,29 +162,48 @@ class aesEnc<128> : public aesTable {
                 state(i * 8 + 7, i * 8) = ssbox[state(i * 8 + 7, i * 8)];
             }
               
+            tmp_1 = state(103,96);
+            state(103,96) = state(7,0);
+            state(7,0) = state(39,32);
+            state(39,32) = state(71,64);
+            state(71,64) = tmp_1;
            
             // ShiftRow
-            tmp_1 = state(15, 8);
-            state(15, 8) = state(47, 40);
-            state(47, 40) = state(79, 72);
-            state(79, 72) = state(111, 104);
-            state(111, 104) = tmp_1;
+            // tmp_1 = state(15, 8);
+            // state(15, 8) = state(47, 40);
+            // state(47, 40) = state(79, 72);
+            // state(79, 72) = state(111, 104);
+            // state(111, 104) = tmp_1;
 
-            tmp_2_1 = state(23, 16);
-            state(23, 16) = state(87, 80);
-            state(87, 80) = tmp_2_1;
+            tmp_2_1 = state(111,104);
+            state(111,104) = state(47,40);
+            state(47,40) = tmp_2_1;
+            
+            // tmp_2_1 = state(23, 16);
+            // state(23, 16) = state(87, 80);
+            // state(87, 80) = tmp_2_1;
 
-            tmp_2_2 = state(55, 48);
-            state(55, 48) = state(119, 112);
-            state(119, 112) = tmp_2_2;
+            tmp_2_2 = state(79,72);
+            state(79,72) = state(15,8);
+            state(15,8) = tmp_2_2;
 
-            tmp_3 = state(127, 120);
-            state(127, 120) = state(95, 88);
-            state(95, 88) = state(63, 56);
-            state(63, 56) = state(31, 24);
-            state(31, 24) = tmp_3;
+            // tmp_2_2 = state(55, 48);
+            // state(55, 48) = state(119, 112);
+            // state(119, 112) = tmp_2_2;
+
+            tmp_3 = state(119,112);
+            state(119,112) = state(87,80);
+            state(87,80) = state(55,48);
+            state(55,48) = state(23,16);
+            state(23,16) = tmp_3; 
+
+            // tmp_3 = state(127, 120);
+            // state(127, 120) = state(95, 88);
+            // state(95, 88) = state(63, 56);
+            // state(63, 56) = state(31, 24);
+            // state(31, 24) = tmp_3;
    
-
+            std::cout << "after shift row " << state << std::endl;
             // MixColumn
        
             for (int i = 0; i < 16; i++) {
@@ -198,24 +217,24 @@ class aesEnc<128> : public aesTable {
 #pragma HLS unroll
 
                     state(i * 32 + 7, i * 32) =GFMul2(state_1(i * 32 + 7, i * 32)) ^ 
-                                               GFMul2(state_1(i * 32 + 15, i * 32 + 8))^ 
-                                               state_1(i * 32 + 15, i * 32 + 8)^
+                                               GFMul2(state_1(i * 32 + 31, i * 32 + 24))^ 
+                                               state_1(i * 32 + 31, i * 32 + 24)^
                                                state_1(i * 32 + 23, i * 32 + 16) ^ 
-                                               state_1(i * 32 + 31, i * 32 + 24);
-                    state(i * 32 + 15, i * 32 + 8) = state_1(i * 32 + 7, i * 32) ^ 
+                                               state_1(i * 32 + 15, i * 32 + 8);
+                    state(i * 32 + 15, i * 32 + 8) = state_1(i * 32 + 23, i * 32 + 16) ^ 
                                                      GFMul2(state_1(i * 32 + 15, i * 32 + 8)) ^
-                                                     GFMul2(state_1(i * 32 + 23, i * 32 + 16)) ^
-                                                     state_1(i * 32 + 23, i * 32 + 16)^
+                                                     GFMul2(state_1(i * 32 + 7, i * 32)) ^
+                                                     state_1(i * 32 + 7, i * 32)^
                                                      state_1(i * 32 + 31, i * 32 + 24);
                     state(i * 32 + 23, i * 32 + 16) = state_1(i * 32 + 7, i * 32) ^ 
-                                                      state_1(i * 32 + 15, i * 32 + 8) ^
+                                                      state_1(i * 32 + 31, i * 32 + 24) ^
                                                       GFMul2(state_1(i * 32 + 23, i * 32 + 16)) ^
-                                                      GFMul2(state_1(i * 32 + 31, i * 32 + 24)) ^
-                                                      state_1(i * 32 + 31, i * 32 + 24);
-                    state(i * 32 + 31, i * 32 + 24) = GFMul2(state_1(i * 32 + 7, i * 32))^
-                                                      state_1(i * 32 + 7, i * 32) ^ 
+                                                      GFMul2(state_1(i * 32 + 15, i * 32 + 8)) ^
+                                                      state_1(i * 32 + 15, i * 32 + 8);
+                    state(i * 32 + 31, i * 32 + 24) = GFMul2(state_1(i * 32 + 23, i * 32 + 16))^
+                                                      state_1(i * 32 + 23, i * 32 + 16) ^ 
                                                       state_1(i * 32 + 15, i * 32 + 8) ^
-                                                      state_1(i * 32 + 23, i * 32 + 16) ^
+                                                      state_1(i * 32 + 7, i * 32) ^
                                                       GFMul2(state_1(i * 32 + 31, i * 32 + 24));
                 }   
             }
@@ -223,7 +242,10 @@ class aesEnc<128> : public aesTable {
              else {
                 state = state_1;
             }
+
+            std::cout << "after mix columns " << state << std::endl;
             state ^= key_list[round_counter];
+            std::cout << "state end of round" << state <<std::endl;
         }
         ciphertext = state;
     }

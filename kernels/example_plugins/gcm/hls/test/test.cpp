@@ -30,6 +30,7 @@ ap_uint<128> zero_block;
 ap_uint<128> aes_out; 
 ap_uint<128> cipher_text;
 ap_uint<128> key; 
+ap_uint<128> pt_128; 
 
 int main(){
 
@@ -43,11 +44,12 @@ int main(){
 
     // Initialize a string with the hexadecimal value
     std::string hexIvValue = "CAFEBABEFACEDBADDECAF888";
-    std::string ptValue = "D9313225F88406E5A55909C5AFF5269A86A7A9531534F7DA2E4C303D8A318A721C3C0C95956809532FCF0E2449A6B525B16AEDF5AA0DE657BA637B391AAFD255";
+    //std::string ptValue = "D9313225F88406E5A55909C5AFF5269A86A7A9531534F7DA2E4C303D8A318A721C3C0C95956809532FCF0E2449A6B525B16AEDF5AA0DE657BA637B391AAFD255";
+    std::string pt = "3243f6a8885a308d313198a2e0370734";
     std::string correctCTValue = "2ccda4a5415cb91e135c2a0f78c9b2fd";
     std::string correctTagValue = "b36d1df9b9d5e596f83e8b7f52971cb3";
-    //std::string keyVal = "FEFFE9928665731C6D6A8F9467308308";
-    std::string keyVal = "2b7e151628aed2a6abf7158809cf4f3c";
+    std::string keyVal = "FEFFE9928665731C6D6A8F9467308308";
+    //std::string keyVal = "2b7e151628aed2a6abf7158809cf4f3c";
     //std::string keyVal = "c3f4fc90 88517fba 6a2dea82 6151e7b2";
     //std::string keyVal = "09cf4f3cabf7158828aed2a62b7e1516";
 
@@ -66,6 +68,10 @@ int main(){
     std::stringstream k;
     k << std::hex << keyVal;
     k >> key;
+
+    std::stringstream p;
+    p << std::hex << pt;
+    p >> pt_128;
 
     // Print the 96-bit value
     std::cout << "Vi_1: " << std::hex << Vi_1 << std::endl;
@@ -86,11 +92,19 @@ int main(){
     // generate hash subkey
     xf::security::aesEnc<128> cipher;	
     cipher.updateKey(key); //correct?
-    cipher.process(zero_block, key, hashSubkey);
+   // cipher.process(zero_block, key, hashSubkey);
+   cipher.process(zero_block, key, aes_out);
 
-    std::cout << "hash subkey in test.cpp: ";
+    // std::cout << "hash subkey in test.cpp: ";
+    //     for (int n = 0; n < 128 / 8; ++n) {
+    //         unsigned u = hashSubkey.range(7 + 8 * n, 8 * n).to_uint();
+    //         std::cout << std::hex << std::setw(2) << std::setfill('0') << u << std::dec;
+    //     }
+    //     std::cout << std::endl; 
+     std::cout << "aes1" << aes_out << std::endl; 
+     std::cout << "aes_out: ";
         for (int n = 0; n < 128 / 8; ++n) {
-            unsigned u = hashSubkey.range(7 + 8 * n, 8 * n).to_uint();
+            unsigned u = aes_out.range(7 + 8 * n, 8 * n).to_uint();
             std::cout << std::hex << std::setw(2) << std::setfill('0') << u << std::dec;
         }
         std::cout << std::endl; 
