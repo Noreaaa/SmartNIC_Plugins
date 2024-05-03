@@ -1,4 +1,4 @@
-INFO-FLOW: Workspace /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1 opened at Thu May 02 14:00:27 CDT 2024
+INFO-FLOW: Workspace /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1 opened at Fri May 03 10:56:21 CDT 2024
 Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
 INFO: [HLS 200-1505] Using default flow_target 'vivado'
 Execute     get_config_interface -m_axi_latency 
@@ -11,8 +11,8 @@ Execute     ap_enable_part -beta -part xcvu*
 DBG:HLSDevice: Trying to load device library: /tools/Xilinx/Vitis_HLS/2021.1/lib/lnx64.o/librdi_hlsvwrap.so
 DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /tools/Xilinx/Vivado/2021.1/data/parts/arch.xml
 DBG:HLSDevice: init success
-Command     ap_enable_part done; 0.82 sec.
-Command   enable_beta_device done; 0.82 sec.
+Command     ap_enable_part done; 0.8 sec.
+Command   enable_beta_device done; 0.8 sec.
 Execute   set_part xcvu23p-vsva1365-2LV-e 
 INFO: [HLS 200-1510] Running: set_part xcvu23p-vsva1365-2LV-e 
 Execute     create_platform xcvu23p-vsva1365-2LV-e -board  
@@ -34,7 +34,7 @@ Execute       source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/ip/
 Execute       source /tools/Xilinx/Vitis_HLS/2021.1/common/technology/xilinx/DSP48/dsp48.gen 
 Execute     ap_part_info -name xcvu23p-vsva1365-2LV-e -data info 
 Execute     config_compile -quiet -complex-mul-dsp=0 
-Command   set_part done; 0.13 sec.
+Command   set_part done; 0.14 sec.
 Execute   create_clock -period 2.5 
 INFO: [HLS 200-1510] Running: create_clock -period 2.5 
 Execute     ap_set_clock -name default -period 2.5 -default=false 
@@ -47,6 +47,6 @@ Execute     ap_part_info -name xcvu23p-vsva1365-2LV-e -data info
 Execute     source run_sim.tcl 
 INFO: [SIM 211-1] CSim done with 0 errors.
 INFO: [SIM 211-3] *************** CSIM finish ***************
-Command   csim_design done; 3.03 sec.
-INFO: [HLS 200-111] Finished Command csim_design CPU user time: 3.36 seconds. CPU system time: 0.45 seconds. Elapsed time: 3.03 seconds; current allocated memory: 250.371 MB.
+Command   csim_design done; 3.26 sec.
+INFO: [HLS 200-111] Finished Command csim_design CPU user time: 3.57 seconds. CPU system time: 0.48 seconds. Elapsed time: 3.26 seconds; current allocated memory: 250.371 MB.
 Execute   cleanup_all 

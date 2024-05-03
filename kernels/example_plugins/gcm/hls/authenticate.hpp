@@ -30,14 +30,30 @@ class authenticate {
                     ap_uint<128> j_0, ap_uint<T>& tag){
                          
         ap_uint<128> ghash_out; 
-        ap_uint<128> gctr_out;
+        ap_uint<128> aes_out;
         xf::security::aesEnc<128> cipher;	
+
+        // std::cout << "key in authenticate process: ";
+        // for (int n = 0; n < 128 / 8; ++n) {
+        //     unsigned u = key.range(7 + 8 * n, 8 * n).to_uint();
+        //     std::cout << std::hex << std::setw(2) << std::setfill('0') << u << std::dec;
+        // }
+        // std::cout << std::endl; 
+
+        std::cout << "hash subkey in authenticate process: ";
+        for (int n = 0; n < 128 / 8; ++n) {
+            unsigned u = hashsubkey.range(7 + 8 * n, 8 * n).to_uint();
+            std::cout << std::hex << std::setw(2) << std::setfill('0') << u << std::dec;
+        }
+        std::cout << std::endl; 
         
         ghash(intext, hashsubkey, ghash_out);
 
         cipher.updateKey(key); //correct?
-        cipher.process(j_0, key, gctr_out);
-        tag = gctr_out.range(127, (127-(T-1)));
+        cipher.process(j_0, key, aes_out);
+
+        tag = ghash_out ^ aes_out; 
+        tag = tag.range(127, (127-(T-1)));
     }
 
     private:
