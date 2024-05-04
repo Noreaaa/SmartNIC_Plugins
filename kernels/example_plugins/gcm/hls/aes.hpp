@@ -116,7 +116,7 @@ class aesEnc<128> : public aesTable {
 
             lastRound.range(127, 0) = key_list[iter];
 
-            std::cout << "key_list: " << key_list[iter] << std::endl; 
+            //std::cout << "key_list: " << key_list[iter] << std::endl; 
            
         }
         
@@ -152,7 +152,7 @@ class aesEnc<128> : public aesTable {
 
         // state init and add roundkey[0]
         state = plaintext ^ key_list[0];
-        std::cout << "the state is " <<state<< std::endl;
+        //std::cout << "the state is " <<state<< std::endl;
 
         // Start 10 rounds of process
         for (round_counter = 1; round_counter <= 10; round_counter++) {
@@ -203,7 +203,7 @@ class aesEnc<128> : public aesTable {
             // state(63, 56) = state(31, 24);
             // state(31, 24) = tmp_3;
    
-            std::cout << "after shift row " << state << std::endl;
+            //std::cout << "after shift row " << state << std::endl;
             // MixColumn
        
             for (int i = 0; i < 16; i++) {
@@ -243,9 +243,9 @@ class aesEnc<128> : public aesTable {
                 state = state_1;
             }
 
-            std::cout << "after mix columns " << state << std::endl;
+            //std::cout << "after mix columns " << state << std::endl;
             state ^= key_list[round_counter];
-            std::cout << "state end of round" << state <<std::endl;
+            //std::cout << "state end of round" << state <<std::endl;
         }
         ciphertext = state;
     }

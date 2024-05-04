@@ -1,4 +1,4 @@
-INFO-FLOW: Workspace /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1 opened at Fri May 03 17:20:41 CDT 2024
+INFO-FLOW: Workspace /home/mlanz2/aes_hls/kernels/example_plugins/gcm/hls/test/pkt_fwd.prj/sol1 opened at Sat May 04 15:29:12 CDT 2024
 Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
 INFO: [HLS 200-1505] Using default flow_target 'vivado'
 Execute     get_config_interface -m_axi_latency 
@@ -11,8 +11,8 @@ Execute     ap_enable_part -beta -part xcvu*
 DBG:HLSDevice: Trying to load device library: /tools/Xilinx/Vitis_HLS/2021.1/lib/lnx64.o/librdi_hlsvwrap.so
 DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /tools/Xilinx/Vivado/2021.1/data/parts/arch.xml
 DBG:HLSDevice: init success
-Command     ap_enable_part done; 0.81 sec.
-Command   enable_beta_device done; 0.81 sec.
+Command     ap_enable_part done; 0.82 sec.
+Command   enable_beta_device done; 0.82 sec.
 Execute   set_part xcvu23p-vsva1365-2LV-e 
 INFO: [HLS 200-1510] Running: set_part xcvu23p-vsva1365-2LV-e 
 Execute     create_platform xcvu23p-vsva1365-2LV-e -board  
@@ -47,6 +47,6 @@ Execute     ap_part_info -name xcvu23p-vsva1365-2LV-e -data info
 Execute     source run_sim.tcl 
 INFO: [SIM 211-1] CSim done with 0 errors.
 INFO: [SIM 211-3] *************** CSIM finish ***************
-Command   csim_design done; 33.75 sec.
-INFO: [HLS 200-111] Finished Command csim_design CPU user time: 3.53 seconds. CPU system time: 0.49 seconds. Elapsed time: 33.75 seconds; current allocated memory: 250.372 MB.
+Command   csim_design done; 3.09 sec.
+INFO: [HLS 200-111] Finished Command csim_design CPU user time: 3.45 seconds. CPU system time: 0.43 seconds. Elapsed time: 3.09 seconds; current allocated memory: 250.371 MB.
 Execute   cleanup_all 

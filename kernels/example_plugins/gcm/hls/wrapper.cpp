@@ -19,21 +19,28 @@
 #endif
 
 
-extern "C" void wrapper(ap_uint<640> intext, ap_uint<128> hashsubkey, ap_uint<128> key, 
+extern "C" void wrapper(ap_uint<512> intext, ap_uint<128> hashsubkey, ap_uint<128> key, 
                     ap_uint<128> j_0, ap_uint<128>& tag){
     #pragma HLS interface axis port = outStrm
 
 
-    // padded cipher text length + padded AAD length + 128, tag length, key length
-    authenticate<256, 128, 128> authenticator;
-    // padded CT, padded AAD, 64'len(AAD), 64'len(CT)
+    // tag length, key length
+    authenticate<128, 128> authenticator;
 
-    std::cout << "key in wrapper: ";
-    for (int n = 0; n < 128 / 8; ++n) {
-        unsigned u = key.range(7 + 8 * n, 8 * n).to_uint();
-        std::cout << std::hex << std::setw(2) << std::setfill('0') << u << std::dec;
+   ap_uint<128> intermediate_ghash; 
+   authenticator.ghash_round1(intext.range(511,384), hashsubkey, intermediate_ghash);
+
+    for(int i=0; i<(512-128)/128; i++){
+        authenticator.ghash_partial_128(intext.range(383 - (i*128), 256 - (i*128)), intermediate_ghash, hashsubkey, intermediate_ghash);
     }
-    std::cout << std::endl; 
 
-    authenticator.process(intext, hashsubkey, key, j_0, tag);
+    // for now, hardcode length
+   ap_uint<64> aadlen = 0;
+   ap_uint<64> ctlen = 512;
+   ap_uint<128> lastblock = (aadlen, ctlen);
+   authenticator.ghash_partial_128(lastblock, intermediate_ghash, hashsubkey, intermediate_ghash);
+
+   authenticator.produce_tag(intermediate_ghash, hashsubkey, key, j_0, tag);
+
+
 }

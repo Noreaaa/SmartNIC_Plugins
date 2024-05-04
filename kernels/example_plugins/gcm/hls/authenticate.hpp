@@ -8,7 +8,7 @@
 #include <iostream>
 #endif
 
-template <int L, int T, int W> 
+template <int T, int W> 
 /**
 *  @tparam L Bit length of padded AAD, padded CT, 64-bit len(AAD), len(CT). 
 *               gauranteed to be a multiple of 128
@@ -26,40 +26,57 @@ class authenticate {
      * @param j_0 pre-counter block
      * @param tag authentication tag produced
      */
-    void process(ap_uint<L> intext, ap_uint<W> hashsubkey, ap_uint<W> key, 
+
+    void ghash_round1(ap_uint<128> intext, ap_uint<128> hashsubkey, ap_uint<128>& outtext){
+       // std::cout << "ghash round 1 in:" << intext << std::endl;
+       // std::cout << "ghash round 1 hashsubkey in" << hashsubkey << std::endl;
+        multiply_blocks(intext, hashsubkey, outtext);
+        std::cout << "mult order 1" << outtext;
+        multiply_blocks(hashsubkey, intext, outtext);
+        std::cout << "mult order 2" << outtext; 
+        //std::cout << "ghash round 1 out:" << outtext; 
+    }
+
+    void ghash_partial_128(ap_uint<128> intext, ap_uint<128> prevout, ap_uint<128> hashsubkey, ap_uint<128>& outtext){
+       // std::cout << "ghash round 2 prev" << prevout << std::endl; 
+        multiply_blocks(intext ^ prevout, hashsubkey, outtext);
+    }
+
+    // void ghash(ap_uint<L> intext, ap_uint<128> hashsubkey, ap_uint<128>& outtext) {
+    //         ap_uint<128> y; 
+
+    //     multiply_blocks(intext.range(127,0), hashsubkey, y);
+
+    //     for(int i=0; i<(L/128)-1; i++){
+    //         multiply_blocks((y^intext.range((255 + (128*i)), 128 + (128*i))), hashsubkey, y);
+    //     }
+
+    //     outtext = y; 
+    // }
+
+    void produce_tag(ap_uint<128> ghashout, ap_uint<W> hashsubkey, ap_uint<W> key, 
                     ap_uint<128> j_0, ap_uint<T>& tag){
                          
-        ap_uint<128> ghash_out; 
+
         ap_uint<128> aes_out;
         xf::security::aesEnc<128> cipher;	
 
-        // std::cout << "key in authenticate process: ";
-        // for (int n = 0; n < 128 / 8; ++n) {
-        //     unsigned u = key.range(7 + 8 * n, 8 * n).to_uint();
-        //     std::cout << std::hex << std::setw(2) << std::setfill('0') << u << std::dec;
-        // }
-        // std::cout << std::endl; 
-
-        std::cout << "hash subkey in authenticate process: ";
-        for (int n = 0; n < 128 / 8; ++n) {
-            unsigned u = hashsubkey.range(7 + 8 * n, 8 * n).to_uint();
-            std::cout << std::hex << std::setw(2) << std::setfill('0') << u << std::dec;
-        }
-        std::cout << std::endl; 
-        
-        ghash(intext, hashsubkey, ghash_out);
-
-        cipher.updateKey(key); //correct?
+        cipher.updateKey(key); 
         cipher.process(j_0, key, aes_out);
 
-        tag = ghash_out ^ aes_out; 
-        tag = tag.range(127, (127-(T-1)));
+        std::cout << "final ghash out is "<< ghashout << std::endl; 
+
+        tag = (ghashout ^ aes_out).range(127, (127-(T-1))); 
     }
 
     private:
     void multiply_blocks(ap_uint<128> in_x, ap_uint<128> in_y, ap_uint<128>& out) {
-        ap_uint<128> r = 0b11100001;
-        r<<120; 
+        
+        ap_uint<8> r0 = 0b11100001;
+        ap_uint<120> zero = 0; 
+        ap_uint<128> r = (r0, zero);
+
+        std::cout << "r is "<< r << std::endl; 
 
         ap_uint<128> z = 0;
         ap_uint<128> v = in_y; 
@@ -68,7 +85,7 @@ class authenticate {
 
             //if ith bit of in_x is 0, next z = prev z
             // else next z = prev z XOR prev v
-            if(in_x.range(i,i)!=0) z ^=v; 
+            if(in_x.range(127-i,127-i)!=0) z ^=v; 
 
             // if LSB of prev v is 0, next v is prev v>>1
             // else next v is (prev v >>1) XOR r
@@ -78,18 +95,7 @@ class authenticate {
 
         out = z;  
     }
-
-    void ghash(ap_uint<L> intext, ap_uint<128> hashsubkey, ap_uint<128>& outtext) {
-            ap_uint<128> y; 
-
-        multiply_blocks(intext.range(127,0), hashsubkey, y);
-
-        for(int i=0; i<(L/128)-1; i++){
-            multiply_blocks((y^intext.range((255 + (128*i)), 128 + (128*i))), hashsubkey, y);
-        }
-
-        outtext = y; 
-    }
+    
 };
 
 

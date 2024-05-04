@@ -14,7 +14,7 @@
 #include "general_def.hpp"
 
 
-extern "C" void wrapper(ap_uint<640> intext, ap_uint<128> hashsubkey, ap_uint<128> key, 
+extern "C" void wrapper(ap_uint<512> intext, ap_uint<128> hashsubkey, ap_uint<128> key, 
                     ap_uint<128> j_0, ap_uint<128>& tag);
 
 ap_uint<128> packet_payload;
@@ -25,12 +25,13 @@ ap_uint<128> hashSubkey;
 ap_uint<96> Vi_1;
 ap_uint<128> j_0;
 ap_uint<32> one; 
-ap_uint<256> in_text; 
+ap_uint<512> in_text; 
 ap_uint<128> zero_block; 
 ap_uint<128> aes_out; 
-ap_uint<128> cipher_text;
+ap_uint<512> cipher_text;
 ap_uint<128> key; 
 ap_uint<128> pt_128; 
+ap_uint<512> pt_512;
 
 int main(){
 
@@ -44,9 +45,9 @@ int main(){
 
     // Initialize a string with the hexadecimal value
     std::string hexIvValue = "CAFEBABEFACEDBADDECAF888";
-    //std::string ptValue = "D9313225F88406E5A55909C5AFF5269A86A7A9531534F7DA2E4C303D8A318A721C3C0C95956809532FCF0E2449A6B525B16AEDF5AA0DE657BA637B391AAFD255";
-    std::string pt = "3243f6a8885a308d313198a2e0370734";
-    std::string correctCTValue = "2ccda4a5415cb91e135c2a0f78c9b2fd";
+    std::string ptValue = "D9313225F88406E5A55909C5AFF5269A86A7A9531534F7DA2E4C303D8A318A721C3C0C95956809532FCF0E2449A6B525B16AEDF5AA0DE657BA637B391AAFD255";
+    //std::string pt = "3243f6a8885a308d313198a2e0370734";
+    std::string correctCTValue = "42831EC2217774244B7221B784D0D49CE3AA212F2C02A4E035C17E2329ACA12E21D514B25466931C7D8F6A5AAC84AA051BA30B396A0AAC973D58E091473F5985";
     std::string correctTagValue = "b36d1df9b9d5e596f83e8b7f52971cb3";
     std::string keyVal = "FEFFE9928665731C6D6A8F9467308308";
     //std::string keyVal = "2b7e151628aed2a6abf7158809cf4f3c";
@@ -70,8 +71,8 @@ int main(){
     k >> key;
 
     std::stringstream p;
-    p << std::hex << pt;
-    p >> pt_128;
+    p << std::hex << ptValue;
+    p >> pt_512;
 
     // Print the 96-bit value
     std::cout << "Vi_1: " << std::hex << Vi_1 << std::endl;
@@ -87,46 +88,19 @@ int main(){
 
 
     //ap_uint<128>* key = (ap_uint<128>*)keyArr;
-    in_text = (cipher_text, aad_len, ct_len);
+    in_text = (cipher_text);
 
     // generate hash subkey
     xf::security::aesEnc<128> cipher;	
     cipher.updateKey(key); //correct?
-   // cipher.process(zero_block, key, hashSubkey);
-   cipher.process(zero_block, key, aes_out);
+    cipher.process(zero_block, key, hashSubkey);
 
-    // std::cout << "hash subkey in test.cpp: ";
-    //     for (int n = 0; n < 128 / 8; ++n) {
-    //         unsigned u = hashSubkey.range(7 + 8 * n, 8 * n).to_uint();
-    //         std::cout << std::hex << std::setw(2) << std::setfill('0') << u << std::dec;
-    //     }
-    //     std::cout << std::endl; 
-     std::cout << "aes1" << aes_out << std::endl; 
-     std::cout << "aes_out: ";
-        for (int n = 0; n < 128 / 8; ++n) {
-            unsigned u = aes_out.range(7 + 8 * n, 8 * n).to_uint();
-            std::cout << std::hex << std::setw(2) << std::setfill('0') << u << std::dec;
-        }
-        std::cout << std::endl; 
+    std::cout << "hashsubkey: " << hashSubkey << std::endl;  
 
-    //wrapper(in_text, hashSubkey, key, j_0, authTag);
+    wrapper(in_text, hashSubkey, key, j_0, authTag);
 
-    // if (!out_strm.empty()) {
-    //     ap_uint<128> value = out_strm.read();
-    //     std::cout << "CT: " << std::hex << value << std::endl;
-    // }
-    
-    // std::cout << "correct CT: " << std::hex << correctCTValue << std::endl;
-
-    // std::cout << "Tag: ";
-    // for (int n = 0; n < 128 / 8; ++n) {
-    //     unsigned u = authTag.range(7 + 8 * n, 8 * n).to_uint();
-    //     std::cout << std::hex << std::setw(2) << std::setfill('0') << u << std::dec;
-    // }
-
-    // std::cout << std::endl;
-
-    // std::cout << "correct Tag: " << std::hex << correctTagValue << std::endl;
+    std::cout << "tag is: " << authTag << std::endl;
+    std::cout << "tag sb: 4D5C2AF327CD64A62CF35ABD2BA6FAB4" << std::endl; 
 
     // return 0;
 }
