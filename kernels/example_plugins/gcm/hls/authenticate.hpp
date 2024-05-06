@@ -28,31 +28,12 @@ class authenticate {
      */
 
     void ghash_round1(ap_uint<128> intext, ap_uint<128> hashsubkey, ap_uint<128>& outtext){
-       // std::cout << "ghash round 1 in:" << intext << std::endl;
-       // std::cout << "ghash round 1 hashsubkey in" << hashsubkey << std::endl;
         multiply_blocks(intext, hashsubkey, outtext);
-        std::cout << "mult order 1" << outtext;
-        multiply_blocks(hashsubkey, intext, outtext);
-        std::cout << "mult order 2" << outtext; 
-        //std::cout << "ghash round 1 out:" << outtext; 
     }
 
     void ghash_partial_128(ap_uint<128> intext, ap_uint<128> prevout, ap_uint<128> hashsubkey, ap_uint<128>& outtext){
-       // std::cout << "ghash round 2 prev" << prevout << std::endl; 
         multiply_blocks(intext ^ prevout, hashsubkey, outtext);
     }
-
-    // void ghash(ap_uint<L> intext, ap_uint<128> hashsubkey, ap_uint<128>& outtext) {
-    //         ap_uint<128> y; 
-
-    //     multiply_blocks(intext.range(127,0), hashsubkey, y);
-
-    //     for(int i=0; i<(L/128)-1; i++){
-    //         multiply_blocks((y^intext.range((255 + (128*i)), 128 + (128*i))), hashsubkey, y);
-    //     }
-
-    //     outtext = y; 
-    // }
 
     void produce_tag(ap_uint<128> ghashout, ap_uint<W> hashsubkey, ap_uint<W> key, 
                     ap_uint<128> j_0, ap_uint<T>& tag){
@@ -64,9 +45,13 @@ class authenticate {
         cipher.updateKey(key); 
         cipher.process(j_0, key, aes_out);
 
-        std::cout << "final ghash out is "<< ghashout << std::endl; 
-
         tag = (ghashout ^ aes_out).range(127, (127-(T-1))); 
+    }
+
+    int verify_tag(ap_uint<T> tag, ap_uint<T> expected_tag){
+                         
+        if(tag == expected_tag) return 0; 
+        else return -1; 
     }
 
     private:
@@ -76,14 +61,12 @@ class authenticate {
         ap_uint<120> zero = 0; 
         ap_uint<128> r = (r0, zero);
 
-        std::cout << "r is "<< r << std::endl; 
-
         ap_uint<128> z = 0;
         ap_uint<128> v = in_y; 
 
         for(int i=0; i<128; i++){
 
-            //if ith bit of in_x is 0, next z = prev z
+            //if ith bit of in_x is 0, next z = prev z (where 0th bit is msb)
             // else next z = prev z XOR prev v
             if(in_x.range(127-i,127-i)!=0) z ^=v; 
 

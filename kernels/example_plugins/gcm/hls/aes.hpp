@@ -87,27 +87,14 @@ class aesEnc<128> : public aesTable {
 
             ap_uint<32> round_tmp = lastRound.range(31, 0);
 
-            //std::cout << "round_tmp" << round_tmp << std::endl; 
             round_tmp = (round_tmp << 8) | (round_tmp >> 24);
-            //std::cout << "after rot word" << round_tmp << std::endl; 
 
             round_tmp.range(7, 0) = ssbox[round_tmp.range(7, 0)];
             round_tmp.range(15, 8) = ssbox[round_tmp.range(15, 8)];
             round_tmp.range(23, 16) = ssbox[round_tmp.range(23, 16)];
             round_tmp.range(31, 24) = ssbox[round_tmp.range(31, 24)];
 
-           // round_tmp.range(31, 24) = ssbox[round_tmp.range(31, 24)] ^ Rcon[iter - 1];
-
-            //std::cout << "after subword" << round_tmp << std::endl; 
-
             round_tmp.range(31, 24) = round_tmp.range(31, 24) ^ Rcon[iter - 1];
-
-            //std::cout << "after xor with rcon" << round_tmp << std::endl; 
-
-            // key_list[iter].range(31, 0) = lastRound.range(31, 0) ^ round_tmp;
-            // key_list[iter].range(63, 32) = lastRound.range(63, 32) ^ key_list[iter].range(31, 0);
-            // key_list[iter].range(95, 64) = lastRound.range(95, 64) ^ key_list[iter].range(63, 32);
-            // key_list[iter].range(127, 96) = lastRound.range(127, 96) ^ key_list[iter].range(95, 64);
 
             key_list[iter].range(127, 96) = lastRound.range(127, 96) ^ round_tmp;
             key_list[iter].range(95, 64) = lastRound.range(95, 64) ^ key_list[iter].range(127, 96);
@@ -115,8 +102,6 @@ class aesEnc<128> : public aesTable {
             key_list[iter].range(31, 0) = lastRound.range(31, 0) ^ key_list[iter].range(63, 32);
 
             lastRound.range(127, 0) = key_list[iter];
-
-            //std::cout << "key_list: " << key_list[iter] << std::endl; 
            
         }
         
@@ -295,20 +280,24 @@ class aesDec<128> : public aesTable {
         for (ap_uint<5> iter = 1; iter < 11; iter++) {
 #pragma HLS pipeline II = 1
 
-            ap_uint<32> round_tmp = lastRound.range(127, 96);
-            round_tmp = (round_tmp >> 8) | (round_tmp << 24);
+            ap_uint<32> round_tmp = lastRound.range(31, 0);
 
-            round_tmp.range(7, 0) = ssbox[round_tmp.range(7, 0)] ^ Rcon[iter - 1];
+            round_tmp = (round_tmp << 8) | (round_tmp >> 24);
+
+            round_tmp.range(7, 0) = ssbox[round_tmp.range(7, 0)];
             round_tmp.range(15, 8) = ssbox[round_tmp.range(15, 8)];
             round_tmp.range(23, 16) = ssbox[round_tmp.range(23, 16)];
             round_tmp.range(31, 24) = ssbox[round_tmp.range(31, 24)];
 
-            key_list[iter].range(31, 0) = lastRound.range(31, 0) ^ round_tmp;
-            key_list[iter].range(63, 32) = lastRound.range(63, 32) ^ key_list[iter].range(31, 0);
-            key_list[iter].range(95, 64) = lastRound.range(95, 64) ^ key_list[iter].range(63, 32);
-            key_list[iter].range(127, 96) = lastRound.range(127, 96) ^ key_list[iter].range(95, 64);
+            round_tmp.range(31, 24) = round_tmp.range(31, 24) ^ Rcon[iter - 1];
+
+            key_list[iter].range(127, 96) = lastRound.range(127, 96) ^ round_tmp;
+            key_list[iter].range(95, 64) = lastRound.range(95, 64) ^ key_list[iter].range(127, 96);
+            key_list[iter].range(63, 32) = lastRound.range(63, 32) ^ key_list[iter].range(95, 64);
+            key_list[iter].range(31, 0) = lastRound.range(31, 0) ^ key_list[iter].range(63, 32);
 
             lastRound.range(127, 0) = key_list[iter];
+           
         }
     }
 
@@ -380,25 +369,25 @@ class aesDec<128> : public aesTable {
             ap_uint<8> tmp_1, tmp_2_1, tmp_2_2, tmp_3;
             ap_uint<128> state_1;
             // Inv ShiftRow
-            tmp_1 = state(111, 104);
-            state(111, 104) = state(79, 72);
-            state(79, 72) = state(47, 40);
-            state(47, 40) = state(15, 8);
-            state(15, 8) = tmp_1;
+            tmp_1 = state(119, 112);
+            state(119, 112) = state(23, 16);
+            state(23, 16) = state(55, 48);
+            state(55, 48) = state(87, 80);
+            state(87, 80) = tmp_1;
 
-            tmp_2_1 = state(87, 80);
-            state(87, 80) = state(23, 16);
-            state(23, 16) = tmp_2_1;
+            tmp_2_1 = state(111, 104);
+            state(111, 104) = state(47, 40);
+            state(47, 40) = tmp_2_1;
 
-            tmp_2_2 = state(119, 112);
-            state(119, 112) = state(55, 48);
-            state(55, 48) = tmp_2_2;
+            tmp_2_2 = state(79, 72);
+            state(79, 72) = state(15, 8);
+            state(15, 8) = tmp_2_2;
 
-            tmp_3 = state(31, 24);
-            state(31, 24) = state(63, 56);
-            state(63, 56) = state(95, 88);
-            state(95, 88) = state(127, 120);
-            state(127, 120) = tmp_3;
+            tmp_3 = state(103, 96);
+            state(103, 96) = state(71, 64);
+            state(71, 64) = state(39, 32);
+            state(39, 32) = state(7, 0);
+            state(7, 0) = tmp_3;
             // Inv SubByte
             for (int i = 0; i < 16; i++) {
 #pragma HLS unroll
@@ -418,21 +407,21 @@ class aesDec<128> : public aesTable {
 #pragma HLS unroll
                     
                     state(i * 32 + 7, i * 32) = GFMul8(state_1(i * 32 + 7, i * 32))^GFMul4(state_1(i * 32 + 7, i * 32))^GFMul2(state_1(i * 32 + 7, i * 32))^
-                                                GFMul8(state_1(i * 32 + 15, i * 32 + 8)) ^GFMul2(state_1(i * 32 + 15, i * 32 + 8))^state_1(i * 32 + 15, i * 32 + 8)^
-                                                GFMul8(state_1(i * 32 + 23, i * 32 + 16))^GFMul4(state_1(i * 32 + 23, i * 32 + 16))^state_1(i * 32 + 23, i * 32 + 16)^
-                                                GFMul8(state_1(i * 32 + 31, i * 32 + 24))^state_1(i * 32 + 31, i * 32 + 24);
-                    state(i * 32 + 15, i * 32 + 8) = GFMul8(state_1(i * 32 + 15, i * 32 + 8))^GFMul4(state_1(i * 32 + 15, i * 32 + 8))^GFMul2(state_1(i * 32 + 15, i * 32 + 8))^
-                                                GFMul8(state_1(i * 32 + 23, i * 32 + 16)) ^GFMul2(state_1(i * 32 + 23, i * 32 + 16))^state_1(i * 32 + 23, i * 32 + 16)^
-                                                GFMul8(state_1(i * 32 + 31, i * 32 + 24))^GFMul4(state_1(i * 32 + 31, i * 32 + 24))^state_1(i * 32 + 31, i * 32 + 24)^
-                                                GFMul8(state_1(i * 32 + 7, i * 32))^state_1(i * 32 + 7, i * 32);
-                    state(i * 32 + 23, i * 32 + 16) = GFMul8(state_1(i * 32 + 23, i * 32 + 16))^GFMul4(state_1(i * 32 + 23, i * 32 + 16))^GFMul2(state_1(i * 32 + 23, i * 32 + 16))^
                                                 GFMul8(state_1(i * 32 + 31, i * 32 + 24)) ^GFMul2(state_1(i * 32 + 31, i * 32 + 24))^state_1(i * 32 + 31, i * 32 + 24)^
-                                                GFMul8(state_1(i * 32 + 7, i * 32))^GFMul4(state_1(i * 32 + 7, i * 32))^state_1(i * 32 + 7, i * 32)^
+                                                GFMul8(state_1(i * 32 + 23, i * 32 + 16))^GFMul4(state_1(i * 32 + 23, i * 32 + 16))^state_1(i * 32 + 23, i * 32 + 16)^
                                                 GFMul8(state_1(i * 32 + 15, i * 32 + 8))^state_1(i * 32 + 15, i * 32 + 8);
+                    state(i * 32 + 15, i * 32 + 8) = GFMul8(state_1(i * 32 + 15, i * 32 + 8))^GFMul4(state_1(i * 32 + 15, i * 32 + 8))^GFMul2(state_1(i * 32 + 15, i * 32 + 8))^
+                                                GFMul8(state_1(i * 32 + 7, i * 32)) ^GFMul2(state_1(i * 32 + 7, i * 32))^state_1(i * 32 + 7, i * 32)^
+                                                GFMul8(state_1(i * 32 + 31, i * 32 + 24))^GFMul4(state_1(i * 32 + 31, i * 32 + 24))^state_1(i * 32 + 31, i * 32 + 24)^
+                                                GFMul8(state_1(i * 32 + 23, i * 32 + 16))^state_1(i * 32 + 23, i * 32 + 16);
+                    state(i * 32 + 23, i * 32 + 16) = GFMul8(state_1(i * 32 + 23, i * 32 + 16))^GFMul4(state_1(i * 32 + 23, i * 32 + 16))^GFMul2(state_1(i * 32 + 23, i * 32 + 16))^
+                                                GFMul8(state_1(i * 32 + 15, i * 32 + 8)) ^GFMul2(state_1(i * 32 + 15, i * 32 + 8))^state_1(i * 32 + 15, i * 32 + 8)^
+                                                GFMul8(state_1(i * 32 + 7, i * 32))^GFMul4(state_1(i * 32 + 7, i * 32))^state_1(i * 32 + 7, i * 32)^
+                                                GFMul8(state_1(i * 32 + 31, i * 32 + 24))^state_1(i * 32 + 31, i * 32 + 24);
                     state(i * 32 + 31, i * 32 + 24) = GFMul8(state_1(i * 32 + 31, i * 32 + 24))^GFMul4(state_1(i * 32 + 31, i * 32 + 24))^GFMul2(state_1(i * 32 + 31, i * 32 + 24))^
-                                                GFMul8(state_1(i * 32 + 7, i * 32))^GFMul2(state_1(i * 32 + 7, i * 32))^state_1(i * 32 + 7, i * 32)^
+                                                GFMul8(state_1(i * 32 + 23, i * 32 + 16))^GFMul2(state_1(i * 32 + 23, i * 32 + 16))^state_1(i * 32 + 23, i * 32 + 16)^
                                                 GFMul8(state_1(i * 32 + 15, i * 32 + 8))^GFMul4(state_1(i * 32 + 15, i * 32 + 8))^state_1(i * 32 + 15, i * 32 + 8)^
-                                                GFMul8(state_1(i * 32 + 23, i * 32 + 16))^state_1(i * 32 + 23, i * 32 + 16);                            
+                                                GFMul8(state_1(i * 32 + 7, i * 32))^state_1(i * 32 + 7, i * 32);                            
                 }
 
             }
