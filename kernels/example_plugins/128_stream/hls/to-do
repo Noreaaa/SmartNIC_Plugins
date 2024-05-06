@@ -1,0 +1,32 @@
+#include <iostream>
+
+// 定义处理单元的数量
+const int NUM_UNITS = 3;
+
+// 模拟的处理单元函数
+void process_unit(int id, int data) {
+    std::cout << "Unit " << id << " received data: " << data << std::endl;
+}
+
+// Round Robin 调度函数
+void round_robin_scheduler(int data_stream[], int size) {
+    int current_unit = 0;  // 当前选中的处理单元
+
+    for (int i = 0; i < size; i++) {
+        // 发送数据到当前选中的处理单元
+        process_unit(current_unit, data_stream[i]);
+
+        // 更新current_unit，以便下一次迭代选择下一个处理单元
+        current_unit = (current_unit + 1) % NUM_UNITS;
+    }
+}
+
+int main() {
+    // 示例数据流
+    int data_stream[10] = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100};
+
+    // 调用Round Robin调度器
+    round_robin_scheduler(data_stream, 10);
+
+    return 0;
+}
