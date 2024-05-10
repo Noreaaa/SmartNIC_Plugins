@@ -19,6 +19,7 @@ open_project -reset $PROJ
 # add_files "../wrapper.cpp" -cflags "-I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5"
 # add_files -tb "../main.cpp" -cflags "-I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5"
 add_files -tb "test.cpp test_nop.bin test_drop.bin" -cflags "-I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1"
+add_files "../gcm_unified_send.cpp" -cflags "-I../ -I../include/hw/ -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5"
 
 set_top $KERNEL
 

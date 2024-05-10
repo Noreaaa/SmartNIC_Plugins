@@ -2,6 +2,7 @@
     <includePaths/>
     <libraryFlag/>
     <files>
+        <file name="../gcm_unified_send.cpp" sc="0" tb="false" cflags="-I../. -I../include/hw/. -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5" csimflags="" blackbox="false"/>
         <file name="../../test.cpp" sc="0" tb="1" cflags=" -I../../../.  -I../../../include/hw/.  -D__SMARTNIC_PKT_FWD_DEBUG__=1 -Wno-unknown-pragmas" csimflags=" -Wno-unknown-pragmas" blackbox="false"/>
         <file name="../../test_nop.bin" sc="0" tb="1" cflags=" -I../../../.  -I../../../include/hw/.  -D__SMARTNIC_PKT_FWD_DEBUG__=1 -Wno-unknown-pragmas" csimflags=" -Wno-unknown-pragmas" blackbox="false"/>
         <file name="../../test_drop.bin" sc="0" tb="1" cflags=" -I../../../.  -I../../../include/hw/.  -D__SMARTNIC_PKT_FWD_DEBUG__=1 -Wno-unknown-pragmas" csimflags=" -Wno-unknown-pragmas" blackbox="false"/>

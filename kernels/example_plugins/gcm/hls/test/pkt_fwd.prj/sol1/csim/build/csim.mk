@@ -18,7 +18,7 @@ __SIM_DDS__ = 1
 
 ObjDir = obj
 
-HLS_SOURCES = ../../../../test.cpp
+HLS_SOURCES = ../../../../test.cpp ../../../../../gcm_unified_send.cpp
 
 override TARGET := csim.exe
 
@@ -58,7 +58,7 @@ IFLAG += -D__SIM_FIR__
 IFLAG += -D__SIM_DDS__
 
 IFLAG += -D__DSP48E2__
-IFLAG += -I../../../. -I../../../include/hw/. -Wno-unknown-pragmas 
+IFLAG += -I../../../. -I../include/hw/. -I../../../include/hw/. -Wno-unknown-pragmas 
 IFLAG += -g
 DFLAG += -D__xilinx_ip_top= -DAESL_TB
 CCFLAG += -Werror=return-type
@@ -77,3 +77,9 @@ $(ObjDir)/test.o: ../../../../test.cpp $(ObjDir)/.dir
 	$(Verb)  $(CC) ${CCFLAG} -c -MMD -I../../../../../. -I../../../../../include/hw/. -D__SMARTNIC_PKT_FWD_DEBUG__=1 -Wno-unknown-pragmas -Wno-unknown-pragmas  $(IFLAG) $(DFLAG) $< -o $@ ; \
 
 -include $(ObjDir)/test.d
+
+$(ObjDir)/gcm_unified_send.o: ../../../../../gcm_unified_send.cpp $(ObjDir)/.dir
+	$(Echo) "   Compiling ../../../../../gcm_unified_send.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+	$(Verb)  $(CC) ${CCFLAG} -c -MMD -I../../../../../. -I../../../include/hw/. -D__SMARTNIC_PKT_FWD_DEBUG__=1 -DTEST_PKT_NUM=5  $(IFLAG) $(DFLAG) $< -o $@ ; \
+
+-include $(ObjDir)/gcm_unified_send.d

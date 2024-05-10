@@ -10,6 +10,7 @@
 
 #include "general_def.hpp"
 #include "aes.hpp"
+#include "authenticate.hpp"
 
 #if !defined(__SYNTHESIS__) && __SMARTNIC_PKT_FWD_DEBUG__ > 1
 #include <iostream>
@@ -18,8 +19,71 @@
 #if defined(__SMARTNIC_PKT_FWD_DEBUG__) && !defined(TEST_PKT_NUM)
 #error "TEST_PKT_NUM must be defined to the number of packets pushed into inStrm by testbench in HLS test"
 #endif
+
+
 #define ROUND 10
+//define the number of processing elements
+const int NUM_UNITS = 2;
+
 enum AnalyzeState { LoadHeader = 0, AnalyzeHeader, ReadRest };
+
+
+/**
+ * @brief round robin the PE which is the ctr unit
+ * 
+ * @param number number of the PEs to round robin
+ * @param inStrm input AXI stream
+ * @param outStrm output AXI stream 
+*/
+// static void round_robin_PE(int number, 
+// hls::stream<ap_uint<AXIS_DATA_WIDTH + 1> >& inStrm,
+// hls::stream<ap_uint<AXIS_DATA_WIDTH + 1> >& outStrm) {
+//     // first to analyze the header check if it is a new packet or not
+//     // then round robin the PE
+
+//     bool last = false; 
+//     int curr_PE = 0;
+//     AnalyzeState currState = LoadHeader;
+//     AnalyzeState nextState;
+//     ap_uint<AXIS_DATA_WIDTH> currReg;
+//     ap_uint<AXIS_DATA_WIDTH> prevReg;
+    
+//     while (1)
+//     {
+// #pragma HLS pipeline II = 1
+//         ap_uint<AXIS_DATA_WIDTH + 1> in;
+//         if (inStrm.read_nb(in)) {
+//             currReg = in.range(AXIS_DATA_WIDTH, 1);
+//             last = in[0];
+//             switch (currState) {
+//                 case LoadHeader:
+//                     nextState = AnalyzeHeader;
+//                     break;
+//                 case AnalyzeHeader:
+//                     if (last) {
+//                         nextState = LoadHeader;
+//                     } else {
+//                         nextState = ReadRest;
+//                     }
+//                     break;
+//                 case ReadRest:
+//                     if (last) {
+//                         nextState = LoadHeader;
+//                     } else {
+//                         nextState = ReadRest;
+//                     }
+//                     break;
+//             }
+            
+//             for (int i = 0; i < number; i++){
+//                 // round robin the PE
+//                 stream_CTR(inStrm)
+//             }
+//         }
+//     }
+// }
+
+
 /**
  *
  * @brief Duplicates input AXI stream.
@@ -31,7 +95,7 @@ enum AnalyzeState { LoadHeader = 0, AnalyzeHeader, ReadRest };
  *
  */
 static void dupStrm(hls::stream<ap_axiu<AXIS_DATA_WIDTH, 0, 0, 0> >& inStrm,
-                    hls::stream<ap_uint<AXIS_DATA_WIDTH + 1> >& dup2Strm,
+                    hls::stream<ap_uint<AXIS_DATA_WIDTH + 1> >& dataStrm,
                     hls::stream<ap_uint<AXIS_KEEP_WIDTH> >& keepStrm) {
 #ifdef __SMARTNIC_PKT_FWD_DEBUG__
     int num_pkt = 0;
@@ -50,7 +114,7 @@ LOOP_DUP_STRM:
             bool last = in.last;
             tmp[0] = last;
             ap_uint<AXIS_KEEP_WIDTH> keep = in.keep;
-            dup2Strm.write(tmp);
+            dataStrm.write(tmp);
             keepStrm.write(keep);
 #ifdef __SMARTNIC_PKT_FWD_DEBUG__
             num_pkt += in.last;
@@ -153,6 +217,7 @@ void setUnsigned(ap_uint<WI>& word, const ap_uint<WV>& value) {
     }
 }
 
+
 /**
  *
  * @brief Analyzes frame header and gives control information correspondingly.
@@ -164,119 +229,104 @@ void setUnsigned(ap_uint<WI>& word, const ap_uint<WV>& value) {
  * modify, bit[0] send.
  *
  */
-static void analyzeHeader(volatile uint16_t table[256],
-                          volatile uint16_t udpDestPort[4],
-                          hls::stream<ap_uint<AXIS_DATA_WIDTH + 1> >& inStrm,
-                          hls::stream<ap_uint<20> >& ctrlStrm) {
-#if __cplusplus >= 201103L
-    static_assert(AXIS_DATA_WIDTH == 512, "analyzeHeader assumes AXI width is 512bit");
-#endif
-    resetReg(table, udpDestPort);
-
-    bool last = false;
-    AnalyzeState currState = LoadHeader;
-    AnalyzeState nextState;
-    // registers for buffering header
-    ap_uint<AXIS_DATA_WIDTH> currReg;
-    ap_uint<AXIS_DATA_WIDTH> prevReg;
-    bool send;
-    ap_uint<LEN_META_CH_LEN> residualByte;
-    ap_uint<20> ctrl;
-    uint8_t actID, tableKey;
-#ifdef __SMARTNIC_PKT_FWD_DEBUG__
-    int num_pkt = 0;
-LOOP_ANALYZE_HEADER:
-    while (num_pkt < TEST_PKT_NUM)
-#else
-LOOP_ANALYZE_HEADER:
-    while (1)
-#endif
-    {
-#pragma HLS pipeline II = 1
-        ap_uint<AXIS_DATA_WIDTH + 1> in;
-        if (inStrm.read_nb(in)) {
-            currReg = in.range(AXIS_DATA_WIDTH, 1);
-            last = in[0];
-            switch (currState) {
-                case LoadHeader:
-                    nextState = AnalyzeHeader;
-                    // reset internal state flags
-                    send = false;
-                    break;
-                case AnalyzeHeader:
-                    // restart loading header if last
-                    if (last) {
-                        nextState = LoadHeader;
-#ifdef __SMARTNIC_PKT_FWD_DEBUG__
-                        num_pkt++;
-#endif
-                    } else {
-                        nextState = ReadRest;
-                    }
-// valid packet?
-#if !defined(__SYNTHESIS__) && __SMARTNIC_PKT_FWD_DEBUG__ > 1
-                    std::cout << "\nEther type = " << std::hex
-                              << getUnsigned<OFFSET_ETHER_TYPE, LEN_ETHER_TYPE>(prevReg) << std::dec << std::endl;
-                    std::cout << "IP version = " << getUnsigned<OFFSET_IP_VERSION, LEN_IP_VERSION>(prevReg)
-                              << std::endl;
-                    std::cout << "IP header length = " << getUnsigned<OFFSET_IP_HEADER_LEN, LEN_IP_HEADER_LEN>(prevReg)
-                              << std::endl;
-                    std::cout << "IP protocol = " << getUnsigned<OFFSET_IP_PROTOCOL, LEN_IP_PROTOCOL>(prevReg)
-                              << std::endl;
-                    std::cout << "UDP destination port = " << std::hex
-                              << getUnsigned<OFFSET_UDP_DEST_PORT, LEN_UDP_DEST_PORT>(currReg) << std::dec << std::endl;
-#endif
-                    actID = getUnsigned<OFFSET_CMD_ACT_ID, LEN_CMD_ACT_ID>(currReg);
-                    tableKey = getUnsigned<OFFSET_CMD_TABLE_KEY, LEN_CMD_TABLE_KEY>(currReg);
-                    if (getUnsigned<OFFSET_ETHER_TYPE, LEN_ETHER_TYPE>(prevReg) == MATCH_ETHER_TYPE &&
-                        getUnsigned<OFFSET_IP_VERSION, LEN_IP_VERSION>(prevReg) == MATCH_IP_VERSION &&
-                        getUnsigned<OFFSET_IP_HEADER_LEN, LEN_IP_HEADER_LEN>(prevReg) == MATCH_IP_HEADER_LEN &&
-                        getUnsigned<OFFSET_IP_PROTOCOL, LEN_IP_PROTOCOL>(prevReg) == MATCH_IP_PROTOCOL &&
-                        getUnsigned<OFFSET_UDP_DEST_PORT, LEN_UDP_DEST_PORT>(currReg) == udpDestPort[0]) {
-#if !defined(__SYNTHESIS__) && __SMARTNIC_PKT_FWD_DEBUG__ > 1
-                        std::cout << ">>> Action ID = " << actID << std::endl;
-                        std::cout << ">>> Table Key = " << tableKey << std::endl;
-#endif
-                        switch (actID) {
-                            case ACT_ID_NOP:
-                                send = true;
-                                break;
-                            case ACT_ID_DROP:
-                                send = false;
-                                break;
-                            default:
-                                send = true;
-                        }
-                    } else {
-                        send = true;
-                    }
-#if !defined(__SYNTHESIS__) && __SMARTNIC_PKT_FWD_DEBUG__ > 1
-                    std::cout << "send: " << send << "\nmodify: " << modify << "\ninsert: " << insert
-                              << "\noverflow: " << transferOverflow << std::endl;
-#endif
-                    ctrl[0] = send;
-                    ctrl.range(19, 1) = table[tableKey];
-                    ctrlStrm.write(ctrl);
-                    break;
-                case ReadRest:
-                    if (last) {
-                        nextState = LoadHeader;
-#ifdef __SMARTNIC_PKT_FWD_DEBUG__
-                        num_pkt++;
-#endif
-                    }
-                    break;
-                // in exception, reset the state machine
-                default:
-                    nextState = LoadHeader;
-            }
-            // shift working registers
-            prevReg = currReg;
-            // update state
-            currState = nextState;
-        }
-    }
-}
+// static void analyzeHeader(hls::stream<ap_uint<AXIS_DATA_WIDTH + 1> >& inStrm,
+//                           hls::stream<ap_uint<20> >& ctrlStrm) {
+// #if __cplusplus >= 201103L
+//     static_assert(AXIS_DATA_WIDTH == 512, "analyzeHeader assumes AXI width is 512bit");
+// #endif
+//     bool last = false;
+//     AnalyzeState currState = LoadHeader;
+//     AnalyzeState nextState;
+//     // registers for buffering header
+//     ap_uint<AXIS_DATA_WIDTH> currReg;
+//     ap_uint<AXIS_DATA_WIDTH> prevReg;
+//     bool send;
+//     ap_uint<LEN_META_CH_LEN> residualByte;
+//     ap_uint<20> ctrl;
+//     uint8_t actID, tableKey;
+// #ifdef __SMARTNIC_PKT_FWD_DEBUG__
+//     int num_pkt = 0;
+// LOOP_ANALYZE_HEADER:
+//     while (num_pkt < TEST_PKT_NUM)
+// #else
+// LOOP_ANALYZE_HEADER:
+//     while (1)
+// #endif
+//     {
+// #pragma HLS pipeline II = 1
+//         ap_uint<AXIS_DATA_WIDTH + 1> in;
+//         if (inStrm.read_nb(in)) {
+//             currReg = in.range(AXIS_DATA_WIDTH, 1);
+//             last = in[0];
+//             switch (currState) {
+//                 case LoadHeader:
+//                     nextState = AnalyzeHeader;
+//                     // reset internal state flags
+//                     send = false;
+//                     break;
+//                 case AnalyzeHeader:
+//                     // restart loading header if last
+//                     if (last) {
+//                         nextState = LoadHeader;
+// #ifdef __SMARTNIC_PKT_FWD_DEBUG__
+//                         num_pkt++;
+// #endif
+//                     } else {
+//                         nextState = ReadRest;
+//                     }
+// // valid packet?
+// #if !defined(__SYNTHESIS__) && __SMARTNIC_PKT_FWD_DEBUG__ > 1
+//                     std::cout << "\nEther type = " << std::hex
+//                               << getUnsigned<OFFSET_ETHER_TYPE, LEN_ETHER_TYPE>(prevReg) << std::dec << std::endl;
+//                     std::cout << "IP version = " << getUnsigned<OFFSET_IP_VERSION, LEN_IP_VERSION>(prevReg)
+//                               << std::endl;
+//                     std::cout << "IP header length = " << getUnsigned<OFFSET_IP_HEADER_LEN, LEN_IP_HEADER_LEN>(prevReg)
+//                               << std::endl;
+//                     std::cout << "IP protocol = " << getUnsigned<OFFSET_IP_PROTOCOL, LEN_IP_PROTOCOL>(prevReg)
+//                               << std::endl;
+//                     std::cout << "UDP destination port = " << std::hex
+//                               << getUnsigned<OFFSET_UDP_DEST_PORT, LEN_UDP_DEST_PORT>(currReg) << std::dec << std::endl;
+// #endif
+//                     if (getUnsigned<OFFSET_ETHER_TYPE, LEN_ETHER_TYPE>(prevReg) == MATCH_ETHER_TYPE &&
+//                         getUnsigned<OFFSET_IP_VERSION, LEN_IP_VERSION>(prevReg) == MATCH_IP_VERSION &&
+//                         getUnsigned<OFFSET_IP_HEADER_LEN, LEN_IP_HEADER_LEN>(prevReg) == MATCH_IP_HEADER_LEN &&
+//                         getUnsigned<OFFSET_IP_PROTOCOL, LEN_IP_PROTOCOL>(prevReg) == MATCH_IP_PROTOCOL &&
+//                         getUnsigned<OFFSET_UDP_DEST_PORT, LEN_UDP_DEST_PORT>(currReg) == udpDestPort[0]) {
+// #if !defined(__SYNTHESIS__) && __SMARTNIC_PKT_FWD_DEBUG__ > 1
+//                         std::cout << ">>> Action ID = " << actID << std::endl;
+//                         std::cout << ">>> Table Key = " << tableKey << std::endl;
+// #endif
+//                         send = true;
+//                     } else {
+//                         send = true;
+//                     }
+// #if !defined(__SYNTHESIS__) && __SMARTNIC_PKT_FWD_DEBUG__ > 1
+//                     std::cout << "send: " << send << "\nmodify: " << modify << "\ninsert: " << insert
+//                               << "\noverflow: " << transferOverflow << std::endl;
+// #endif
+//                     ctrl[0] = send;
+//                     ctrl.range(19, 1) = table[tableKey];
+//                     ctrlStrm.write(ctrl);
+//                     break;
+//                 case ReadRest:
+//                     if (last) {
+//                         nextState = LoadHeader;
+// #ifdef __SMARTNIC_PKT_FWD_DEBUG__
+//                         num_pkt++;
+// #endif
+//                     }
+//                     break;
+//                 // in exception, reset the state machine
+//                 default:
+//                     nextState = LoadHeader;
+//             }
+//             // shift working registers
+//             prevReg = currReg;
+//             // update state
+//             currState = nextState;
+//         }
+//     }
+// }
 #define ADD_1C(result, a, b)\
 {\
 	ap_uint<17> add_1c = (ap_uint<17>)(a) + (ap_uint<17>)(b);\
@@ -313,7 +363,7 @@ void checksum_adjust(ap_uint<16> orig_ipv4_len_in, ap_uint<16> new_ipv4_len_in, 
  *        bit[19:4] table-key, bit[3] overflow, bit[2] insert, bit[1] modify, bit[0] send.
  * @param outStrm output AXI stream.
  */
-static void writePacket(hls::stream<ap_uint<AXIS_DATA_WIDTH + 1> >& inStrm,
+static void stream_128_CTR(hls::stream<ap_uint<AXIS_DATA_WIDTH + 1> >& inStrm,
                         hls::stream<ap_uint<AXIS_KEEP_WIDTH> >& keepStrm,
                         hls::stream<ap_axiu<AXIS_DATA_WIDTH, 0, 0, 0> >& outStrm) {
     bool last;
@@ -334,20 +384,15 @@ static void writePacket(hls::stream<ap_uint<AXIS_DATA_WIDTH + 1> >& inStrm,
     // additional 16 bit for ACT_ID_INSERT_FROM_TABLE
     ap_uint<AXIS_DATA_WIDTH> workReg;
     ap_uint<AXIS_DATA_WIDTH> writeReg;
-    ap_uint<TEST_PKT_NUM*512> encryptReg;   // save partial encrypted output on each stream update
-    ap_uint<128> hashSubKey; 
-    ap_uint<128> zeroBlock = 0; 
-    ap_uint<TAG_LENGTH> authTag; 
+    ap_uint<128> prev_AAD; 
+    ap_uint<128> zero_block = 0; 
+
 
     xf::security::aesEnc<128> cipher_0;	
-    xf::security::aesEnc<128> cipher_1;
-    xf::security::aesEnc<128> cipher_2;
-    xf::security::aesEnc<128> cipher_3;
-    
+    authenticate<128, 128> authenticator;
+    ap_uint<128> hashsubkey; 
     cipher_0.updateKey(*key);
-    cipher_1.updateKey(*key);
-    cipher_2.updateKey(*key);
-    cipher_3.updateKey(*key);
+    cipher_0.process(zero_block, *key, hashsubkey);
     int num_strm;
 #ifdef __SMARTNIC_PKT_FWD_DEBUG__
     ap_uint<128> num_pkt = 0;
@@ -359,8 +404,15 @@ static void writePacket(hls::stream<ap_uint<AXIS_DATA_WIDTH + 1> >& inStrm,
 #pragma HLS loop_flatten off
 #pragma HLS pipeline off
         ap_uint<128> Vi_1 = 1234;
-        ap_uint<128> J_0 = Vi_1; // pre-counter block
-        send = 1; // ctrl[0];
+        ap_uint<32> one = 1;
+        ap_uint<128> j_0 =  (Vi_1, one);
+        ap_uint<128> counter_block = j_0 - 3; 
+        ap_uint<128> ghash_out; 
+        ap_uint<128> in_save;
+        ap_uint<8> in_save_length;
+        ap_uint<8> new_in_save_length; 
+        ap_uint<8> aadl; // length of aad in 2nd stream
+        ap_uint<128> curr_in_block; // 128-bit portion of input that is currently being processed
         exit = false;
         workReg = 0;
         readEnable = true;
@@ -371,22 +423,15 @@ static void writePacket(hls::stream<ap_uint<AXIS_DATA_WIDTH + 1> >& inStrm,
         int last_cipher;
 PACKET_EMIT:
         while (!exit) {
-#pragma HLS pipeline II = 1
+//#pragma HLS pipeline II = 1
         	ap_uint<128> in_0;
-        	ap_uint<128> in_1;
-        	ap_uint<128> in_2;
-        	ap_uint<128> in_3;
         	ap_uint<128> out_0;
-        	ap_uint<128> out_1;
-        	ap_uint<128> out_2;
-        	ap_uint<128> out_3;
         	ap_uint<128> enc_0;
-        	ap_uint<128> enc_1;
-        	ap_uint<128> enc_2;
-        	ap_uint<128> enc_3;
-            
     		ap_uint<AXIS_KEEP_WIDTH> keep;
     		ap_uint<AXIS_KEEP_WIDTH> keepReg;
+            ap_uint<128> ghash_in; 
+            int i = 0;
+            bool stall = false;
 		    // read enable 
     		if (readEnable) {
 	            ap_uint<AXIS_DATA_WIDTH + 1> in = inStrm.read();
@@ -397,14 +442,14 @@ PACKET_EMIT:
 			    last = in.range(0, 0);
 			    ++num_strm;
                 Vi_1 = Vi_1 + 4;
+                counter_block = counter_block + 4; 
            	}
-		    // 1 strm  = 1st hdr
-		    if (num_strm == 1){
-			    if (send) {
-			        ip_totall = getUnsigned<OFFSET_IP_TOTAL_LEN, LEN_IP_TOTAL_LEN>(workReg);
-                    last_tx_offset = (ip_totall*8 + OFFSET_IP)%512;
-                    //std::cout << "last_tx_offset " << last_tx_offset << std::endl;
-                    //std::cout << "ip totall " << ip_totall << std::endl;
+		    while (i < 4){
+#pragma HLS pipelin II = 1
+                in_0 = workReg.range(i*128 + 127, i*128);
+                if (num_strm == 1){
+                    ip_totall = getUnsigned<OFFSET_IP_TOTAL_LEN, LEN_IP_TOTAL_LEN>(workReg);
+                    last_tx_offset =  (ip_totall*8 + OFFSET_IP)%512;
                     if (last_tx_offset <= 128 && last_tx_offset > 0){
                         last_cipher = 0;
                     }
@@ -424,586 +469,119 @@ PACKET_EMIT:
                         last_cipher = 3;
                         last_tx_offset = 128;
                     }
-				    out.data = workReg.range(AXIS_DATA_WIDTH - 1, 0);
-				    out.keep = keepReg.range(AXIS_KEEP_WIDTH - 1, 0);
-				    out.last = last;
-				    outStrm.write(out);
-			    }
-		    }
-		    // 2nd strm = 2nd hdr (udp / tcp hdr)
-            else if (num_strm == 2 && last == false){
-                if (send) {
-                    in_0.range(127, OFFSET_PAYLOAD) = workReg.range(127, OFFSET_PAYLOAD); 
-                    in_0.range(OFFSET_PAYLOAD - 1, 0) = 0;
-                    in_1 = workReg.range(255, 128);
-                    in_2 = workReg.range(383, 256);
-                    in_3 = workReg.range(511, 384);
-                    cipher_0.process(Vi_1, *key, enc_0);
-                    cipher_1.process(Vi_1 + 1, *key, enc_1);
-                    cipher_2.process(Vi_1 + 2, *key, enc_2);
-                    cipher_3.process(Vi_1 + 3, *key, enc_3);
-                    out_0 = in_0 ^ enc_0;
-                    out_1 = in_1 ^ enc_1;
-                    out_2 = in_2 ^ enc_2;
-                    out_3 = in_3 ^ enc_3;
-                    out_0.range(OFFSET_PAYLOAD - 1, 0) = workReg.range(OFFSET_PAYLOAD - 1, 0);
-				    out.data.range(127,   0) = out_0;
-				    out.data.range(255, 128) = out_1;
-				    out.data.range(383, 256) = out_2;
-				    out.data.range(511, 384) = out_3;
-                    out.last = last;
-                    out.keep = keepReg.range(AXIS_KEEP_WIDTH - 1, 0);
-                    outStrm.write(out);
-                }
-            }
-            else if (num_strm == 2 && last == true){
-                if(send){
-                    // value up to the end of UDP header
-                    in_0.range(OFFSET_PAYLOAD - 1, 0) = 0;
-                    switch(last_cipher){
-                        case 0:
-                            in_0.range(last_tx_offset - 1, OFFSET_PAYLOAD) = workReg.range(last_tx_offset - 1, OFFSET_PAYLOAD);
-                            if(last_tx_offset != 128)
-                                in_0.range(127, last_tx_offset) = 0;
-                            cipher_0.process(Vi_1, *key, enc_0);
-                            out_0 = in_0^enc_0;
-                            out_0.range(OFFSET_PAYLOAD - 1, 0) = workReg.range(OFFSET_PAYLOAD - 1, 0);
-                            if(last_tx_offset != 128)
-                                out_0.range(127, last_tx_offset) = 0;
-				            out.data.range(127,   0) = out_0;
-				            out.data.range(255, 128) = 0;
-				            out.data.range(383, 256) = 0;
-				            out.data.range(511, 384) = 0;
-                            break;
-                        case 1: 
-                            in_0.range(127, OFFSET_PAYLOAD) = workReg.range(127, OFFSET_PAYLOAD);
-                            in_1.range(last_tx_offset - 1, 0) = workReg.range(last_tx_offset - 1 + 128, 128);
-                            if(last_tx_offset != 128)
-                                in_1.range(127, last_tx_offset) = 0;
-                            cipher_0.process(Vi_1, *key, enc_0);
-                            cipher_1.process(Vi_1 + 1, *key, enc_1);
-                            out_0 = in_0 ^ enc_0;
-                            out_1 = in_1 ^ enc_1;
-                            out_0.range(OFFSET_PAYLOAD - 1, 0) = workReg.range(OFFSET_PAYLOAD - 1, 0);
-                            if(last_tx_offset != 128)
-                                out_1.range(127, last_tx_offset) = 0;
-				            out.data.range(127,   0) = out_0;
-				            out.data.range(255, 128) = out_1;
-				            out.data.range(383, 256) = 0;
-				            out.data.range(511, 384) = 0;
-                            break;
-                        case 2:
-                            in_0.range(127, OFFSET_PAYLOAD) = workReg.range(127, OFFSET_PAYLOAD);
-                            in_1.range(127, 0) = workReg.range(255, 128);
-                            in_2.range(last_tx_offset - 1, 0) = workReg.range(last_tx_offset - 1 + 256, 256);
-                            if(last_tx_offset != 128)
-                                in_2.range(127, last_tx_offset) = 0;
-                            cipher_0.process(Vi_1, *key, enc_0);
-                            cipher_1.process(Vi_1 + 1, *key, enc_1);
-                            cipher_2.process(Vi_1 + 2, *key, enc_2);
-                            out_0 = in_0 ^ enc_0;
-                            out_1 = in_1 ^ enc_1;
-                            out_2 = in_2 ^ enc_2;
-                            out_0.range(OFFSET_PAYLOAD - 1, 0) = workReg.range(OFFSET_PAYLOAD - 1, 0);
-                            if(last_tx_offset != 128)
-                                out_2.range(127, last_tx_offset) = 0;
-				            out.data.range(127,   0) = out_0;
-				            out.data.range(255, 128) = out_1;
-				            out.data.range(383, 256) = out_2;
-				            out.data.range(511, 384) = 0;
-                            break;
-                        case 3:
-                            in_0.range(127, OFFSET_PAYLOAD) = workReg.range(127, OFFSET_PAYLOAD);
-                            in_1.range(127, 0) = workReg.range(255, 128);
-                            in_2.range(127, 0) = workReg.range(383, 256);
-                            in_3.range(last_tx_offset - 1, 0) = workReg.range(last_tx_offset - 1 + 384, 384);
-                            if(last_tx_offset != 128)
-                                in_3.range(127, last_tx_offset) = 0;
-                            cipher_0.process(Vi_1, *key, enc_0);
-                            cipher_1.process(Vi_1 + 1, *key, enc_1);
-                            cipher_2.process(Vi_1 + 2, *key, enc_2);
-                            cipher_3.process(Vi_1 + 3, *key, enc_3);
-                            out_0 = in_0 ^ enc_0;
-                            out_1 = in_1 ^ enc_1;
-                            out_2 = in_2 ^ enc_2;
-                            out_3 = in_3 ^ enc_3;
-                            out_0.range(OFFSET_PAYLOAD - 1, 0) = workReg.range(OFFSET_PAYLOAD - 1, 0);
-                            if(last_tx_offset != 128)
-                                out_3.range(127, last_tx_offset) = 0;
-				            out.data.range(127,   0) = out_0;
-				            out.data.range(255, 128) = out_1;
-				            out.data.range(383, 256) = out_2;
-				            out.data.range(511, 384) = out_3;
-                            break;
-                        default:
-                            out.data = 0;
-                            break;
-                    }
-                    out.last = last;
-                    out.keep = keepReg.range(AXIS_KEEP_WIDTH - 1, 0);
-                    outStrm.write(out);
-                }
-            }
-            else if (last == true){
-                if (send) {
-                    switch(last_cipher){
-                        case 0:
-                            in_0.range(last_tx_offset - 1, 0) = workReg.range(last_tx_offset - 1, 0);
-                            if(last_tx_offset != 0)
-                                in_0.range(127, last_tx_offset) = 0;
-                            cipher_0.process(Vi_1, *key, enc_0);
-                            out_0 = in_0^enc_0;
-                            if(last_tx_offset != 128)
-                                out_0.range(127, last_tx_offset) = 0;
-				            out.data.range(127,   0) = out_0;
-				            out.data.range(255, 128) = 0;
-				            out.data.range(383, 256) = 0;
-				            out.data.range(511, 384) = 0;
-                            break;
-                        case 1: 
-                            in_0.range(127, 0) = workReg.range(127, 0);
-                            in_1.range(last_tx_offset - 1, 0) = workReg.range(last_tx_offset -1 + 128, 128);
-                            if(last_tx_offset != 128)
-                                in_1.range(127, last_tx_offset) = 0;
-                            cipher_0.process(Vi_1, *key, enc_0);
-                            cipher_1.process(Vi_1 + 1, *key, enc_1);
-                            out_0 = in_0 ^ enc_0;
-                            out_1 = in_1 ^ enc_1;
-                            if(last_tx_offset != 128)
-                                out_1.range(127, last_tx_offset) = 0;
-				            out.data.range(127,   0) = out_0;
-				            out.data.range(255, 128) = out_1;
-				            out.data.range(383, 256) = 0;
-				            out.data.range(511, 384) = 0;
-                            break;
-                        case 2:
-                            in_0 = workReg.range(127, 0);
-                            in_1 = workReg.range(255, 128);
-                            in_2.range(last_tx_offset - 1, 0) = workReg.range(last_tx_offset - 1 + 256, 256);
-                            if(last_tx_offset != 128)
-                                in_2.range(127, last_tx_offset) = 0;
-                            cipher_0.process(Vi_1, *key, enc_0);
-                            cipher_1.process(Vi_1 + 1, *key, enc_1);
-                            cipher_2.process(Vi_1 + 2, *key, enc_2);
-                            out_0 = in_0 ^ enc_0;
-                            out_1 = in_1 ^ enc_1;
-                            out_2 = in_2 ^ enc_2;
-                            if(last_tx_offset != 128)
-                                out_2.range(127, last_tx_offset) = 0;
-				            out.data.range(127,   0) = out_0;
-				            out.data.range(255, 128) = out_1;
-				            out.data.range(383, 256) = out_2;
-				            out.data.range(511, 384) = 0;
-                            break;
-                        case 3:
-                            in_0 = workReg.range(127, 0);
-                            in_1 = workReg.range(255, 128);
-                            in_2 = workReg.range(383, 256);
-                            in_3.range(last_tx_offset - 1, 0) = workReg.range(last_tx_offset - 1 + 384, 384);
-                            if(last_tx_offset != 128)
-                                in_3.range(127, last_tx_offset) = 0;
-                            cipher_0.process(Vi_1, *key, enc_0);
-                            cipher_1.process(Vi_1 + 1, *key, enc_1);
-                            cipher_2.process(Vi_1 + 2, *key, enc_2);
-                            cipher_3.process(Vi_1 + 3, *key, enc_3);
-                            out_0 = in_0 ^ enc_0;
-                            out_1 = in_1 ^ enc_1;
-                            out_2 = in_2 ^ enc_2;
-                            out_3 = in_3 ^ enc_3;
-                            if(last_tx_offset != 128)
-                                out_3.range(127, last_tx_offset) = 0;
-				            out.data.range(127,   0) = out_0;
-				            out.data.range(255, 128) = out_1;
-				            out.data.range(383, 256) = out_2;
-				            out.data.range(511, 384) = out_3;
-                            break;
-                        default:
-                            out.data = 0;
-                            break;
-                    }
-                    out.last = last;
-                    out.keep = keepReg.range(AXIS_KEEP_WIDTH - 1, 0);
-                    outStrm.write(out);
-                    // call to authenticate here? 
-                    authenticate<(/* padded cipher text length */ + /*padded AAD length*/ + 128), TAG_LENGTH, 128> authenticator; // TEST_PKT_NUM*512 gives total packet size?
-                    // get hashSubKey (encrypted 0 block)
-                    cipher_0.process(zeroBlock, *key, hashSubKey);
-                    authenticator.process(/*{padded CT, padded AAD,64'len(AAD), 64'len(CT)}*/, hashSubKey, *key, j_0, authTag);
-                    // outstream the tag? 
-                }
-            }
-		    else{
-			    if (send) {
-				    in_0 = workReg.range(127, 0);
-				    in_1 = workReg.range(255, 128);
-				    in_2 = workReg.range(383, 256);
-				    in_3 = workReg.range(511, 384);
-				    cipher_0.process(Vi_1, *key, enc_0);
-				    cipher_1.process(Vi_1 + 1, *key, enc_1);
-				    cipher_2.process(Vi_1 + 2, *key, enc_2);
-				    cipher_3.process(Vi_1 + 3, *key, enc_3);
-                    out_0 = in_0 ^ enc_0;
-                    out_1 = in_1 ^ enc_1;
-                    out_2 = in_2 ^ enc_2;
-                    out_3 = in_3 ^ enc_3;
-				    out.data.range(127,   0) = out_0;
-				    out.data.range(255, 128) = out_1;
-				    out.data.range(383, 256) = out_2;
-				    out.data.range(511, 384) = out_3;
-		    		out.last = last;
-			    	out.keep = keepReg.range(AXIS_KEEP_WIDTH - 1, 0);
-				    outStrm.write(out);
-			    }
-		    }
-		    if (last){
-#ifdef __SMARTNIC_PKT_FWD_DEBUG__
-			    num_pkt++;
-#endif
-			    exit = true;
-		    }
-        }
-    }
-}  
-
-
-
-
-static void GCM_writePacket(hls::stream<ap_uint<AXIS_DATA_WIDTH + 1> >& inStrm,
-                        hls::stream<ap_uint<AXIS_KEEP_WIDTH> >& keepStrm,
-                        hls::stream<ap_axiu<AXIS_DATA_WIDTH, 0, 0, 0> >& outStrm) {
-    bool last;
-    bool exit;
-    bool send;
-    // test key
-    ap_uint<8> keyArr[16] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07,
-                             0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f};
-
-
-    ap_uint<128>* key = (ap_uint<128>*)keyArr;
-    // if ACT_ID_INSERT_FROM_TABLE happens and (total_len % AXIS_DATA_WIDTH / 8) equals to 0 or (AXIS_DATA_WIDTH / 8
-    // -
-    // 1),
-    // the packet overflows to a new transfer, then the residual bytes should be emitted without reading in new
-    // packet.
-    bool readEnable;
-    // additional 16 bit for ACT_ID_INSERT_FROM_TABLE
-    ap_uint<AXIS_DATA_WIDTH> workReg;
-    ap_uint<AXIS_DATA_WIDTH> writeReg;
-    ap_uint<TEST_PKT_NUM*512> encryptReg;   // save partial encrypted output on each stream update
-    ap_uint<128> hashSubKey; 
-    ap_uint<128> zeroBlock = 0; 
-    ap_uint<TAG_LENGTH> authTag; 
-    ap_uint<128> zero_block; 
-
-    xf::security::aesEnc<128> cipher_0;	
-
-    
-    cipher_0.updateKey(*key);
-
-
-    zero_block = 0; 
-    cipher_0.updateKey(*key); //correct?
-    cipher_0.process(zero_block, *key, hashSubKey);
-
-    int num_strm;
-#ifdef __SMARTNIC_PKT_FWD_DEBUG__
-    ap_uint<128> num_pkt = 0;
-    while (num_pkt < TEST_PKT_NUM)
-#else
-    while (1)
-#endif
-    {
-#pragma HLS loop_flatten off
-#pragma HLS pipeline off
-        ap_uint<128> Vi_1 = 1234;
-        ap_uint<128> J_0 = Vi_1; // pre-counter block
-        send = 1; // ctrl[0];
-        exit = false;
-        workReg = 0;
-        readEnable = true;
-	    num_strm = 0;
-	    ap_axiu<AXIS_DATA_WIDTH, 0, 0, 0> out;
-	    ap_uint<16> ip_totall;
-        ap_uint<16> last_tx_offset;
-        int last_cipher;
-PACKET_EMIT:
-while(int i =0; i < 4; ++i){
-        while (!exit) {
-#pragma HLS pipeline II = 1
-        	ap_uint<128> in_0;
-        	ap_uint<128> out_0;
-        	ap_uint<128> enc_0;
-            
-    		ap_uint<AXIS_KEEP_WIDTH> keep;
-    		ap_uint<AXIS_KEEP_WIDTH> keepReg;
-		    // read enable 
-    		if (readEnable) {
-	            ap_uint<AXIS_DATA_WIDTH + 1> in = inStrm.read();
-            	workReg.range(AXIS_DATA_WIDTH - 1, 0) = in.range(AXIS_DATA_WIDTH, 1);
-		        keep = keepStrm.read();
-                // let keep follow with the data bytes
-			    keepReg.range(AXIS_KEEP_WIDTH - 1, 0) = keep;
-			    last = in.range(0, 0);
-			    ++num_strm;
-                Vi_1 = Vi_1 + 4;
-           	}
-		    // 1 strm  = 1st hdr
-		    if (num_strm == 1){
-			    if (send) {
-			        ip_totall = getUnsigned<OFFSET_IP_TOTAL_LEN, LEN_IP_TOTAL_LEN>(workReg);
-                    last_tx_offset = (ip_totall*8 + OFFSET_IP)%512;
-                    //std::cout << "last_tx_offset " << last_tx_offset << std::endl;
-                    //std::cout << "ip totall " << ip_totall << std::endl;
-                    if (last_tx_offset <= 128 && last_tx_offset > 0){
-                        last_cipher = 0;
-                    }
-                    else if (last_tx_offset <= 256 && last_tx_offset > 0){
-                        last_cipher = 1;
-                        last_tx_offset -= 128;
-                    }
-                    else if (last_tx_offset <= 384 && last_tx_offset > 0){
-                        last_cipher = 2;
-                        last_tx_offset -= 256;
-                    }
-                    else if (last_tx_offset <= 512 && last_tx_offset > 0){
-                        last_cipher = 3;
-                        last_tx_offset -= 384;
+                    out_0 = in_0;
+                    if (i == 0){
+                        authenticator.ghash_round1(in_0.range(127,0), hashsubkey, ghash_out);
                     }
                     else{
-                        last_cipher = 3;
-                        last_tx_offset = 128;
+                        authenticator.ghash_partial_128(in_0.range(255 + i*128, 128 + i*128), ghash_out, hashsubkey, ghash_out);
                     }
-				    out.data = workReg.range(AXIS_DATA_WIDTH - 1, 0);
-				    out.keep = keepReg.range(AXIS_KEEP_WIDTH - 1, 0);
-				    out.last = last;
-				    outStrm.write(out);
-			    }
-		    }
-		    // 2nd strm = 2nd hdr (udp / tcp hdr)
-            else if (num_strm == 2 && last == false){
-                if (send) {
-                    in_0.range(127, OFFSET_PAYLOAD) = workReg.range(127, OFFSET_PAYLOAD); 
-                    in_0.range(OFFSET_PAYLOAD - 1, 0) = 0;
-                    in_1 = workReg.range(255, 128);
-                    in_2 = workReg.range(383, 256);
-                    in_3 = workReg.range(511, 384);
-                    cipher_0.process(Vi_1, *key, enc_0);
-                    cipher_1.process(Vi_1 + 1, *key, enc_1);
-                    cipher_2.process(Vi_1 + 2, *key, enc_2);
-                    cipher_3.process(Vi_1 + 3, *key, enc_3);
-                    out_0 = in_0 ^ enc_0;
-                    out_1 = in_1 ^ enc_1;
-                    out_2 = in_2 ^ enc_2;
-                    out_3 = in_3 ^ enc_3;
-                    out_0.range(OFFSET_PAYLOAD - 1, 0) = workReg.range(OFFSET_PAYLOAD - 1, 0);
-				    out.data.range(127,   0) = out_0;
-				    out.data.range(255, 128) = out_1;
-				    out.data.range(383, 256) = out_2;
-				    out.data.range(511, 384) = out_3;
-                    out.last = last;
-                    out.keep = keepReg.range(AXIS_KEEP_WIDTH - 1, 0);
-                    outStrm.write(out);
+                    i++;
                 }
-            }
-            else if (num_strm == 2 && last == true){
-                if(send){
-                    // value up to the end of UDP header
-                    in_0.range(OFFSET_PAYLOAD - 1, 0) = 0;
-                    switch(last_cipher){
-                        case 0:
-                            in_0.range(last_tx_offset - 1, OFFSET_PAYLOAD) = workReg.range(last_tx_offset - 1, OFFSET_PAYLOAD);
-                            if(last_tx_offset != 128)
-                                in_0.range(127, last_tx_offset) = 0;
-                            cipher_0.process(Vi_1, *key, enc_0);
-                            out_0 = in_0^enc_0;
-                            out_0.range(OFFSET_PAYLOAD - 1, 0) = workReg.range(OFFSET_PAYLOAD - 1, 0);
-                            if(last_tx_offset != 128)
+                if (num_strm == 2){
+                    if (!last){
+                        if(i == 0){
+                            // cipher_0.process(Vi_1, *key, enc_0);
+                            // out_0 = in_0 ^ enc_0;
+                            // what to set output to? need cipher text next iteration, not this one
+
+                            // | udp header | payload |
+                            // 0          offset
+                            out_0.range(OFFSET_PAYLOAD - 1, 0) = in_0.range(OFFSET_PAYLOAD - 1, 0);
+                            // 0 | header | payload | 127
+
+                            aadl = OFFSET_PAYLOAD - 1; 
+            
+                            // ghash: AAD padded with 0
+                            ghash_in = 0; 
+                            ghash_in.range(OFFSET_PAYLOAD -1, 0) = in_0.range(OFFSET_PAYLOAD - 1, 0);
+                            authenticator.ghash_partial_128(ghash_in, ghash_out, hashsubkey, ghash_out);
+                            
+                        } 
+                        else if(i == 3){
+                            curr_in_block = workReg.range(aadl + 383, aadl + 256);
+                            cipher_0.process(counter_block + i, *key, enc_0);
+                            out_0 = curr_in_block ^ enc_0;
+                            authenticator.ghash_partial_128(curr_in_block, ghash_out, hashsubkey, ghash_out);
+
+                            // save part of workReg that wasn't processed
+                            in_save = workReg.range(511, aadl + 384);
+                            in_save_length = 128 - aadl;
+                        }
+                        else{
+                            cipher_0.process(counter_block + i, *key, enc_0);
+                            curr_in_block = workReg.range(aadl + i*128 - 1, aadl + (i-1)*128);
+                            out_0 = curr_in_block ^ enc_0;
+                            authenticator.ghash_partial_128(curr_in_block, ghash_out, hashsubkey, ghash_out);
+                        }
+                    }
+                    if (last){
+                        if (i == last_cipher && i == 0){
+                            cipher_0.process(counter_block + i, *key, enc_0);
+                            out_0 = in_0 ^ enc_0;
+                            out_0.range(OFFSET_PAYLOAD - 1, 0) = in_0.range(OFFSET_PAYLOAD - 1, 0);
+                            out_0.range(127, last_tx_offset) = 0;
+                        }
+                        else if (i == 0){
+                            cipher_0.process(counter_block + i, *key, enc_0);
+                            out_0 = in_0 ^ enc_0;
+                            out_0.range(OFFSET_PAYLOAD - 1, 0) = in_0.range(OFFSET_PAYLOAD - 1, 0);
+                        }
+                        else{
+                            cipher_0.process(counter_block + i, *key, enc_0);
+                            out_0 = in_0 ^ enc_0;
+                            if (i == last_cipher){
                                 out_0.range(127, last_tx_offset) = 0;
-				            out.data.range(127,   0) = out_0;
-				            out.data.range(255, 128) = 0;
-				            out.data.range(383, 256) = 0;
-				            out.data.range(511, 384) = 0;
-                            break;
-                        case 1: 
-                            in_0.range(127, OFFSET_PAYLOAD) = workReg.range(127, OFFSET_PAYLOAD);
-                            in_1.range(last_tx_offset - 1, 0) = workReg.range(last_tx_offset - 1 + 128, 128);
-                            if(last_tx_offset != 128)
-                                in_1.range(127, last_tx_offset) = 0;
-                            cipher_0.process(Vi_1, *key, enc_0);
-                            cipher_1.process(Vi_1 + 1, *key, enc_1);
-                            out_0 = in_0 ^ enc_0;
-                            out_1 = in_1 ^ enc_1;
-                            out_0.range(OFFSET_PAYLOAD - 1, 0) = workReg.range(OFFSET_PAYLOAD - 1, 0);
-                            if(last_tx_offset != 128)
-                                out_1.range(127, last_tx_offset) = 0;
-				            out.data.range(127,   0) = out_0;
-				            out.data.range(255, 128) = out_1;
-				            out.data.range(383, 256) = 0;
-				            out.data.range(511, 384) = 0;
-                            break;
-                        case 2:
-                            in_0.range(127, OFFSET_PAYLOAD) = workReg.range(127, OFFSET_PAYLOAD);
-                            in_1.range(127, 0) = workReg.range(255, 128);
-                            in_2.range(last_tx_offset - 1, 0) = workReg.range(last_tx_offset - 1 + 256, 256);
-                            if(last_tx_offset != 128)
-                                in_2.range(127, last_tx_offset) = 0;
-                            cipher_0.process(Vi_1, *key, enc_0);
-                            cipher_1.process(Vi_1 + 1, *key, enc_1);
-                            cipher_2.process(Vi_1 + 2, *key, enc_2);
-                            out_0 = in_0 ^ enc_0;
-                            out_1 = in_1 ^ enc_1;
-                            out_2 = in_2 ^ enc_2;
-                            out_0.range(OFFSET_PAYLOAD - 1, 0) = workReg.range(OFFSET_PAYLOAD - 1, 0);
-                            if(last_tx_offset != 128)
-                                out_2.range(127, last_tx_offset) = 0;
-				            out.data.range(127,   0) = out_0;
-				            out.data.range(255, 128) = out_1;
-				            out.data.range(383, 256) = out_2;
-				            out.data.range(511, 384) = 0;
-                            break;
-                        case 3:
-                            in_0.range(127, OFFSET_PAYLOAD) = workReg.range(127, OFFSET_PAYLOAD);
-                            in_1.range(127, 0) = workReg.range(255, 128);
-                            in_2.range(127, 0) = workReg.range(383, 256);
-                            in_3.range(last_tx_offset - 1, 0) = workReg.range(last_tx_offset - 1 + 384, 384);
-                            if(last_tx_offset != 128)
-                                in_3.range(127, last_tx_offset) = 0;
-                            cipher_0.process(Vi_1, *key, enc_0);
-                            cipher_1.process(Vi_1 + 1, *key, enc_1);
-                            cipher_2.process(Vi_1 + 2, *key, enc_2);
-                            cipher_3.process(Vi_1 + 3, *key, enc_3);
-                            out_0 = in_0 ^ enc_0;
-                            out_1 = in_1 ^ enc_1;
-                            out_2 = in_2 ^ enc_2;
-                            out_3 = in_3 ^ enc_3;
-                            out_0.range(OFFSET_PAYLOAD - 1, 0) = workReg.range(OFFSET_PAYLOAD - 1, 0);
-                            if(last_tx_offset != 128)
-                                out_3.range(127, last_tx_offset) = 0;
-				            out.data.range(127,   0) = out_0;
-				            out.data.range(255, 128) = out_1;
-				            out.data.range(383, 256) = out_2;
-				            out.data.range(511, 384) = out_3;
-                            break;
-                        default:
-                            out.data = 0;
-                            break;
+                            }
+                        }
                     }
-                    out.last = last;
-                    out.keep = keepReg.range(AXIS_KEEP_WIDTH - 1, 0);
-                    outStrm.write(out);
                 }
-            }
-            else if (last == true){
-                if (send) {
-                    switch(last_cipher){
-                        case 0:
-                            in_0.range(last_tx_offset - 1, 0) = workReg.range(last_tx_offset - 1, 0);
-                            if(last_tx_offset != 0)
-                                in_0.range(127, last_tx_offset) = 0;
-                            cipher_0.process(Vi_1, *key, enc_0);
-                            out_0 = in_0^enc_0;
-                            if(last_tx_offset != 128)
-                                out_0.range(127, last_tx_offset) = 0;
-				            out.data.range(127,   0) = out_0;
-				            out.data.range(255, 128) = 0;
-				            out.data.range(383, 256) = 0;
-				            out.data.range(511, 384) = 0;
-                            break;
-                        case 1: 
-                            in_0.range(127, 0) = workReg.range(127, 0);
-                            in_1.range(last_tx_offset - 1, 0) = workReg.range(last_tx_offset -1 + 128, 128);
-                            if(last_tx_offset != 128)
-                                in_1.range(127, last_tx_offset) = 0;
-                            cipher_0.process(Vi_1, *key, enc_0);
-                            cipher_1.process(Vi_1 + 1, *key, enc_1);
-                            out_0 = in_0 ^ enc_0;
-                            out_1 = in_1 ^ enc_1;
-                            if(last_tx_offset != 128)
-                                out_1.range(127, last_tx_offset) = 0;
-				            out.data.range(127,   0) = out_0;
-				            out.data.range(255, 128) = out_1;
-				            out.data.range(383, 256) = 0;
-				            out.data.range(511, 384) = 0;
-                            break;
-                        case 2:
-                            in_0 = workReg.range(127, 0);
-                            in_1 = workReg.range(255, 128);
-                            in_2.range(last_tx_offset - 1, 0) = workReg.range(last_tx_offset - 1 + 256, 256);
-                            if(last_tx_offset != 128)
-                                in_2.range(127, last_tx_offset) = 0;
-                            cipher_0.process(Vi_1, *key, enc_0);
-                            cipher_1.process(Vi_1 + 1, *key, enc_1);
-                            cipher_2.process(Vi_1 + 2, *key, enc_2);
-                            out_0 = in_0 ^ enc_0;
-                            out_1 = in_1 ^ enc_1;
-                            out_2 = in_2 ^ enc_2;
-                            if(last_tx_offset != 128)
-                                out_2.range(127, last_tx_offset) = 0;
-				            out.data.range(127,   0) = out_0;
-				            out.data.range(255, 128) = out_1;
-				            out.data.range(383, 256) = out_2;
-				            out.data.range(511, 384) = 0;
-                            break;
-                        case 3:
-                            in_0 = workReg.range(127, 0);
-                            in_1 = workReg.range(255, 128);
-                            in_2 = workReg.range(383, 256);
-                            in_3.range(last_tx_offset - 1, 0) = workReg.range(last_tx_offset - 1 + 384, 384);
-                            if(last_tx_offset != 128)
-                                in_3.range(127, last_tx_offset) = 0;
-                            cipher_0.process(Vi_1, *key, enc_0);
-                            cipher_1.process(Vi_1 + 1, *key, enc_1);
-                            cipher_2.process(Vi_1 + 2, *key, enc_2);
-                            cipher_3.process(Vi_1 + 3, *key, enc_3);
-                            out_0 = in_0 ^ enc_0;
-                            out_1 = in_1 ^ enc_1;
-                            out_2 = in_2 ^ enc_2;
-                            out_3 = in_3 ^ enc_3;
-                            if(last_tx_offset != 128)
-                                out_3.range(127, last_tx_offset) = 0;
-				            out.data.range(127,   0) = out_0;
-				            out.data.range(255, 128) = out_1;
-				            out.data.range(383, 256) = out_2;
-				            out.data.range(511, 384) = out_3;
-                            break;
-                        default:
-                            out.data = 0;
-                            break;
+                else if (last == true){
+                    if (last_cipher == i){
+                        cipher_0.process(counter_block + i, *key, enc_0);
+                        out_0 = in_0 ^ enc_0;
+                        out_0.range(127, last_tx_offset) = 0;
                     }
-                    out.last = last;
-                    out.keep = keepReg.range(AXIS_KEEP_WIDTH - 1, 0);
-                    outStrm.write(out);
-                    // call to authenticate here? 
-                    authenticate<(/* padded cipher text length */ + /*padded AAD length*/ + 128), TAG_LENGTH, 128> authenticator; // TEST_PKT_NUM*512 gives total packet size?
-                    // get hashSubKey (encrypted 0 block)
-                    cipher_0.process(zeroBlock, *key, hashSubKey);
-                    authenticator.process(/*{padded CT, padded AAD,64'len(AAD), 64'len(CT)}*/, hashSubKey, *key, j_0, authTag);
-                    // outstream the tag? 
+                    else{
+                        cipher_0.process(counter_block + i, *key, enc_0);
+                        out_0 = in_0 ^ enc_0;
+                    }
                 }
+                else{   // num_stream not 1 or 2 && last == false
+                    if(i==0) {
+                        new_in_save_length = 128 - in_save_length;
+                        curr_in_block = (in_save.range(in_save_length-1, 0), workReg.range(new_in_save_length-1,0));
+
+                        cipher_0.process(counter_block + i, *key, enc_0);
+                        out_0 = curr_in_block ^ enc_0;
+
+                        authenticator.ghash_partial_128(curr_in_block, ghash_out, hashsubkey, ghash_out);
+                        in_save_length = new_in_save_length; 
+                    } else if(i == 3) {
+                        curr_in_block = workReg.range(in_save_length + 383, in_save_length + 256);
+
+                        cipher_0.process(counter_block + i, *key, enc_0);
+                        out_0 = curr_in_block ^ enc_0;
+                        authenticator.ghash_partial_128(curr_in_block, ghash_out, hashsubkey, ghash_out);
+
+                        in_save.range(in_save_length-1, 0) = workReg.range(511, in_save_length + 384);
+                    } else {
+                        curr_in_block = workReg.range(in_save_length + i*128 - 1, in_save_length + (i-1)*128);
+
+                        cipher_0.process(counter_block + i, *key, enc_0);
+                        out_0 = curr_in_block ^ enc_0;
+
+                        authenticator.ghash_partial_128(curr_in_block, ghash_out, hashsubkey, ghash_out);
+                    }
+                    
+                }
+                
+                // write to out 
+                out.data.range(i*128 + 127, i*128) = out_0;
             }
-		    else{
-			    if (send) {
-				    in_0 = workReg.range(127, 0);
-				    in_1 = workReg.range(255, 128);
-				    in_2 = workReg.range(383, 256);
-				    in_3 = workReg.range(511, 384);
-				    cipher_0.process(Vi_1, *key, enc_0);
-				    cipher_1.process(Vi_1 + 1, *key, enc_1);
-				    cipher_2.process(Vi_1 + 2, *key, enc_2);
-				    cipher_3.process(Vi_1 + 3, *key, enc_3);
-                    out_0 = in_0 ^ enc_0;
-                    out_1 = in_1 ^ enc_1;
-                    out_2 = in_2 ^ enc_2;
-                    out_3 = in_3 ^ enc_3;
-				    out.data.range(127,   0) = out_0;
-				    out.data.range(255, 128) = out_1;
-				    out.data.range(383, 256) = out_2;
-				    out.data.range(511, 384) = out_3;
-		    		out.last = last;
-			    	out.keep = keepReg.range(AXIS_KEEP_WIDTH - 1, 0);
-				    outStrm.write(out);
-			    }
-		    }
+            out.last = last;
+            out.keep = keepReg(AXIS_KEEP_WIDTH - 1, 0);
+            outStrm.write(out);
 		    if (last){
 #ifdef __SMARTNIC_PKT_FWD_DEBUG__
 			    num_pkt++;
@@ -1011,7 +589,6 @@ while(int i =0; i < 4; ++i){
 			    exit = true;
 		    }
         }
-    }
     }
 }  
 /**
@@ -1026,7 +603,7 @@ while(int i =0; i < 4; ++i){
  *
  */
 
-extern "C" void gcm_unified_send(uint16_t table[256],
+extern "C" void ctr_unified_send(uint16_t table[256],
                         // XXX: for HLS to create writable reg in AXI-MM, udpDestPort must be an array.
                         uint16_t udpDestPort[4],
                         uint32_t latch[16],
@@ -1060,8 +637,6 @@ extern "C" void gcm_unified_send(uint16_t table[256],
 #pragma HLS stream variable = keepStrm depth = 32
 #pragma HLS resource variable = keepStrm core = FIFO_SRL
     dupStrm(inStrm, dup2Strm, keepStrm);
-    // test cam
-    // cam_test(dup4Strm);
-    //analyzeHeader(table, udpDestPort, dup1Strm, ctrlStrm);
-    writePacket(dup2Strm, keepStrm, outStrm);
+
+    stream_128_CTR(dup2Strm, keepStrm, outStrm);
 }

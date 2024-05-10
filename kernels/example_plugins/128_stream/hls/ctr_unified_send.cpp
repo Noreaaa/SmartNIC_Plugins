@@ -34,53 +34,53 @@ enum AnalyzeState { LoadHeader = 0, AnalyzeHeader, ReadRest };
  * @param inStrm input AXI stream
  * @param outStrm output AXI stream 
 */
-static void round_robin_PE(int number, 
-hls::stream<ap_uint<AXIS_DATA_WIDTH + 1> >& inStrm,
-hls::stream<ap_uint<AXIS_DATA_WIDTH + 1> >& outStrm) {
-    // first to analyze the header check if it is a new packet or not
-    // then round robin the PE
-
-    bool last = false; 
-    int curr_PE = 0;
-    AnalyzeState currState = LoadHeader;
-    AnalyzeState nextState;
-    ap_uint<AXIS_DATA_WIDTH> currReg;
-    ap_uint<AXIS_DATA_WIDTH> prevReg;
-    
-    while (1)
-    {
-#pragma HLS pipeline II = 1
-        ap_uint<AXIS_DATA_WIDTH + 1> in;
-        if (inStrm.read_nb(in)) {
-            currReg = in.range(AXIS_DATA_WIDTH, 1);
-            last = in[0];
-            switch (currState) {
-                case LoadHeader:
-                    nextState = AnalyzeHeader;
-                    break;
-                case AnalyzeHeader:
-                    if (last) {
-                        nextState = LoadHeader;
-                    } else {
-                        nextState = ReadRest;
-                    }
-                    break;
-                case ReadRest:
-                    if (last) {
-                        nextState = LoadHeader;
-                    } else {
-                        nextState = ReadRest;
-                    }
-                    break;
-            }
-            
-            for (int i = 0; i < number; i++){
-                // round robin the PE
-                stream_CTR(inStrm)
-            }
-        }
-    }
-}
+//static void round_robin_PE(int number, 
+//hls::stream<ap_uint<AXIS_DATA_WIDTH + 1> >& inStrm,
+//hls::stream<ap_uint<AXIS_DATA_WIDTH + 1> >& outStrm) {
+//    // first to analyze the header check if it is a new packet or not
+//    // then round robin the PE
+//
+//    bool last = false; 
+//    int curr_PE = 0;
+//    AnalyzeState currState = LoadHeader;
+//    AnalyzeState nextState;
+//    ap_uint<AXIS_DATA_WIDTH> currReg;
+//    ap_uint<AXIS_DATA_WIDTH> prevReg;
+//    
+//    while (1)
+//    {
+//#pragma HLS pipeline II = 1
+//        ap_uint<AXIS_DATA_WIDTH + 1> in;
+//        if (inStrm.read_nb(in)) {
+//            currReg = in.range(AXIS_DATA_WIDTH, 1);
+//            last = in[0];
+//            switch (currState) {
+//                case LoadHeader:
+//                    nextState = AnalyzeHeader;
+//                    break;
+//                case AnalyzeHeader:
+//                    if (last) {
+//                        nextState = LoadHeader;
+//                    } else {
+//                        nextState = ReadRest;
+//                    }
+//                    break;
+//                case ReadRest:
+//                    if (last) {
+//                        nextState = LoadHeader;
+//                    } else {
+//                        nextState = ReadRest;
+//                    }
+//                    break;
+//            }
+//            
+//            for (int i = 0; i < number; i++){
+//                // round robin the PE
+//                stream_CTR(inStrm)
+//            }
+//        }
+//    }
+//}
 
 
 /**
@@ -228,104 +228,104 @@ void setUnsigned(ap_uint<WI>& word, const ap_uint<WV>& value) {
  * modify, bit[0] send.
  *
  */
-static void analyzeHeader(hls::stream<ap_uint<AXIS_DATA_WIDTH + 1> >& inStrm,
-                          hls::stream<ap_uint<20> >& ctrlStrm) {
-#if __cplusplus >= 201103L
-    static_assert(AXIS_DATA_WIDTH == 512, "analyzeHeader assumes AXI width is 512bit");
-#endif
-    bool last = false;
-    AnalyzeState currState = LoadHeader;
-    AnalyzeState nextState;
-    // registers for buffering header
-    ap_uint<AXIS_DATA_WIDTH> currReg;
-    ap_uint<AXIS_DATA_WIDTH> prevReg;
-    bool send;
-    ap_uint<LEN_META_CH_LEN> residualByte;
-    ap_uint<20> ctrl;
-    uint8_t actID, tableKey;
-#ifdef __SMARTNIC_PKT_FWD_DEBUG__
-    int num_pkt = 0;
-LOOP_ANALYZE_HEADER:
-    while (num_pkt < TEST_PKT_NUM)
-#else
-LOOP_ANALYZE_HEADER:
-    while (1)
-#endif
-    {
-#pragma HLS pipeline II = 1
-        ap_uint<AXIS_DATA_WIDTH + 1> in;
-        if (inStrm.read_nb(in)) {
-            currReg = in.range(AXIS_DATA_WIDTH, 1);
-            last = in[0];
-            switch (currState) {
-                case LoadHeader:
-                    nextState = AnalyzeHeader;
-                    // reset internal state flags
-                    send = false;
-                    break;
-                case AnalyzeHeader:
-                    // restart loading header if last
-                    if (last) {
-                        nextState = LoadHeader;
-#ifdef __SMARTNIC_PKT_FWD_DEBUG__
-                        num_pkt++;
-#endif
-                    } else {
-                        nextState = ReadRest;
-                    }
-// valid packet?
-#if !defined(__SYNTHESIS__) && __SMARTNIC_PKT_FWD_DEBUG__ > 1
-                    std::cout << "\nEther type = " << std::hex
-                              << getUnsigned<OFFSET_ETHER_TYPE, LEN_ETHER_TYPE>(prevReg) << std::dec << std::endl;
-                    std::cout << "IP version = " << getUnsigned<OFFSET_IP_VERSION, LEN_IP_VERSION>(prevReg)
-                              << std::endl;
-                    std::cout << "IP header length = " << getUnsigned<OFFSET_IP_HEADER_LEN, LEN_IP_HEADER_LEN>(prevReg)
-                              << std::endl;
-                    std::cout << "IP protocol = " << getUnsigned<OFFSET_IP_PROTOCOL, LEN_IP_PROTOCOL>(prevReg)
-                              << std::endl;
-                    std::cout << "UDP destination port = " << std::hex
-                              << getUnsigned<OFFSET_UDP_DEST_PORT, LEN_UDP_DEST_PORT>(currReg) << std::dec << std::endl;
-#endif
-                    if (getUnsigned<OFFSET_ETHER_TYPE, LEN_ETHER_TYPE>(prevReg) == MATCH_ETHER_TYPE &&
-                        getUnsigned<OFFSET_IP_VERSION, LEN_IP_VERSION>(prevReg) == MATCH_IP_VERSION &&
-                        getUnsigned<OFFSET_IP_HEADER_LEN, LEN_IP_HEADER_LEN>(prevReg) == MATCH_IP_HEADER_LEN &&
-                        getUnsigned<OFFSET_IP_PROTOCOL, LEN_IP_PROTOCOL>(prevReg) == MATCH_IP_PROTOCOL &&
-                        getUnsigned<OFFSET_UDP_DEST_PORT, LEN_UDP_DEST_PORT>(currReg) == udpDestPort[0]) {
-#if !defined(__SYNTHESIS__) && __SMARTNIC_PKT_FWD_DEBUG__ > 1
-                        std::cout << ">>> Action ID = " << actID << std::endl;
-                        std::cout << ">>> Table Key = " << tableKey << std::endl;
-#endif
-                        send = true;
-                    } else {
-                        send = true;
-                    }
-#if !defined(__SYNTHESIS__) && __SMARTNIC_PKT_FWD_DEBUG__ > 1
-                    std::cout << "send: " << send << "\nmodify: " << modify << "\ninsert: " << insert
-                              << "\noverflow: " << transferOverflow << std::endl;
-#endif
-                    ctrl[0] = send;
-                    ctrl.range(19, 1) = table[tableKey];
-                    ctrlStrm.write(ctrl);
-                    break;
-                case ReadRest:
-                    if (last) {
-                        nextState = LoadHeader;
-#ifdef __SMARTNIC_PKT_FWD_DEBUG__
-                        num_pkt++;
-#endif
-                    }
-                    break;
-                // in exception, reset the state machine
-                default:
-                    nextState = LoadHeader;
-            }
-            // shift working registers
-            prevReg = currReg;
-            // update state
-            currState = nextState;
-        }
-    }
-}
+//static void analyzeHeader(hls::stream<ap_uint<AXIS_DATA_WIDTH + 1> >& inStrm,
+//                          hls::stream<ap_uint<20> >& ctrlStrm) {
+//#if __cplusplus >= 201103L
+//    static_assert(AXIS_DATA_WIDTH == 512, "analyzeHeader assumes AXI width is 512bit");
+//#endif
+//    bool last = false;
+//    AnalyzeState currState = LoadHeader;
+//    AnalyzeState nextState;
+//    // registers for buffering header
+//    ap_uint<AXIS_DATA_WIDTH> currReg;
+//    ap_uint<AXIS_DATA_WIDTH> prevReg;
+//    bool send;
+//    ap_uint<LEN_META_CH_LEN> residualByte;
+//    ap_uint<20> ctrl;
+//    uint8_t actID, tableKey;
+//#ifdef __SMARTNIC_PKT_FWD_DEBUG__
+//    int num_pkt = 0;
+//LOOP_ANALYZE_HEADER:
+//    while (num_pkt < TEST_PKT_NUM)
+//#else
+//LOOP_ANALYZE_HEADER:
+//    while (1)
+//#endif
+//    {
+//#pragma HLS pipeline II = 1
+//        ap_uint<AXIS_DATA_WIDTH + 1> in;
+//        if (inStrm.read_nb(in)) {
+//            currReg = in.range(AXIS_DATA_WIDTH, 1);
+//            last = in[0];
+//            switch (currState) {
+//                case LoadHeader:
+//                    nextState = AnalyzeHeader;
+//                    // reset internal state flags
+//                    send = false;
+//                    break;
+//                case AnalyzeHeader:
+//                    // restart loading header if last
+//                    if (last) {
+//                        nextState = LoadHeader;
+//#ifdef __SMARTNIC_PKT_FWD_DEBUG__
+//                        num_pkt++;
+//#endif
+//                    } else {
+//                        nextState = ReadRest;
+//                    }
+//// valid packet?
+//#if !defined(__SYNTHESIS__) && __SMARTNIC_PKT_FWD_DEBUG__ > 1
+//                    std::cout << "\nEther type = " << std::hex
+//                              << getUnsigned<OFFSET_ETHER_TYPE, LEN_ETHER_TYPE>(prevReg) << std::dec << std::endl;
+//                    std::cout << "IP version = " << getUnsigned<OFFSET_IP_VERSION, LEN_IP_VERSION>(prevReg)
+//                              << std::endl;
+//                    std::cout << "IP header length = " << getUnsigned<OFFSET_IP_HEADER_LEN, LEN_IP_HEADER_LEN>(prevReg)
+//                              << std::endl;
+//                    std::cout << "IP protocol = " << getUnsigned<OFFSET_IP_PROTOCOL, LEN_IP_PROTOCOL>(prevReg)
+//                              << std::endl;
+//                    std::cout << "UDP destination port = " << std::hex
+//                              << getUnsigned<OFFSET_UDP_DEST_PORT, LEN_UDP_DEST_PORT>(currReg) << std::dec << std::endl;
+//#endif
+//                    if (getUnsigned<OFFSET_ETHER_TYPE, LEN_ETHER_TYPE>(prevReg) == MATCH_ETHER_TYPE &&
+//                        getUnsigned<OFFSET_IP_VERSION, LEN_IP_VERSION>(prevReg) == MATCH_IP_VERSION &&
+//                        getUnsigned<OFFSET_IP_HEADER_LEN, LEN_IP_HEADER_LEN>(prevReg) == MATCH_IP_HEADER_LEN &&
+//                        getUnsigned<OFFSET_IP_PROTOCOL, LEN_IP_PROTOCOL>(prevReg) == MATCH_IP_PROTOCOL &&
+//                        getUnsigned<OFFSET_UDP_DEST_PORT, LEN_UDP_DEST_PORT>(currReg) == udpDestPort[0]) {
+//#if !defined(__SYNTHESIS__) && __SMARTNIC_PKT_FWD_DEBUG__ > 1
+//                        std::cout << ">>> Action ID = " << actID << std::endl;
+//                        std::cout << ">>> Table Key = " << tableKey << std::endl;
+//#endif
+//                        send = true;
+//                    } else {
+//                        send = true;
+//                    }
+//#if !defined(__SYNTHESIS__) && __SMARTNIC_PKT_FWD_DEBUG__ > 1
+//                    std::cout << "send: " << send << "\nmodify: " << modify << "\ninsert: " << insert
+//                              << "\noverflow: " << transferOverflow << std::endl;
+//#endif
+//                    ctrl[0] = send;
+//                    ctrl.range(19, 1) = table[tableKey];
+//                    ctrlStrm.write(ctrl);
+//                    break;
+//                case ReadRest:
+//                    if (last) {
+//                        nextState = LoadHeader;
+//#ifdef __SMARTNIC_PKT_FWD_DEBUG__
+//                        num_pkt++;
+//#endif
+//                    }
+//                    break;
+//                // in exception, reset the state machine
+//                default:
+//                    nextState = LoadHeader;
+//            }
+//            // shift working registers
+//            prevReg = currReg;
+//            // update state
+//            currState = nextState;
+//        }
+//    }
+//}
 #define ADD_1C(result, a, b)\
 {\
 	ap_uint<17> add_1c = (ap_uint<17>)(a) + (ap_uint<17>)(b);\
@@ -456,7 +456,7 @@ PACKET_EMIT:
                         if(i == 0){
                             cipher_0.process(Vi_1, *key, enc_0);
                             out_0 = in_0 ^ enc_0;
-                            out_0.range(OFFSET_PAYLOAD - 1, 0) = in_0.range(OFFSET_PAYLOAD - 1, 0);
+                           // out_0.range(OFFSET_PAYLOAD - 1, 0) = in_0.range(OFFSET_PAYLOAD - 1, 0);
 
                         }
                         else{
@@ -487,8 +487,8 @@ PACKET_EMIT:
                 }
                 else if (last == true){
                     if (last_cipher == i){
-                        cihper_0.process(Vi_1, *key, enc_0);
-                        out = in_0 ^ enc_0;
+                        cipher_0.process(Vi_1, *key, enc_0);
+                        out_0 = in_0 ^ enc_0;
                         out_0.range(127, last_tx_offset) = 0;
                     }
                     else{
@@ -500,7 +500,9 @@ PACKET_EMIT:
                     cipher_0.process(Vi_1, *key, enc_0);
                     out_0 = in_0 ^ enc_0;
                 }
+                // to do 
 
+                
                 // write to out 
                 out.data.range(i*128 + 127, i*128) = out_0;
             }
