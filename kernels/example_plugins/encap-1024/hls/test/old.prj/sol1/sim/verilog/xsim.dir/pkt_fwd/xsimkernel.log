@@ -1,7 +1,0 @@
-Running: xsim.dir/pkt_fwd/xsimk -simmode gui -wdb pkt_fwd.wdb -simrunnum 0 -socket 51313
-Design successfully loaded
-Design Loading Memory Usage: 29516 KB (Peak: 29524 KB)
-Design Loading CPU Usage: 0 ms
-Simulation completed
-Simulation Memory Usage: 116580 KB (Peak: 168784 KB)
-Simulation CPU Usage: 50 ms

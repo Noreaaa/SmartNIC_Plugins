@@ -1,1 +1,0 @@
-set ::AESL_AUTOSIM::gTopFileName /home/billdai2/kernels/example_plugins/encap-128/hls/test/pkt_fwd.prj/sol1/./sim/autowrap/testbench/pkt_fwd.cpp_pre.cpp.tb.cpp

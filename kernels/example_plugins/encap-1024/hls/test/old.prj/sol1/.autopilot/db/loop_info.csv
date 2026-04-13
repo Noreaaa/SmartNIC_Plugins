@@ -1,3 +1,0 @@
-dupStrm_U0,LOOP_DUP_STRM,upc_loop_status1.csv
-writePacket_U0,VITIS_LOOP_198_1,seq_loop_status1.csv
-writePacket_U0.grp_writePacket_Pipeline_PACKET_EMIT_fu_76,PACKET_EMIT,upc_loop_status2.csv

@@ -1,26 +1,35 @@
-# SmartNIC Plugin Developer Kit
+# SN1000 SmartNIC Plugins Repo
 
-Plugins are custom streaming processors written in RTL, P4 or HLS, and built using
-Vitis. They can be connected to the data path to provide extra functionality such
-as new features, support for new protocols, or application-specific processors and
-offloads.
+## Introduction
 
-The PDK is a toolkit to aid in the development of SmartNIC plugins. It also
-contains a number of example plugins.
+These Plugins are custom streaming processors written in HLS, and built using Vitis. The plugins are designed to be implemented on SN1000 SmartNIC board on the plugin (PL) region. Currently contains 2 plugins, one is AES-128 encryption-decryption in CTR mode, the other is a VXLAN parser. 
+
 
 ## Contents
+
+## Requirements
+
+The AMD Alveo™ SN1000 Accelerator Card
+Vivado HLS 2020.2
+Vitis HLS 2020.2
+
+## ### How to Use/Build
+
+The plugins required a metadata to define which part of the plugin region they should stay, the meata is stored in a subdirectory `meta` of the main plugin directory.
+Then Bitstream can be generated using Vitis HLS. To load on the SN1000 board 
 
 ### Metadata build
 Plugins should store their metadata in a subdirectory `meta` of the
 main plugin directory.
 
-The PDK provides a script and headers to compile it, and a Makefile
+The  script and headers to compile it, and a Makefile
 target to wrap them for convenience:
 ```
 make -C /path/to/pdk PLUGIN=/path/to/my/plugin meta
 ```
 
 This will generate a metadata binary for your plugin in `/path/to/my/plugin/build/`
+
 
 ### XCLBIN build
 Building the xclbin is done in two stages:
@@ -34,7 +43,7 @@ specified in the variable `$(XCLBIN)`.
 
 To build the plugin:
 ```
-make -C /path/to/pdk PLUGIN=/path/to/my/plugin xclbin
+make -C . PLUGIN=/path/to/my/plugin xclbin
 ```
 This will generate the raw and metadata-embedded xclbins in:
 ```
@@ -46,38 +55,55 @@ The makefile uses `xclbinutil` to produce the metadata-embedded xclbin.  By
 default, this program is picked up from the PATH environment variable. This can
 be overridden when invoking make as follows:
 ```
-make -C /path/to/pdk PLUGIN=/path/to/my/plugin XCLBINUTIL=/path/to/xclbinutil xclbin
+make -C . PLUGIN=/path/to/my/plugin XCLBINUTIL=/path/to/xclbinutil xclbin
+```
+### program the board 
+
+To load a plugin, make sure SN1000 SmartNIC is properly set up and decide its interface name.
+
+Get status of all existing plugins:
+```
+xnpradmin ioctl=<interface> status plugin
 ```
 
-#### XCLBIN Helper scripts
+Disable all existing plugin extensions:
+```
+xnpradmin ioctl=<interface> disable all
+```
 
-The PDK provides some helper scripts that plugin xclbin Makefiles may
+Load a new plugin:
+```
+xnpradmin ioctl=<interface> program <plugin>.xclbin
+```
+
+enable the loaded plugins:
+```
+xnpradmin ioctl=<interface> enable all
+```
+
+you can also enable a single plugin by specifying uuid shown in status:
+```
+xnpradmin ioctl=<interface> <uuid>
+```
+
+### XCLBIN Helper scripts
+
+The helper scripts that plugin xclbin Makefiles may
 wish to use:
 
 ```
 common/scripts/generate_plugin_xo.tcl
-common/scripts/p4_to_ip.tcl
 ```
 
-See `example_plugins/rfc781demo/Makefile` for an example of how to integrate
-these into the plugin build workflow.
+## License
 
-### Host app build
-Some plugins need a host application to configure them. By convention this
-should live in a subdirectory `host` of the main plugin directory.
+This project includes code adapted from the Xilinx SmartNIC Plugin Developer Kit.
 
-To allow the PDK to compile the host app, it should have a Makefile which
-can be included by the top-level PDK Makefile, and have a target `host`
-which will compile the host application(s) into the directory specified by
-${BUILD_DIR}.
+Original work:
+Copyright (c) 2021, Xilinx Inc.
 
-To compile the host app run
-```
-make -C /path/to/pdk PLUGIN=/path/to/my/plugin host
-```
-This will build the host app and place it in `/path/to/my/plugin/build/`
+Licensed under the Apache License, Version 2.0.
+You may obtain a copy of the License at:
+http://www.apache.org/licenses/LICENSE-2.0
 
-For an example see
-```
-example_plugins/rfc781demo/host/Makefile
-```
+Modifications have been made to the original code.
