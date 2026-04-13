@@ -4,16 +4,15 @@
 
 These Plugins are custom streaming processors written in HLS, and built using Vitis. The plugins are designed to be implemented on SN1000 SmartNIC board on the plugin (PL) region. Currently contains 2 plugins, one is AES-128 encryption-decryption in CTR mode, the other is a VXLAN parser. 
 
-
-## Contents
-
 ## Requirements
 
 The AMD Alveo™ SN1000 Accelerator Card
+
 Vivado HLS 2020.2
+
 Vitis HLS 2020.2
 
-## ### How to Use/Build
+##  How to Use/Build
 
 The plugins required a metadata to define which part of the plugin region they should stay, the meata is stored in a subdirectory `meta` of the main plugin directory.
 Then Bitstream can be generated using Vitis HLS. To load on the SN1000 board 
