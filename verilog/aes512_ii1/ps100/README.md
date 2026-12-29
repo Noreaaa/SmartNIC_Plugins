@@ -34,7 +34,29 @@ Vivado 2025.1 targeted xc7z020clg400-1. These numbers include stimulus and refer
 | BRAM tiles | 91 (65%) |
 | [Routing errors](reports/route.rpt) | 0 |
 
-The [longest path](reports/paths.rpt) runs from key bit x[27] to a lane 2 S-box address input. Routing accounts for 7.767 ns of its 8.285 ns data delay at fanout 12. The [largest fanouts](reports/after.rpt) are JTAG snapshot control (456), capture (444) and AES stage enables (161). Compare the [100 MHz](reports/fan100.csv) and [75 MHz](reports/fan75.csv) path slack tables. Their pin counts include the driver. Empty slack means no timed path was returned. The earlier 75 MHz diagnostic power estimate applies only to that build.
+The [longest path](reports/paths.rpt) runs from key bit x[27] to a lane 2 S-box address input. Routing accounts for 7.767 ns of its 8.285 ns data delay at fanout 12. The [largest fanouts](reports/after.rpt) are JTAG snapshot control (456), capture (444) and AES stage enables (161). Compare the [100 MHz](reports/fan100.csv) and [75 MHz](reports/fan75.csv) path slack tables. Their pin counts include the driver. Empty slack means no timed path was returned.
+
+## Estimated power and energy
+
+Vivado 2025.1 analyzed the [100 MHz clock](reports/clocks.rpt) in the routed board checkpoint. The [power report](reports/power.rpt) gives medium confidence. It uses vectorless switching activity without a simulation activity file. [Warning 33-198](reports/power-warning.txt) says PS7 power was unspecified. Vivado assigned 0 W to the PS7 row even though the PS supplies FCLK0. Actual PS consumption and external board loads are unaccounted for. These are model estimates, not supply measurements.
+
+| Scope | Power | pJ/bit | nJ per 128-bit block | mJ per 64 MiB run | J over 61.598 s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Reported on-chip total | 1.403 W | 27.40 | 3.507 | 14.712 | 86.422 |
+| All modeled dynamic | 1.263 W | 24.67 | 3.158 | 13.244 | 77.798 |
+| Device static | 0.139 W | 2.71 | 0.347 | 1.458 | 8.562 |
+| Four AES lanes, dynamic only | 1.090 W | 21.29 | 2.725 | 11.430 | 67.142 |
+
+The AES hierarchy is part of the dynamic row. Its four lanes contribute 274, 273, 272 and 271 mW respectively. The remaining 173 mW of modeled dynamic power includes test and clock infrastructure. Vivado rounds the total and components independently. The earlier 75 MHz MMCM build has different circuitry and activity assumptions, so its power is not a frequency-only baseline.
+
+At 51.2 Gbit/s, dividing active payload rate by reported total gives 36.49 Gbit/s/W. Energy per bit is power divided by payload rate. Each test run takes 1,048,576 input clocks plus 19 clocks for prefetch, drain and restart. Window energy assumes constant estimated power over the host-timed interval, including partial runs. The [calculator](energy.py) uses the archived [samples](events.csv).
+
+    python energy.py
+
+The build writes fresh reports in the working directory. To analyze an existing matching checkpoint and compare its results with the archived workload, run the following commands.
+
+    vivado -mode batch -source power.tcl -tclargs routed.dcp
+    python energy.py power.rpt events.csv
 
 ## Reproduce
 

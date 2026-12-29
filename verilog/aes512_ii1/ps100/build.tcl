@@ -24,8 +24,7 @@ report_timing_summary -report_unconstrained -file timing.rpt
 report_utilization -file utilization.rpt
 report_route_status -file route.rpt
 if {[get_property SLACK [get_timing_paths -delay_type max]] < 0 || [get_property SLACK [get_timing_paths -delay_type min]] < 0} {error "Timing failed"}
+report_power -file power.rpt
+report_clocks -file clocks.rpt
 write_bitstream -force aes512.bit
 exit
-
-
-

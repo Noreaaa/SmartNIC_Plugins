@@ -1,6 +1,6 @@
 # Four-lane AES-128 pipeline on PYNQ-Z2
 
-**Latest board test** — [100 MHz PS FCLK0 build and results](ps100/README.md). The four lanes sustained 51.2 Gbit/s during active cycles with zero AES resets across 5,875 completed runs. The 100 MHz build has its own scripts and reports in [ps100](ps100/). This directory retains the original 75 MHz MMCM experiment for comparison.
+**Latest board test** — [100 MHz PS FCLK0 build and results](ps100/README.md). The four lanes sustained 51.2 Gbit/s during active cycles with zero AES resets across 5,875 completed runs. The [100 MHz power and energy estimate](ps100/README.md#estimated-power-and-energy) gives 1.090 W of AES dynamic power (21.29 pJ/bit) and 1.403 W of modeled on-chip power (27.40 pJ/bit). PS7 power was unspecified. The 100 MHz build has its own scripts and reports in [ps100](ps100/). This directory retains the original 75 MHz MMCM experiment for comparison.
 
 ## Original 75 MHz MMCM experiment
 
@@ -61,6 +61,3 @@ Optional regeneration uses Python with cryptography for the vectors and Vitis HL
     vitis-run --mode hls --tcl hls/hls.tcl
 
 To regenerate the lane, copy the Verilog and ROM data from aes_hls/sol/syn/verilog into this directory, verify the ROM indices against the stage enables, run python map.py 70, and repeat both tests and implementation. HLS-generated resource estimates predate the ROM mapping changes.
-
-
-
