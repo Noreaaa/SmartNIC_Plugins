@@ -1,98 +1,38 @@
-# SN1000 SmartNIC Plugins Repo
+# SmartNIC plugins for VXLAN and AES-128-CTR
 
-## Introduction
+This repository offers two implementation paths. The original **Vitis HLS** plugins process packets on the fly in the programmable logic of an AMD Alveo SN1000 SmartNIC. The **Verilog** path provides standalone RTL, packet tests and a four-lane AES benchmark on PYNQ-Z2.
 
-These Plugins are custom streaming processors written in HLS, and built using Vitis. The plugins are designed to be implemented on SN1000 SmartNIC board on the plugin (PL) region. Currently contains 2 plugins, one is AES-128 encryption-decryption in CTR mode, the other is a VXLAN parser. 
+| Function | C++ / Vitis HLS | Verilog |
+| --- | --- | --- |
+| VXLAN parsing and encapsulation | [VXLAN parser](hls/plugins/VXLAN_parser/) | [Packet forwarder](verilog/vxlan_parser/) |
+| AES-128-CTR encryption and decryption | [CTR plugin](hls/plugins/ctr_unified/) | [CTR stream](verilog/encryption_decryption/) |
+| Combined tunnel and encryption | [TX and RX plugin](hls/plugins/vxlan_ctr/) | [TX](verilog/vxlan_ctr_tx.v) and [RX](verilog/vxlan_ctr_rx.v) |
+| Four-lane AES primitive | [HLS lane source](verilog/aes512_ii1/hls/) | [100 MHz board test](verilog/aes512_ii1/ps100/) |
 
-## Requirements
+The HLS sources moved from the former kernels directory to [hls/](hls/). The [combined plugin](hls/plugins/vxlan_ctr/README.md) leaves the outer Ethernet, IPv4, UDP and VXLAN headers visible while encrypting the inner Ethernet frame. RX validates the tunnel, decrypts the inner bytes and removes the outer headers. This experimental version assumes ordered, lossless traffic and trusted packet lengths.
 
-The AMD Alveo™ SN1000 Accelerator Card
+## UniNet results on the SN1000 data path
 
-Vivado HLS 2020.2
+[UniNet: Accelerating the Container Network Data Plane in IaaS Clouds](https://doi.org/10.1109/CLOUD62652.2024.00023), IEEE CLOUD 2024, studies offloading container tunneling to a SmartNIC. The [authors' published abstract at IBM Research](https://research.ibm.com/publications/uninet-accelerating-the-container-network-data-plane-in-iaas-clouds) reports these system-level results against the evaluated CNI baselines.
 
-Vitis HLS 2020.2
+| Metric | Reported result |
+| --- | ---: |
+| CNI throughput | 7.08× on average |
+| Tail latency | 41.6% lower |
+| RX CPU usage | Reduced by up to a factor of 5.6 |
+| TX CPU usage | Reduced by up to a factor of 4.02 |
 
-##  How to Use/Build
+These figures cover the UniNet system. The new combined HLS plugin has separate [C simulation and synthesis checks](hls/plugins/vxlan_ctr/#validation). Its SN1000 throughput and latency remain unmeasured.
 
-The plugins required a metadata to define which part of the plugin region they should stay, the meata is stored in a subdirectory `meta` of the main plugin directory.
-Then Bitstream can be generated using Vitis HLS. To load on the SN1000 board 
+## Verilog benchmark
 
-### Metadata build
-Plugins should store their metadata in a subdirectory `meta` of the
-main plugin directory.
+The [PYNQ-Z2 results](verilog/aes512_ii1/ps100/README.md) cover the AES primitive alone. Four 128-bit lanes accept one 512-bit beat per cycle at 100 MHz, giving **51.2 Gbit/s** during active cycles. Over 61.598 seconds, 5,875 runs completed with zero AES resets or incorrect beats. The [power estimate](verilog/aes512_ii1/ps100/reports/power.rpt) attributes 1.090 W of dynamic power to the four lanes. This benchmark excludes packet processing, PCIe and network traffic.
 
-The  script and headers to compile it, and a Makefile
-target to wrap them for convenience:
-```
-make -C /path/to/pdk PLUGIN=/path/to/my/plugin meta
-```
+## Getting started
 
-This will generate a metadata binary for your plugin in `/path/to/my/plugin/build/`
-
-
-### XCLBIN build
-Building the xclbin is done in two stages:
-1. Build the raw xclbin
-2. Use xclbinutil to embed metadata
-
-The PDK provides a Makefile target to do both of these with a single command.
-To use it, the plugin should have a top-level Makefile which has a target
-`xclbin` to build the raw xclbin. It should write the build product to the path
-specified in the variable `$(XCLBIN)`.
-
-To build the plugin:
-```
-make -C . PLUGIN=/path/to/my/plugin xclbin
-```
-This will generate the raw and metadata-embedded xclbins in:
-```
-/path/to/my/plugin/build/<plugin_name>.raw.xclbin
-/path/to/my/plugin/build/<plugin_name>.xclbin
-```
-
-The makefile uses `xclbinutil` to produce the metadata-embedded xclbin.  By
-default, this program is picked up from the PATH environment variable. This can
-be overridden when invoking make as follows:
-```
-make -C . PLUGIN=/path/to/my/plugin XCLBINUTIL=/path/to/xclbinutil xclbin
-```
-### program the board 
-
-To load a plugin, make sure SN1000 SmartNIC is properly set up and decide its interface name.
-
-Get status of all existing plugins:
-```
-xnpradmin ioctl=<interface> status plugin
-```
-
-Disable all existing plugin extensions:
-```
-xnpradmin ioctl=<interface> disable all
-```
-
-Load a new plugin:
-```
-xnpradmin ioctl=<interface> program <plugin>.xclbin
-```
-
-enable the loaded plugins:
-```
-xnpradmin ioctl=<interface> enable all
-```
-
-you can also enable a single plugin by specifying uuid shown in status:
-```
-xnpradmin ioctl=<interface> <uuid>
-```
-
-### XCLBIN Helper scripts
-
-The helper scripts that plugin xclbin Makefiles may
-wish to use:
-
-```
-common/scripts/generate_plugin_xo.tcl
-```
+- [HLS build and SN1000 deployment](hls/README.md) covers the platform, metadata and XCLBIN flow.
+- [Combined HLS simulation](hls/plugins/vxlan_ctr/README.md) checks TX ciphertext and RX recovery against independent vectors.
+- [Verilog setup and tests](verilog/README.md) covers packet simulation and interface details.
 
 ## License
 

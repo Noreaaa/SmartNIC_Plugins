@@ -1,6 +1,6 @@
 # SmartNIC Plugins in Verilog-2005
 
-The RTL ports follow the streaming kernels under `kernels/plugins` at
+The RTL ports follow the [HLS plugins](../hls/plugins/) originally published at
 `c8608dca787a19a65ca6b2844cb8babfedb05efb`. The original Vitis targets build HLS.
 Use the files below for standalone RTL simulation or synthesis.
 

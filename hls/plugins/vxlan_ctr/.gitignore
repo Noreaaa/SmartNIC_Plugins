@@ -1,0 +1,8 @@
+/build/
+/logs/
+*.log
+*.xo
+*.xclbin
+/_x/
+/.Xil/
+/dfx_runtime.txt

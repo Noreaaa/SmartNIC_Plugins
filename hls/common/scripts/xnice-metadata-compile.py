@@ -814,7 +814,7 @@ class Metadata(object):
                 hubs[int(hub['id'])] = hub['version']
         self.softhubs = list(sorted(hubs.items()))
 
-    def _load_softhubs(self, data, filename):
+    def _load_softhubs(self, data):
         if not isinstance(data, list):
             fatal(b'softhubs element must be a list')
         hubs = set()

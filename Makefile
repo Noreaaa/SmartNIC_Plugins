@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # X-SPDX-Copyright-Text: (c) Copyright 2021 Xilinx, Inc.
 
-META_SCRIPT := common/scripts/xnice-metadata-compile.py
-EBPF_HEADER := common/include/xsmartnic_ebpf_api_mc.h
-META_CFLAGS := -Wextra
+META_SCRIPT := hls/common/scripts/xnice-metadata-compile.py
+EBPF_HEADER := hls/common/include/xsmartnic_ebpf_api_mc.h
+META_CFLAGS := -Wextra -ffreestanding
 
 ifeq ($(wildcard $(PLUGIN)), )
   $(error Must set PLUGIN to the path of the plugin to be built)
@@ -18,7 +18,7 @@ XCLBIN_RAW_OUT ?= $(BUILD_DIR)/$(PLUGIN_NAME).raw.xclbin
 XCLBIN_OUT ?= $(BUILD_DIR)/$(PLUGIN_NAME).xclbin
 XCLBINUTIL ?= xclbinutil
 
-.PHONY: all clean host xclbin
+.PHONY: all clean host xclbin meta
 
 all: host
 
@@ -27,18 +27,24 @@ clean:
 
 xclbin: $(XCLBIN_OUT)
 
+META_FORMAT ?= cbor
+meta:
+	@mkdir -p $(BUILD_DIR)
+	CFLAGS="$(META_CFLAGS)" python3 $(META_SCRIPT) -hw $(PLUGIN) -f $(META_FORMAT) -o $(META_OUT) $(PLUGIN)/meta
+
 host:
 	@[ -f "${PLUGIN}/host/Makefile" ] || (echo "Plugin does not have a host Makefile" && false)
 	@mkdir -p $(BUILD_DIR)
 -include $(PLUGIN)/host/Makefile
 
-$(XCLBIN_RAW_OUT):
+$(XCLBIN_RAW_OUT): $(PLUGIN)/Makefile $(PLUGIN)/vitis_opts.ini $(wildcard $(PLUGIN)/hls/*.cpp $(PLUGIN)/hls/*.hpp) $(if $(filter vxlan_ctr,$(PLUGIN_NAME)),hls/plugins/ctr_unified/hls/aes.hpp)
+
 	@mkdir -p $(@D)
-	make -C $(PLUGIN) XCLBIN=$(abspath $@)
+	$(MAKE) -C $(PLUGIN) XCLBIN=$(abspath $@)
 
 # xnice-metadata-compile.py scans entire subdirectories looking for things
 # and its behaviour changes depending on whether it finds them or not, so
 # it's correct to make the .cbor depend on every file and every subdirectory
 # in its source tree:
 $(XCLBIN_OUT): $(shell find $(PLUGIN)/meta) $(META_SCRIPT) $(EBPF_HEADER) $(XCLBIN_RAW_OUT)
-	XCLBINUTIL=$(XCLBINUTIL) CFLAGS="$(META_CFLAGS)" $(META_SCRIPT) -hw $(PLUGIN) -i $(XCLBIN_RAW_OUT) -o $@ --force $(PLUGIN)/meta
+	XCLBINUTIL=$(XCLBINUTIL) CFLAGS="$(META_CFLAGS)" python3 $(META_SCRIPT) -hw $(PLUGIN) -i $(XCLBIN_RAW_OUT) -o $@ --force $(PLUGIN)/meta

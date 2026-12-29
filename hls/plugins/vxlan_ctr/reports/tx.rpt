@@ -1,0 +1,183 @@
+
+
+================================================================
+== Vitis HLS Report for 'vxlan_ctr_send'
+================================================================
+* Date:           Tue Dec 29 18:55:31 2026
+
+* Version:        2025.1 (Build 6135595 on May 21 2025)
+* Project:        vxlan_ctr_send
+* Solution:       sol (Vitis Kernel Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  4.00 ns|  7.882 ns|     1.08 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        +--------------------------+---------------+---------+---------+----------+----------+-----+-----+---------+
+        |                          |               |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+        |         Instance         |     Module    |   min   |   max   |    min   |    max   | min | max |   Type  |
+        +--------------------------+---------------+---------+---------+----------+----------+-----+-----+---------+
+        |grp_packet_true_s_fu_142  |packet_true_s  |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+        +--------------------------+---------------+---------+---------+----------+----------+-----+-----+---------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|      4|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        0|    -|   52996|  28158|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       0|     79|    -|
+|Register         |        -|    -|    1026|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    0|   54022|  28241|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    0|      50|     53|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +--------------------------+---------------+---------+----+-------+-------+-----+
+    |         Instance         |     Module    | BRAM_18K| DSP|   FF  |  LUT  | URAM|
+    +--------------------------+---------------+---------+----+-------+-------+-----+
+    |control_s_axi_U           |control_s_axi  |        0|   0|    454|    792|    0|
+    |grp_packet_true_s_fu_142  |packet_true_s  |        0|   0|  52542|  27366|    0|
+    +--------------------------+---------------+---------+----+-------+-------+-----+
+    |Total                     |               |        0|   0|  52996|  28158|    0|
+    +--------------------------+---------------+---------+----+-------+-------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-----------------------------------------+----------+----+---+----+------------+------------+
+    |              Variable Name              | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-----------------------------------------+----------+----+---+----+------------+------------+
+    |grp_packet_true_s_fu_142_outStrm_TREADY  |       and|   0|  0|   2|           1|           1|
+    |ap_block_state1                          |        or|   0|  0|   2|           1|           1|
+    +-----------------------------------------+----------+----+---+----+------------+------------+
+    |Total                                    |          |   0|  0|   4|           2|           2|
+    +-----------------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +----------------------------+----+-----------+-----+-----------+
+    |            Name            | LUT| Input Size| Bits| Total Bits|
+    +----------------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm                   |  25|          5|    1|          5|
+    |ap_done                     |   9|          2|    1|          2|
+    |inStrm_TREADY_int_regslice  |   9|          2|    1|          2|
+    |outStrm_TDATA_int_regslice  |   9|          2|  512|       1024|
+    |outStrm_TKEEP_int_regslice  |   9|          2|   64|        128|
+    |outStrm_TLAST_int_regslice  |   9|          2|    1|          2|
+    |outStrm_TSTRB_int_regslice  |   9|          2|   64|        128|
+    +----------------------------+----+-----------+-----+-----------+
+    |Total                       |  79|         17|  644|       1291|
+    +----------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +---------------------------------------+-----+----+-----+-----------+
+    |                  Name                 |  FF | LUT| Bits| Const Bits|
+    +---------------------------------------+-----+----+-----+-----------+
+    |ap_CS_fsm                              |    4|   0|    4|          0|
+    |ap_done_reg                            |    1|   0|    1|          0|
+    |ap_rst_n_inv                           |    1|   0|    1|          0|
+    |ap_rst_reg_1                           |    1|   0|    1|          0|
+    |ap_rst_reg_2                           |    1|   0|    1|          0|
+    |dst_ip_read_reg_189                    |   32|   0|   32|          0|
+    |dst_mac_read_reg_199                   |   48|   0|   48|          0|
+    |epoch_read_reg_209                     |   64|   0|   64|          0|
+    |grp_packet_true_s_fu_142_ap_start_reg  |    1|   0|    1|          0|
+    |key_read_reg_214                       |  128|   0|  128|          0|
+    |outStrm_TDATA_reg                      |  512|   0|  512|          0|
+    |outStrm_TKEEP_reg                      |   64|   0|   64|          0|
+    |outStrm_TLAST_reg                      |    1|   0|    1|          0|
+    |outStrm_TSTRB_reg                      |   64|   0|   64|          0|
+    |src_ip_read_reg_194                    |   32|   0|   32|          0|
+    |src_mac_read_reg_204                   |   48|   0|   48|          0|
+    |vni_read_reg_184                       |   24|   0|   24|          0|
+    +---------------------------------------+-----+----+-----+-----------+
+    |Total                                  | 1026|   0| 1026|          0|
+    +---------------------------------------+-----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------+-----+-----+---------------+------------------+--------------+
+|       RTL Ports       | Dir | Bits|    Protocol   |   Source Object  |    C Type    |
++-----------------------+-----+-----+---------------+------------------+--------------+
+|s_axi_control_AWVALID  |   in|    1|          s_axi|           control|        scalar|
+|s_axi_control_AWREADY  |  out|    1|          s_axi|           control|        scalar|
+|s_axi_control_AWADDR   |   in|    7|          s_axi|           control|        scalar|
+|s_axi_control_WVALID   |   in|    1|          s_axi|           control|        scalar|
+|s_axi_control_WREADY   |  out|    1|          s_axi|           control|        scalar|
+|s_axi_control_WDATA    |   in|   32|          s_axi|           control|        scalar|
+|s_axi_control_WSTRB    |   in|    4|          s_axi|           control|        scalar|
+|s_axi_control_ARVALID  |   in|    1|          s_axi|           control|        scalar|
+|s_axi_control_ARREADY  |  out|    1|          s_axi|           control|        scalar|
+|s_axi_control_ARADDR   |   in|    7|          s_axi|           control|        scalar|
+|s_axi_control_RVALID   |  out|    1|          s_axi|           control|        scalar|
+|s_axi_control_RREADY   |   in|    1|          s_axi|           control|        scalar|
+|s_axi_control_RDATA    |  out|   32|          s_axi|           control|        scalar|
+|s_axi_control_RRESP    |  out|    2|          s_axi|           control|        scalar|
+|s_axi_control_BVALID   |  out|    1|          s_axi|           control|        scalar|
+|s_axi_control_BREADY   |   in|    1|          s_axi|           control|        scalar|
+|s_axi_control_BRESP    |  out|    2|          s_axi|           control|        scalar|
+|ap_clk                 |   in|    1|  ap_ctrl_chain|    vxlan_ctr_send|  return value|
+|ap_rst_n               |   in|    1|  ap_ctrl_chain|    vxlan_ctr_send|  return value|
+|interrupt              |  out|    1|  ap_ctrl_chain|    vxlan_ctr_send|  return value|
+|inStrm_TDATA           |   in|  512|           axis|   inStrm_V_data_V|       pointer|
+|inStrm_TVALID          |   in|    1|           axis|   inStrm_V_last_V|       pointer|
+|inStrm_TREADY          |  out|    1|           axis|   inStrm_V_last_V|       pointer|
+|inStrm_TLAST           |   in|    1|           axis|   inStrm_V_last_V|       pointer|
+|inStrm_TKEEP           |   in|   64|           axis|   inStrm_V_keep_V|       pointer|
+|inStrm_TSTRB           |   in|   64|           axis|   inStrm_V_strb_V|       pointer|
+|outStrm_TDATA          |  out|  512|           axis|  outStrm_V_data_V|       pointer|
+|outStrm_TVALID         |  out|    1|           axis|  outStrm_V_last_V|       pointer|
+|outStrm_TREADY         |   in|    1|           axis|  outStrm_V_last_V|       pointer|
+|outStrm_TLAST          |  out|    1|           axis|  outStrm_V_last_V|       pointer|
+|outStrm_TKEEP          |  out|   64|           axis|  outStrm_V_keep_V|       pointer|
+|outStrm_TSTRB          |  out|   64|           axis|  outStrm_V_strb_V|       pointer|
++-----------------------+-----+-----+---------------+------------------+--------------+
+
