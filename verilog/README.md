@@ -10,6 +10,7 @@ Use the files below for standalone RTL simulation or synthesis.
 | `ctr_unified_send` | `encryption_decryption/{aes128,ctr_stream}.v` | AES-128 CTR transmit |
 | `ctr_unified_rec` | Same two files | AES-128 CTR receive |
 | `vxlan_ctr_tx` | `vxlan_ctr_tx.v` and all three RTL files above | Encapsulate first, then encrypt the inner Ethernet frame |
+| `vxlan_ctr_rx` | `vxlan_ctr_rx.v` and `encryption_decryption/{aes128,ctr_stream}.v` | Decrypt the inner frame, then remove the tunnel |
 
 ## Combined VXLAN transmit path
 
@@ -38,6 +39,31 @@ a nonce or authentication tag. The standalone receive top starts at byte
 The combined simulation compares the clear prefix and encrypted bytes
 against Python encapsulation and a library CTR transform on the inner
 frame. It also checks ordering across encrypted and bypass traffic.
+
+## Combined VXLAN receive path
+
+Use `vxlan_ctr_rx` for packets from the combined transmitter. Drive
+`enable`, `vni`, `udp_dst`, `key` and `initial_counter` at the first
+input handshake. Supply the same key and per-packet counter used by TX.
+Reserve the selected port and VNI for encrypted traffic. CTR alone cannot
+detect a wrong key, wrong counter or tampering.
+
+RX buffers two beats to classify the clear headers. It expects unfragmented
+IPv4 with IHL 5, UDP, the configured port and VNI, VXLAN I flag with zero
+reserved bits, and length fields consistent with the metadata. Disabled
+or nonmatching traffic passes through unchanged. This streaming interface
+assumes valid input framing and does not verify checksums or late truncation.
+
+Matching beats pass through the shared CTR core before decapsulation.
+RX restores the 14-bit metadata length by subtracting 50, joins the
+28-byte prefix to the first 36 inner bytes, and carries up to 14 bytes
+between beats. Downstream stalls propagate to the input.
+
+The RX regression uses independently generated ciphertext plus header
+mismatches. The loopback test connects TX directly to RX and compares RX
+output against the original input including metadata. Each endpoint advances
+its own test counter by 4096 on its respective accepted packet boundary.
+This deterministic schedule assumes ordered lossless delivery in simulation.
 
 ## Simulation
 

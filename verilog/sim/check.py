@@ -24,6 +24,8 @@ def frame(payload, proto=17, src=0x0a000001, pad=0):
 
 
 def encapsulate(p):
+    if (int.from_bytes(p[3:5], 'little') & 0x3fff) > 16333:
+        return p
     if len(p)<62 or p[40:43]!=b'\x08\x00\x45' or p[51] not in (6,17):
         return p
     meta = bytearray(p[:28])
@@ -98,9 +100,13 @@ def run(top, inputs, outputs, layout=0):
         iv = ['iverilog','-g2005','-Wall','-s','tb','-o','test'] + flags
         rtl = ROOT / ('vxlan_parser' if top=='pkt_fwd' else 'encryption_decryption')
         sources = sorted(rtl.glob('*.v'))
-        if top == 'vxlan_ctr_tx':
-            iv.append('-DCOMBINED')
+        if top in ('vxlan_ctr_tx', 'loopback'):
+            iv.append('-DLOOPBACK' if top == 'loopback' else '-DCOMBINED')
             sources.extend([ROOT/'vxlan_parser/pkt_fwd.v', ROOT/'vxlan_ctr_tx.v'])
+        if top in ('vxlan_ctr_rx', 'loopback'):
+            if top == 'vxlan_ctr_rx':
+                iv.append('-DRX')
+            sources.append(ROOT/'vxlan_ctr_rx.v')
         subprocess.run(iv + sources + [ROOT/'sim/tb.v'],cwd=d,check=True)
         cmd = ['vvp','test',f'+in={ni}',f'+out={no}']
         if os.getenv('TRACE'):
@@ -121,8 +127,17 @@ if __name__ == '__main__':
     tcp = [frame(n,6) for n in range(65)] + [frame(1450,6),frame(38),bytes(32)]
     run('pkt_fwd',tcp,list(map(markers,tcp)),1)
     combined = tunnel + tcp + [frame(1458), frame(100,1), frame(20), frame(0)]
-    run('vxlan_ctr_tx', combined,
-        [secure_tunnel(p,i*4096) for i,p in enumerate(combined)])
+    combined += [frame(8900), frame(16291), frame(16292), frame(0,6)]
+    wire_frames = [secure_tunnel(p,i*4096) for i,p in enumerate(combined)]
+    run('vxlan_ctr_tx', combined, wire_frames)
+    # Independently generated ciphertext plus nonmatching tunnel headers.
+    misses = []
+    for offset in (40, 42, 44, 48, 51, 64, 66, 70, 74, 77):
+        packet = bytearray(wire_frames[0])
+        packet[offset] ^= 1
+        misses.append(bytes(packet))
+    run('vxlan_ctr_rx', wire_frames + misses, combined + misses)
+    run('loopback', combined, combined)
     for mode in (0,1):
         encrypted = [transform(p,i*4096,mode) for i,p in enumerate(packets)]
         run('ctr_unified_send',packets,encrypted,mode)
