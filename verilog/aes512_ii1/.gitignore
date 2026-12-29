@@ -1,0 +1,10 @@
+.Xil/
+*.jou
+*.log
+*.bit
+clockInfo.txt
+dfx_runtime.txt
+aes_hls/
+__pycache__/
+reports/resets.txt
+reports/paths.rpt
