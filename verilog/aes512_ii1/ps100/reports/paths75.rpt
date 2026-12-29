@@ -1,0 +1,1063 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Tue Dec 29 17:18:55 2026
+| Host         : omitted
+| Command      : report_timing -max_paths 20 -file paths.rpt
+| Design       : board
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             1.967ns  (required time - arrival time)
+  Source:                 x_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Destination:            dut/lane[3].core/S_U/q179_reg/ADDRBWRADDR[7]
+                            (rising edge-triggered cell RAMB18E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Path Group:             ps75
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            13.333ns  (ps75 rise@13.333ns - ps75 rise@0.000ns)
+  Data Path Delay:        10.623ns  (logic 2.454ns (23.101%)  route 8.169ns (76.899%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.142ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.790ns = ( 16.123 - 13.333 ) 
+    Source Clock Delay      (SCD):    3.046ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ps75 rise edge)       0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  bufclk/O
+                         net (fo=11038, routed)       1.752     3.046    clk
+    RAMB36_X3Y11         RAMB36E1                                     r  x_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y11         RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[27])
+                                                      2.454     5.500 r  x_reg_0/DOADO[27]
+                         net (fo=12, routed)          8.169    13.669    dut/lane[3].core/S_U/q199_reg_2[27]
+    RAMB18_X1Y13         RAMB18E1                                     r  dut/lane[3].core/S_U/q179_reg/ADDRBWRADDR[7]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ps75 rise edge)      13.333    13.333 r  
+    PS7_X0Y0             PS7                          0.000    13.333 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    14.421    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    14.512 r  bufclk/O
+                         net (fo=11038, routed)       1.611    16.123    dut/lane[3].core/S_U/clk
+    RAMB18_X1Y13         RAMB18E1                                     r  dut/lane[3].core/S_U/q179_reg/CLKBWRCLK
+                         clock pessimism              0.115    16.238    
+                         clock uncertainty           -0.035    16.203    
+    RAMB18_X1Y13         RAMB18E1 (Setup_ramb18e1_CLKBWRCLK_ADDRBWRADDR[7])
+                                                     -0.566    15.637    dut/lane[3].core/S_U/q179_reg
+  -------------------------------------------------------------------
+                         required time                         15.637    
+                         arrival time                         -13.669    
+  -------------------------------------------------------------------
+                         slack                                  1.967    
+
+Slack (MET) :             2.138ns  (required time - arrival time)
+  Source:                 x_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Destination:            dut/lane[3].core/S_U/q179_reg/ADDRBWRADDR[9]
+                            (rising edge-triggered cell RAMB18E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Path Group:             ps75
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            13.333ns  (ps75 rise@13.333ns - ps75 rise@0.000ns)
+  Data Path Delay:        10.452ns  (logic 2.454ns (23.478%)  route 7.998ns (76.522%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.142ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.790ns = ( 16.123 - 13.333 ) 
+    Source Clock Delay      (SCD):    3.046ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ps75 rise edge)       0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  bufclk/O
+                         net (fo=11038, routed)       1.752     3.046    clk
+    RAMB36_X3Y11         RAMB36E1                                     r  x_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y11         RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[29])
+                                                      2.454     5.500 r  x_reg_0/DOADO[29]
+                         net (fo=12, routed)          7.998    13.499    dut/lane[3].core/S_U/q199_reg_2[29]
+    RAMB18_X1Y13         RAMB18E1                                     r  dut/lane[3].core/S_U/q179_reg/ADDRBWRADDR[9]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ps75 rise edge)      13.333    13.333 r  
+    PS7_X0Y0             PS7                          0.000    13.333 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    14.421    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    14.512 r  bufclk/O
+                         net (fo=11038, routed)       1.611    16.123    dut/lane[3].core/S_U/clk
+    RAMB18_X1Y13         RAMB18E1                                     r  dut/lane[3].core/S_U/q179_reg/CLKBWRCLK
+                         clock pessimism              0.115    16.238    
+                         clock uncertainty           -0.035    16.203    
+    RAMB18_X1Y13         RAMB18E1 (Setup_ramb18e1_CLKBWRCLK_ADDRBWRADDR[9])
+                                                     -0.566    15.637    dut/lane[3].core/S_U/q179_reg
+  -------------------------------------------------------------------
+                         required time                         15.637    
+                         arrival time                         -13.499    
+  -------------------------------------------------------------------
+                         slack                                  2.138    
+
+Slack (MET) :             2.289ns  (required time - arrival time)
+  Source:                 x_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Destination:            dut/lane[3].core/S_U/q179_reg/ADDRBWRADDR[10]
+                            (rising edge-triggered cell RAMB18E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Path Group:             ps75
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            13.333ns  (ps75 rise@13.333ns - ps75 rise@0.000ns)
+  Data Path Delay:        10.301ns  (logic 2.454ns (23.822%)  route 7.847ns (76.178%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.142ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.790ns = ( 16.123 - 13.333 ) 
+    Source Clock Delay      (SCD):    3.046ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ps75 rise edge)       0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  bufclk/O
+                         net (fo=11038, routed)       1.752     3.046    clk
+    RAMB36_X3Y11         RAMB36E1                                     r  x_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y11         RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[30])
+                                                      2.454     5.500 r  x_reg_0/DOADO[30]
+                         net (fo=12, routed)          7.847    13.348    dut/lane[3].core/S_U/q199_reg_2[30]
+    RAMB18_X1Y13         RAMB18E1                                     r  dut/lane[3].core/S_U/q179_reg/ADDRBWRADDR[10]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ps75 rise edge)      13.333    13.333 r  
+    PS7_X0Y0             PS7                          0.000    13.333 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    14.421    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    14.512 r  bufclk/O
+                         net (fo=11038, routed)       1.611    16.123    dut/lane[3].core/S_U/clk
+    RAMB18_X1Y13         RAMB18E1                                     r  dut/lane[3].core/S_U/q179_reg/CLKBWRCLK
+                         clock pessimism              0.115    16.238    
+                         clock uncertainty           -0.035    16.203    
+    RAMB18_X1Y13         RAMB18E1 (Setup_ramb18e1_CLKBWRCLK_ADDRBWRADDR[10])
+                                                     -0.566    15.637    dut/lane[3].core/S_U/q179_reg
+  -------------------------------------------------------------------
+                         required time                         15.637    
+                         arrival time                         -13.348    
+  -------------------------------------------------------------------
+                         slack                                  2.289    
+
+Slack (MET) :             3.197ns  (required time - arrival time)
+  Source:                 x_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Destination:            dut/lane[3].core/S_U/q187_reg/ADDRARDADDR[9]
+                            (rising edge-triggered cell RAMB18E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Path Group:             ps75
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            13.333ns  (ps75 rise@13.333ns - ps75 rise@0.000ns)
+  Data Path Delay:        9.373ns  (logic 2.578ns (27.504%)  route 6.795ns (72.496%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.162ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.770ns = ( 16.103 - 13.333 ) 
+    Source Clock Delay      (SCD):    3.046ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ps75 rise edge)       0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  bufclk/O
+                         net (fo=11038, routed)       1.752     3.046    clk
+    RAMB36_X3Y11         RAMB36E1                                     r  x_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y11         RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[29])
+                                                      2.454     5.500 r  x_reg_0/DOADO[29]
+                         net (fo=12, routed)          6.218    11.719    dut/lane[3].core/S_U/q199_reg_2[29]
+    SLICE_X54Y10         LUT2 (Prop_lut2_I1_O)        0.124    11.843 r  dut/lane[3].core/S_U/q187_reg_i_3__2/O
+                         net (fo=1, routed)           0.577    12.420    dut/lane[3].core/S_U/S_address187[5]
+    RAMB18_X3Y4          RAMB18E1                                     r  dut/lane[3].core/S_U/q187_reg/ADDRARDADDR[9]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ps75 rise edge)      13.333    13.333 r  
+    PS7_X0Y0             PS7                          0.000    13.333 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    14.421    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    14.512 r  bufclk/O
+                         net (fo=11038, routed)       1.591    16.103    dut/lane[3].core/S_U/clk
+    RAMB18_X3Y4          RAMB18E1                                     r  dut/lane[3].core/S_U/q187_reg/CLKARDCLK
+                         clock pessimism              0.115    16.218    
+                         clock uncertainty           -0.035    16.183    
+    RAMB18_X3Y4          RAMB18E1 (Setup_ramb18e1_CLKARDCLK_ADDRARDADDR[9])
+                                                     -0.566    15.617    dut/lane[3].core/S_U/q187_reg
+  -------------------------------------------------------------------
+                         required time                         15.617    
+                         arrival time                         -12.420    
+  -------------------------------------------------------------------
+                         slack                                  3.197    
+
+Slack (MET) :             3.280ns  (required time - arrival time)
+  Source:                 x_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Destination:            dut/lane[0].core/S_U/q189_reg/ADDRBWRADDR[8]
+                            (rising edge-triggered cell RAMB18E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Path Group:             ps75
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            13.333ns  (ps75 rise@13.333ns - ps75 rise@0.000ns)
+  Data Path Delay:        9.361ns  (logic 2.578ns (27.538%)  route 6.783ns (72.462%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.091ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.841ns = ( 16.174 - 13.333 ) 
+    Source Clock Delay      (SCD):    3.046ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ps75 rise edge)       0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  bufclk/O
+                         net (fo=11038, routed)       1.752     3.046    clk
+    RAMB36_X3Y11         RAMB36E1                                     r  x_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y11         RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[20])
+                                                      2.454     5.500 r  x_reg_0/DOADO[20]
+                         net (fo=12, routed)          5.969    11.470    dut/lane[0].core/S_U/q199_reg_2[20]
+    SLICE_X107Y15        LUT2 (Prop_lut2_I1_O)        0.124    11.594 r  dut/lane[0].core/S_U/q189_reg_i_13/O
+                         net (fo=1, routed)           0.814    12.408    dut/lane[0].core/S_U/S_address190[4]
+    RAMB18_X5Y6          RAMB18E1                                     r  dut/lane[0].core/S_U/q189_reg/ADDRBWRADDR[8]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ps75 rise edge)      13.333    13.333 r  
+    PS7_X0Y0             PS7                          0.000    13.333 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    14.421    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    14.512 r  bufclk/O
+                         net (fo=11038, routed)       1.662    16.174    dut/lane[0].core/S_U/clk
+    RAMB18_X5Y6          RAMB18E1                                     r  dut/lane[0].core/S_U/q189_reg/CLKBWRCLK
+                         clock pessimism              0.115    16.289    
+                         clock uncertainty           -0.035    16.254    
+    RAMB18_X5Y6          RAMB18E1 (Setup_ramb18e1_CLKBWRCLK_ADDRBWRADDR[8])
+                                                     -0.566    15.688    dut/lane[0].core/S_U/q189_reg
+  -------------------------------------------------------------------
+                         required time                         15.688    
+                         arrival time                         -12.408    
+  -------------------------------------------------------------------
+                         slack                                  3.280    
+
+Slack (MET) :             3.344ns  (required time - arrival time)
+  Source:                 x_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Destination:            dut/lane[3].core/S_U/q187_reg/ADDRARDADDR[7]
+                            (rising edge-triggered cell RAMB18E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Path Group:             ps75
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            13.333ns  (ps75 rise@13.333ns - ps75 rise@0.000ns)
+  Data Path Delay:        9.226ns  (logic 2.578ns (27.941%)  route 6.648ns (72.059%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.162ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.770ns = ( 16.103 - 13.333 ) 
+    Source Clock Delay      (SCD):    3.046ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ps75 rise edge)       0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  bufclk/O
+                         net (fo=11038, routed)       1.752     3.046    clk
+    RAMB36_X3Y11         RAMB36E1                                     r  x_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y11         RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[27])
+                                                      2.454     5.500 r  x_reg_0/DOADO[27]
+                         net (fo=12, routed)          6.071    11.571    dut/lane[3].core/S_U/q199_reg_2[27]
+    SLICE_X55Y9          LUT2 (Prop_lut2_I1_O)        0.124    11.695 r  dut/lane[3].core/S_U/q187_reg_i_5__2/O
+                         net (fo=1, routed)           0.578    12.273    dut/lane[3].core/S_U/S_address187[3]
+    RAMB18_X3Y4          RAMB18E1                                     r  dut/lane[3].core/S_U/q187_reg/ADDRARDADDR[7]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ps75 rise edge)      13.333    13.333 r  
+    PS7_X0Y0             PS7                          0.000    13.333 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    14.421    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    14.512 r  bufclk/O
+                         net (fo=11038, routed)       1.591    16.103    dut/lane[3].core/S_U/clk
+    RAMB18_X3Y4          RAMB18E1                                     r  dut/lane[3].core/S_U/q187_reg/CLKARDCLK
+                         clock pessimism              0.115    16.218    
+                         clock uncertainty           -0.035    16.183    
+    RAMB18_X3Y4          RAMB18E1 (Setup_ramb18e1_CLKARDCLK_ADDRARDADDR[7])
+                                                     -0.566    15.617    dut/lane[3].core/S_U/q187_reg
+  -------------------------------------------------------------------
+                         required time                         15.617    
+                         arrival time                         -12.273    
+  -------------------------------------------------------------------
+                         slack                                  3.344    
+
+Slack (MET) :             3.349ns  (required time - arrival time)
+  Source:                 x_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Destination:            dut/lane[0].core/S_U/q183_reg/ADDRARDADDR[8]
+                            (rising edge-triggered cell RAMB18E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Path Group:             ps75
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            13.333ns  (ps75 rise@13.333ns - ps75 rise@0.000ns)
+  Data Path Delay:        9.290ns  (logic 2.454ns (26.415%)  route 6.836ns (73.585%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.093ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.839ns = ( 16.172 - 13.333 ) 
+    Source Clock Delay      (SCD):    3.046ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ps75 rise edge)       0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  bufclk/O
+                         net (fo=11038, routed)       1.752     3.046    clk
+    RAMB36_X3Y11         RAMB36E1                                     r  x_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y11         RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[20])
+                                                      2.454     5.500 r  x_reg_0/DOADO[20]
+                         net (fo=12, routed)          6.836    12.337    dut/lane[0].core/S_U/q199_reg_2[20]
+    RAMB18_X4Y4          RAMB18E1                                     r  dut/lane[0].core/S_U/q183_reg/ADDRARDADDR[8]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ps75 rise edge)      13.333    13.333 r  
+    PS7_X0Y0             PS7                          0.000    13.333 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    14.421    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    14.512 r  bufclk/O
+                         net (fo=11038, routed)       1.660    16.172    dut/lane[0].core/S_U/clk
+    RAMB18_X4Y4          RAMB18E1                                     r  dut/lane[0].core/S_U/q183_reg/CLKARDCLK
+                         clock pessimism              0.115    16.287    
+                         clock uncertainty           -0.035    16.252    
+    RAMB18_X4Y4          RAMB18E1 (Setup_ramb18e1_CLKARDCLK_ADDRARDADDR[8])
+                                                     -0.566    15.686    dut/lane[0].core/S_U/q183_reg
+  -------------------------------------------------------------------
+                         required time                         15.686    
+                         arrival time                         -12.337    
+  -------------------------------------------------------------------
+                         slack                                  3.349    
+
+Slack (MET) :             3.439ns  (required time - arrival time)
+  Source:                 x_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Destination:            dut/lane[0].core/tmp_24_reg_12848_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Path Group:             ps75
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            13.333ns  (ps75 rise@13.333ns - ps75 rise@0.000ns)
+  Data Path Delay:        9.603ns  (logic 2.454ns (25.554%)  route 7.149ns (74.446%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.195ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.736ns = ( 16.069 - 13.333 ) 
+    Source Clock Delay      (SCD):    3.046ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ps75 rise edge)       0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  bufclk/O
+                         net (fo=11038, routed)       1.752     3.046    clk
+    RAMB36_X3Y11         RAMB36E1                                     r  x_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y11         RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[20])
+                                                      2.454     5.500 r  x_reg_0/DOADO[20]
+                         net (fo=12, routed)          7.149    12.650    dut/lane[0].core/q199_reg[20]
+    SLICE_X85Y13         FDRE                                         r  dut/lane[0].core/tmp_24_reg_12848_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ps75 rise edge)      13.333    13.333 r  
+    PS7_X0Y0             PS7                          0.000    13.333 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    14.421    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    14.512 r  bufclk/O
+                         net (fo=11038, routed)       1.557    16.069    dut/lane[0].core/clk
+    SLICE_X85Y13         FDRE                                         r  dut/lane[0].core/tmp_24_reg_12848_reg[4]/C
+                         clock pessimism              0.115    16.184    
+                         clock uncertainty           -0.035    16.149    
+    SLICE_X85Y13         FDRE (Setup_fdre_C_D)       -0.061    16.088    dut/lane[0].core/tmp_24_reg_12848_reg[4]
+  -------------------------------------------------------------------
+                         required time                         16.088    
+                         arrival time                         -12.650    
+  -------------------------------------------------------------------
+                         slack                                  3.439    
+
+Slack (MET) :             3.505ns  (required time - arrival time)
+  Source:                 x_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Destination:            dut/lane[0].core/S_U/q193_reg/ADDRARDADDR[4]
+                            (rising edge-triggered cell RAMB18E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Path Group:             ps75
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            13.333ns  (ps75 rise@13.333ns - ps75 rise@0.000ns)
+  Data Path Delay:        9.131ns  (logic 2.578ns (28.234%)  route 6.553ns (71.766%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.096ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.836ns = ( 16.169 - 13.333 ) 
+    Source Clock Delay      (SCD):    3.046ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ps75 rise edge)       0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  bufclk/O
+                         net (fo=11038, routed)       1.752     3.046    clk
+    RAMB36_X3Y11         RAMB36E1                                     r  x_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y11         RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[8])
+                                                      2.454     5.500 r  x_reg_0/DOADO[8]
+                         net (fo=9, routed)           5.356    10.856    dut/lane[0].core/S_U/q199_reg_2[8]
+    SLICE_X102Y10        LUT2 (Prop_lut2_I1_O)        0.124    10.980 r  dut/lane[0].core/S_U/q193_reg_i_9/O
+                         net (fo=1, routed)           1.197    12.177    dut/lane[0].core/S_U/S_address193[0]
+    RAMB18_X5Y10         RAMB18E1                                     r  dut/lane[0].core/S_U/q193_reg/ADDRARDADDR[4]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ps75 rise edge)      13.333    13.333 r  
+    PS7_X0Y0             PS7                          0.000    13.333 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    14.421    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    14.512 r  bufclk/O
+                         net (fo=11038, routed)       1.657    16.169    dut/lane[0].core/S_U/clk
+    RAMB18_X5Y10         RAMB18E1                                     r  dut/lane[0].core/S_U/q193_reg/CLKARDCLK
+                         clock pessimism              0.115    16.284    
+                         clock uncertainty           -0.035    16.249    
+    RAMB18_X5Y10         RAMB18E1 (Setup_ramb18e1_CLKARDCLK_ADDRARDADDR[4])
+                                                     -0.566    15.683    dut/lane[0].core/S_U/q193_reg
+  -------------------------------------------------------------------
+                         required time                         15.683    
+                         arrival time                         -12.177    
+  -------------------------------------------------------------------
+                         slack                                  3.505    
+
+Slack (MET) :             3.542ns  (required time - arrival time)
+  Source:                 dut/lane[3].core/S_U/q181_reg/CLKBWRCLK
+                            (rising edge-triggered cell RAMB18E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Destination:            dut/lane[0].core/S_U/q169_reg/ADDRBWRADDR[10]
+                            (rising edge-triggered cell RAMB18E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Path Group:             ps75
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            13.333ns  (ps75 rise@13.333ns - ps75 rise@0.000ns)
+  Data Path Delay:        8.962ns  (logic 2.938ns (32.784%)  route 6.024ns (67.216%))
+  Logic Levels:           2  (LUT2=1 LUT6=1)
+  Clock Path Skew:        -0.228ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.707ns = ( 16.040 - 13.333 ) 
+    Source Clock Delay      (SCD):    3.063ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ps75 rise edge)       0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  bufclk/O
+                         net (fo=11038, routed)       1.769     3.063    dut/lane[3].core/S_U/clk
+    RAMB18_X3Y17         RAMB18E1                                     r  dut/lane[3].core/S_U/q181_reg/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB18_X3Y17         RAMB18E1 (Prop_ramb18e1_CLKBWRCLK_DOBDO[6])
+                                                      2.454     5.517 r  dut/lane[3].core/S_U/q181_reg/DOBDO[6]
+                         net (fo=16, routed)          3.307     8.824    dut/lane[0].core/DOBDO[6]
+    SLICE_X84Y14         LUT2 (Prop_lut2_I0_O)        0.152     8.976 r  dut/lane[0].core/xor_ln30_reg_12899[6]_i_1/O
+                         net (fo=3, routed)           0.304     9.280    dut/lane[0].core/p_40_in[6]
+    SLICE_X84Y14         LUT6 (Prop_lut6_I1_O)        0.332     9.612 r  dut/lane[0].core/q169_reg_i_10/O
+                         net (fo=1, routed)           2.413    12.025    dut/lane[0].core/S_U/q169_reg_3[6]
+    RAMB18_X2Y12         RAMB18E1                                     r  dut/lane[0].core/S_U/q169_reg/ADDRBWRADDR[10]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ps75 rise edge)      13.333    13.333 r  
+    PS7_X0Y0             PS7                          0.000    13.333 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    14.421    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    14.512 r  bufclk/O
+                         net (fo=11038, routed)       1.528    16.040    dut/lane[0].core/S_U/clk
+    RAMB18_X2Y12         RAMB18E1                                     r  dut/lane[0].core/S_U/q169_reg/CLKBWRCLK
+                         clock pessimism              0.129    16.169    
+                         clock uncertainty           -0.035    16.134    
+    RAMB18_X2Y12         RAMB18E1 (Setup_ramb18e1_CLKBWRCLK_ADDRBWRADDR[10])
+                                                     -0.566    15.568    dut/lane[0].core/S_U/q169_reg
+  -------------------------------------------------------------------
+                         required time                         15.568    
+                         arrival time                         -12.025    
+  -------------------------------------------------------------------
+                         slack                                  3.542    
+
+Slack (MET) :             3.557ns  (required time - arrival time)
+  Source:                 x_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Destination:            dut/lane[3].core/S_U/q187_reg/ADDRARDADDR[10]
+                            (rising edge-triggered cell RAMB18E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Path Group:             ps75
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            13.333ns  (ps75 rise@13.333ns - ps75 rise@0.000ns)
+  Data Path Delay:        9.013ns  (logic 2.578ns (28.602%)  route 6.435ns (71.398%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.162ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.770ns = ( 16.103 - 13.333 ) 
+    Source Clock Delay      (SCD):    3.046ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ps75 rise edge)       0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  bufclk/O
+                         net (fo=11038, routed)       1.752     3.046    clk
+    RAMB36_X3Y11         RAMB36E1                                     r  x_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y11         RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[30])
+                                                      2.454     5.500 r  x_reg_0/DOADO[30]
+                         net (fo=12, routed)          5.708    11.208    dut/lane[3].core/S_U/q199_reg_2[30]
+    SLICE_X55Y9          LUT2 (Prop_lut2_I1_O)        0.124    11.332 r  dut/lane[3].core/S_U/q187_reg_i_2__2/O
+                         net (fo=1, routed)           0.727    12.060    dut/lane[3].core/S_U/S_address187[6]
+    RAMB18_X3Y4          RAMB18E1                                     r  dut/lane[3].core/S_U/q187_reg/ADDRARDADDR[10]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ps75 rise edge)      13.333    13.333 r  
+    PS7_X0Y0             PS7                          0.000    13.333 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    14.421    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    14.512 r  bufclk/O
+                         net (fo=11038, routed)       1.591    16.103    dut/lane[3].core/S_U/clk
+    RAMB18_X3Y4          RAMB18E1                                     r  dut/lane[3].core/S_U/q187_reg/CLKARDCLK
+                         clock pessimism              0.115    16.218    
+                         clock uncertainty           -0.035    16.183    
+    RAMB18_X3Y4          RAMB18E1 (Setup_ramb18e1_CLKARDCLK_ADDRARDADDR[10])
+                                                     -0.566    15.617    dut/lane[3].core/S_U/q187_reg
+  -------------------------------------------------------------------
+                         required time                         15.617    
+                         arrival time                         -12.060    
+  -------------------------------------------------------------------
+                         slack                                  3.557    
+
+Slack (MET) :             3.557ns  (required time - arrival time)
+  Source:                 x_reg_2/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Destination:            dut/lane[3].core/S_U/q197_reg/ADDRBWRADDR[8]
+                            (rising edge-triggered cell RAMB18E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Path Group:             ps75
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            13.333ns  (ps75 rise@13.333ns - ps75 rise@0.000ns)
+  Data Path Delay:        8.717ns  (logic 2.604ns (29.871%)  route 6.113ns (70.129%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.227ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.710ns = ( 16.043 - 13.333 ) 
+    Source Clock Delay      (SCD):    3.065ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ps75 rise edge)       0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  bufclk/O
+                         net (fo=11038, routed)       1.771     3.065    clk
+    RAMB36_X3Y9          RAMB36E1                                     r  x_reg_2/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y9          RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[12])
+                                                      2.454     5.519 r  x_reg_2/DOADO[12]
+                         net (fo=8, routed)           5.002    10.521    dut/lane[3].core/S_U/q199_reg_2[84]
+    SLICE_X32Y2          LUT2 (Prop_lut2_I1_O)        0.150    10.671 r  dut/lane[3].core/S_U/q197_reg_i_12__2/O
+                         net (fo=1, routed)           1.112    11.783    dut/lane[3].core/S_U/S_address198[4]
+    RAMB18_X2Y6          RAMB18E1                                     r  dut/lane[3].core/S_U/q197_reg/ADDRBWRADDR[8]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ps75 rise edge)      13.333    13.333 r  
+    PS7_X0Y0             PS7                          0.000    13.333 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    14.421    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    14.512 r  bufclk/O
+                         net (fo=11038, routed)       1.531    16.043    dut/lane[3].core/S_U/clk
+    RAMB18_X2Y6          RAMB18E1                                     r  dut/lane[3].core/S_U/q197_reg/CLKBWRCLK
+                         clock pessimism              0.129    16.172    
+                         clock uncertainty           -0.035    16.137    
+    RAMB18_X2Y6          RAMB18E1 (Setup_ramb18e1_CLKBWRCLK_ADDRBWRADDR[8])
+                                                     -0.797    15.340    dut/lane[3].core/S_U/q197_reg
+  -------------------------------------------------------------------
+                         required time                         15.340    
+                         arrival time                         -11.783    
+  -------------------------------------------------------------------
+                         slack                                  3.557    
+
+Slack (MET) :             3.583ns  (required time - arrival time)
+  Source:                 x_reg_2/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Destination:            dut/lane[3].core/S_U/q197_reg/ADDRBWRADDR[9]
+                            (rising edge-triggered cell RAMB18E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Path Group:             ps75
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            13.333ns  (ps75 rise@13.333ns - ps75 rise@0.000ns)
+  Data Path Delay:        8.715ns  (logic 2.571ns (29.502%)  route 6.144ns (70.498%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.227ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.710ns = ( 16.043 - 13.333 ) 
+    Source Clock Delay      (SCD):    3.065ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ps75 rise edge)       0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  bufclk/O
+                         net (fo=11038, routed)       1.771     3.065    clk
+    RAMB36_X3Y9          RAMB36E1                                     r  x_reg_2/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y9          RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[13])
+                                                      2.454     5.519 r  x_reg_2/DOADO[13]
+                         net (fo=8, routed)           5.165    10.685    dut/lane[3].core/S_U/q199_reg_2[85]
+    SLICE_X32Y8          LUT2 (Prop_lut2_I1_O)        0.117    10.802 r  dut/lane[3].core/S_U/q197_reg_i_11__2/O
+                         net (fo=1, routed)           0.978    11.780    dut/lane[3].core/S_U/S_address198[5]
+    RAMB18_X2Y6          RAMB18E1                                     r  dut/lane[3].core/S_U/q197_reg/ADDRBWRADDR[9]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ps75 rise edge)      13.333    13.333 r  
+    PS7_X0Y0             PS7                          0.000    13.333 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    14.421    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    14.512 r  bufclk/O
+                         net (fo=11038, routed)       1.531    16.043    dut/lane[3].core/S_U/clk
+    RAMB18_X2Y6          RAMB18E1                                     r  dut/lane[3].core/S_U/q197_reg/CLKBWRCLK
+                         clock pessimism              0.129    16.172    
+                         clock uncertainty           -0.035    16.137    
+    RAMB18_X2Y6          RAMB18E1 (Setup_ramb18e1_CLKBWRCLK_ADDRBWRADDR[9])
+                                                     -0.773    15.364    dut/lane[3].core/S_U/q197_reg
+  -------------------------------------------------------------------
+                         required time                         15.364    
+                         arrival time                         -11.780    
+  -------------------------------------------------------------------
+                         slack                                  3.583    
+
+Slack (MET) :             3.592ns  (required time - arrival time)
+  Source:                 x_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Destination:            dut/lane[0].core/S_U/q193_reg/ADDRARDADDR[9]
+                            (rising edge-triggered cell RAMB18E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Path Group:             ps75
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            13.333ns  (ps75 rise@13.333ns - ps75 rise@0.000ns)
+  Data Path Delay:        9.044ns  (logic 2.578ns (28.505%)  route 6.466ns (71.495%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.096ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.836ns = ( 16.169 - 13.333 ) 
+    Source Clock Delay      (SCD):    3.046ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ps75 rise edge)       0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  bufclk/O
+                         net (fo=11038, routed)       1.752     3.046    clk
+    RAMB36_X3Y11         RAMB36E1                                     r  x_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y11         RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[13])
+                                                      2.454     5.500 r  x_reg_0/DOADO[13]
+                         net (fo=9, routed)           5.180    10.680    dut/lane[0].core/S_U/q199_reg_2[13]
+    SLICE_X98Y6          LUT2 (Prop_lut2_I1_O)        0.124    10.804 r  dut/lane[0].core/S_U/q193_reg_i_4/O
+                         net (fo=1, routed)           1.286    12.090    dut/lane[0].core/S_U/S_address193[5]
+    RAMB18_X5Y10         RAMB18E1                                     r  dut/lane[0].core/S_U/q193_reg/ADDRARDADDR[9]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ps75 rise edge)      13.333    13.333 r  
+    PS7_X0Y0             PS7                          0.000    13.333 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    14.421    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    14.512 r  bufclk/O
+                         net (fo=11038, routed)       1.657    16.169    dut/lane[0].core/S_U/clk
+    RAMB18_X5Y10         RAMB18E1                                     r  dut/lane[0].core/S_U/q193_reg/CLKARDCLK
+                         clock pessimism              0.115    16.284    
+                         clock uncertainty           -0.035    16.249    
+    RAMB18_X5Y10         RAMB18E1 (Setup_ramb18e1_CLKARDCLK_ADDRARDADDR[9])
+                                                     -0.566    15.683    dut/lane[0].core/S_U/q193_reg
+  -------------------------------------------------------------------
+                         required time                         15.683    
+                         arrival time                         -12.090    
+  -------------------------------------------------------------------
+                         slack                                  3.592    
+
+Slack (MET) :             3.647ns  (required time - arrival time)
+  Source:                 x_reg_1/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Destination:            dut/lane[3].core/S_U/q197_reg/ADDRARDADDR[8]
+                            (rising edge-triggered cell RAMB18E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Path Group:             ps75
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            13.333ns  (ps75 rise@13.333ns - ps75 rise@0.000ns)
+  Data Path Delay:        8.652ns  (logic 2.603ns (30.087%)  route 6.049ns (69.913%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.226ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.707ns = ( 16.040 - 13.333 ) 
+    Source Clock Delay      (SCD):    3.047ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ps75 rise edge)       0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  bufclk/O
+                         net (fo=11038, routed)       1.753     3.047    clk
+    RAMB36_X3Y10         RAMB36E1                                     r  x_reg_1/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y10         RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[8])
+                                                      2.454     5.501 r  x_reg_1/DOADO[8]
+                         net (fo=8, routed)           4.874    10.376    dut/lane[3].core/S_U/q199_reg_2[44]
+    SLICE_X47Y8          LUT2 (Prop_lut2_I1_O)        0.149    10.525 r  dut/lane[3].core/S_U/q197_reg_i_4__2/O
+                         net (fo=1, routed)           1.174    11.699    dut/lane[3].core/S_U/S_address197[4]
+    RAMB18_X2Y6          RAMB18E1                                     r  dut/lane[3].core/S_U/q197_reg/ADDRARDADDR[8]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ps75 rise edge)      13.333    13.333 r  
+    PS7_X0Y0             PS7                          0.000    13.333 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    14.421    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    14.512 r  bufclk/O
+                         net (fo=11038, routed)       1.528    16.040    dut/lane[3].core/S_U/clk
+    RAMB18_X2Y6          RAMB18E1                                     r  dut/lane[3].core/S_U/q197_reg/CLKARDCLK
+                         clock pessimism              0.115    16.155    
+                         clock uncertainty           -0.035    16.120    
+    RAMB18_X2Y6          RAMB18E1 (Setup_ramb18e1_CLKARDCLK_ADDRARDADDR[8])
+                                                     -0.774    15.346    dut/lane[3].core/S_U/q197_reg
+  -------------------------------------------------------------------
+                         required time                         15.346    
+                         arrival time                         -11.699    
+  -------------------------------------------------------------------
+                         slack                                  3.647    
+
+Slack (MET) :             3.657ns  (required time - arrival time)
+  Source:                 x_reg_3/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Destination:            dut/lane[3].core/S_U/q199_reg/ADDRARDADDR[9]
+                            (rising edge-triggered cell RAMB18E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Path Group:             ps75
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            13.333ns  (ps75 rise@13.333ns - ps75 rise@0.000ns)
+  Data Path Delay:        8.859ns  (logic 2.578ns (29.101%)  route 6.281ns (70.899%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.216ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.792ns = ( 16.125 - 13.333 ) 
+    Source Clock Delay      (SCD):    3.136ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ps75 rise edge)       0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  bufclk/O
+                         net (fo=11038, routed)       1.842     3.136    clk
+    RAMB36_X4Y0          RAMB36E1                                     r  x_reg_3/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X4Y0          RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[17])
+                                                      2.454     5.590 r  x_reg_3/DOADO[17]
+                         net (fo=8, routed)           4.910    10.500    dut/lane[3].core/S_U/q199_reg_2[125]
+    SLICE_X21Y27         LUT2 (Prop_lut2_I1_O)        0.124    10.624 r  dut/lane[3].core/S_U/q199_reg_i_3__2/O
+                         net (fo=1, routed)           1.371    11.995    dut/lane[3].core/S_U/S_address199[5]
+    RAMB18_X0Y7          RAMB18E1                                     r  dut/lane[3].core/S_U/q199_reg/ADDRARDADDR[9]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ps75 rise edge)      13.333    13.333 r  
+    PS7_X0Y0             PS7                          0.000    13.333 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    14.421    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    14.512 r  bufclk/O
+                         net (fo=11038, routed)       1.613    16.125    dut/lane[3].core/S_U/clk
+    RAMB18_X0Y7          RAMB18E1                                     r  dut/lane[3].core/S_U/q199_reg/CLKARDCLK
+                         clock pessimism              0.129    16.254    
+                         clock uncertainty           -0.035    16.219    
+    RAMB18_X0Y7          RAMB18E1 (Setup_ramb18e1_CLKARDCLK_ADDRARDADDR[9])
+                                                     -0.566    15.653    dut/lane[3].core/S_U/q199_reg
+  -------------------------------------------------------------------
+                         required time                         15.653    
+                         arrival time                         -11.995    
+  -------------------------------------------------------------------
+                         slack                                  3.657    
+
+Slack (MET) :             3.692ns  (required time - arrival time)
+  Source:                 x_reg_2/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Destination:            dut/lane[3].core/S_U/q189_reg/ADDRARDADDR[5]
+                            (rising edge-triggered cell RAMB18E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Path Group:             ps75
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            13.333ns  (ps75 rise@13.333ns - ps75 rise@0.000ns)
+  Data Path Delay:        8.690ns  (logic 2.603ns (29.954%)  route 6.087ns (70.046%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.142ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.795ns = ( 16.128 - 13.333 ) 
+    Source Clock Delay      (SCD):    3.065ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ps75 rise edge)       0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  bufclk/O
+                         net (fo=11038, routed)       1.771     3.065    clk
+    RAMB36_X3Y9          RAMB36E1                                     r  x_reg_2/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y9          RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOPADOP[1])
+                                                      2.454     5.519 r  x_reg_2/DOPADOP[1]
+                         net (fo=8, routed)           5.413    10.932    dut/lane[3].core/S_U/q199_reg_2[105]
+    SLICE_X25Y12         LUT2 (Prop_lut2_I1_O)        0.149    11.081 r  dut/lane[3].core/S_U/q189_reg_i_7__2/O
+                         net (fo=1, routed)           0.674    11.755    dut/lane[3].core/S_U/S_address189[1]
+    RAMB18_X1Y4          RAMB18E1                                     r  dut/lane[3].core/S_U/q189_reg/ADDRARDADDR[5]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ps75 rise edge)      13.333    13.333 r  
+    PS7_X0Y0             PS7                          0.000    13.333 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    14.421    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    14.512 r  bufclk/O
+                         net (fo=11038, routed)       1.616    16.128    dut/lane[3].core/S_U/clk
+    RAMB18_X1Y4          RAMB18E1                                     r  dut/lane[3].core/S_U/q189_reg/CLKARDCLK
+                         clock pessimism              0.129    16.257    
+                         clock uncertainty           -0.035    16.222    
+    RAMB18_X1Y4          RAMB18E1 (Setup_ramb18e1_CLKARDCLK_ADDRARDADDR[5])
+                                                     -0.774    15.448    dut/lane[3].core/S_U/q189_reg
+  -------------------------------------------------------------------
+                         required time                         15.448    
+                         arrival time                         -11.755    
+  -------------------------------------------------------------------
+                         slack                                  3.692    
+
+Slack (MET) :             3.711ns  (required time - arrival time)
+  Source:                 x_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Destination:            dut/lane[3].core/S_U/q189_reg/ADDRBWRADDR[7]
+                            (rising edge-triggered cell RAMB18E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Path Group:             ps75
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            13.333ns  (ps75 rise@13.333ns - ps75 rise@0.000ns)
+  Data Path Delay:        8.683ns  (logic 2.574ns (29.644%)  route 6.109ns (70.356%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.135ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.797ns = ( 16.130 - 13.333 ) 
+    Source Clock Delay      (SCD):    3.046ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ps75 rise edge)       0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  bufclk/O
+                         net (fo=11038, routed)       1.752     3.046    clk
+    RAMB36_X3Y11         RAMB36E1                                     r  x_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y11         RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[19])
+                                                      2.454     5.500 r  x_reg_0/DOADO[19]
+                         net (fo=12, routed)          4.444     9.945    dut/lane[3].core/S_U/q199_reg_2[19]
+    SLICE_X52Y6          LUT2 (Prop_lut2_I1_O)        0.120    10.065 r  dut/lane[3].core/S_U/q189_reg_i_13__2/O
+                         net (fo=1, routed)           1.665    11.729    dut/lane[3].core/S_U/S_address190[3]
+    RAMB18_X1Y4          RAMB18E1                                     r  dut/lane[3].core/S_U/q189_reg/ADDRBWRADDR[7]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ps75 rise edge)      13.333    13.333 r  
+    PS7_X0Y0             PS7                          0.000    13.333 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    14.421    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    14.512 r  bufclk/O
+                         net (fo=11038, routed)       1.618    16.130    dut/lane[3].core/S_U/clk
+    RAMB18_X1Y4          RAMB18E1                                     r  dut/lane[3].core/S_U/q189_reg/CLKBWRCLK
+                         clock pessimism              0.115    16.245    
+                         clock uncertainty           -0.035    16.210    
+    RAMB18_X1Y4          RAMB18E1 (Setup_ramb18e1_CLKBWRCLK_ADDRBWRADDR[7])
+                                                     -0.769    15.441    dut/lane[3].core/S_U/q189_reg
+  -------------------------------------------------------------------
+                         required time                         15.441    
+                         arrival time                         -11.729    
+  -------------------------------------------------------------------
+                         slack                                  3.711    
+
+Slack (MET) :             3.712ns  (required time - arrival time)
+  Source:                 x_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Destination:            dut/lane[3].core/S_U/q183_reg/ADDRARDADDR[7]
+                            (rising edge-triggered cell RAMB18E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Path Group:             ps75
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            13.333ns  (ps75 rise@13.333ns - ps75 rise@0.000ns)
+  Data Path Delay:        8.880ns  (logic 2.454ns (27.634%)  route 6.426ns (72.366%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.140ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.792ns = ( 16.125 - 13.333 ) 
+    Source Clock Delay      (SCD):    3.046ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ps75 rise edge)       0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  bufclk/O
+                         net (fo=11038, routed)       1.752     3.046    clk
+    RAMB36_X3Y11         RAMB36E1                                     r  x_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y11         RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[19])
+                                                      2.454     5.500 r  x_reg_0/DOADO[19]
+                         net (fo=12, routed)          6.426    11.927    dut/lane[3].core/S_U/q199_reg_2[19]
+    RAMB18_X0Y6          RAMB18E1                                     r  dut/lane[3].core/S_U/q183_reg/ADDRARDADDR[7]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ps75 rise edge)      13.333    13.333 r  
+    PS7_X0Y0             PS7                          0.000    13.333 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    14.421    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    14.512 r  bufclk/O
+                         net (fo=11038, routed)       1.613    16.125    dut/lane[3].core/S_U/clk
+    RAMB18_X0Y6          RAMB18E1                                     r  dut/lane[3].core/S_U/q183_reg/CLKARDCLK
+                         clock pessimism              0.115    16.240    
+                         clock uncertainty           -0.035    16.205    
+    RAMB18_X0Y6          RAMB18E1 (Setup_ramb18e1_CLKARDCLK_ADDRARDADDR[7])
+                                                     -0.566    15.639    dut/lane[3].core/S_U/q183_reg
+  -------------------------------------------------------------------
+                         required time                         15.639    
+                         arrival time                         -11.927    
+  -------------------------------------------------------------------
+                         slack                                  3.712    
+
+Slack (MET) :             3.748ns  (required time - arrival time)
+  Source:                 x_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Destination:            dut/lane[3].core/tmp_22_reg_12838_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by ps75  {rise@0.000ns fall@6.667ns period=13.333ns})
+  Path Group:             ps75
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            13.333ns  (ps75 rise@13.333ns - ps75 rise@0.000ns)
+  Data Path Delay:        9.209ns  (logic 2.454ns (26.647%)  route 6.755ns (73.353%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.259ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.672ns = ( 16.006 - 13.333 ) 
+    Source Clock Delay      (SCD):    3.046ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ps75 rise edge)       0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  bufclk/O
+                         net (fo=11038, routed)       1.752     3.046    clk
+    RAMB36_X3Y11         RAMB36E1                                     r  x_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y11         RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[27])
+                                                      2.454     5.500 r  x_reg_0/DOADO[27]
+                         net (fo=12, routed)          6.755    12.256    dut/lane[3].core/q199_reg[27]
+    SLICE_X41Y9          FDRE                                         r  dut/lane[3].core/tmp_22_reg_12838_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ps75 rise edge)      13.333    13.333 r  
+    PS7_X0Y0             PS7                          0.000    13.333 r  ps/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    14.421    fclk[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    14.512 r  bufclk/O
+                         net (fo=11038, routed)       1.493    16.006    dut/lane[3].core/clk
+    SLICE_X41Y9          FDRE                                         r  dut/lane[3].core/tmp_22_reg_12838_reg[3]/C
+                         clock pessimism              0.115    16.120    
+                         clock uncertainty           -0.035    16.085    
+    SLICE_X41Y9          FDRE (Setup_fdre_C_D)       -0.081    16.004    dut/lane[3].core/tmp_22_reg_12838_reg[3]
+  -------------------------------------------------------------------
+                         required time                         16.004    
+                         arrival time                         -12.256    
+  -------------------------------------------------------------------
+                         slack                                  3.748    
+
+
+
+

@@ -1,0 +1,51 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Tue Dec 29 17:18:51 2026
+| Host         : omitted
+| Command      : report_high_fanout_nets -max_nets 30 -file after.rpt
+| Design       : board
+| Device       : xc7z020
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+High Fan-out Nets Information
+
+1. Summary
+----------
+
++------------------------------------------+--------+-------------+
+| Net Name                                 | Fanout | Driver Type |
++------------------------------------------+--------+-------------+
+| snapshot[455]_i_1_n_0                    |    456 | LUT3        |
+| cap                                      |    445 | BSCANE2     |
+| dut/lane[0].core/ap_enable_reg_pp0_iter6 |    161 | FDRE        |
+| dut/lane[1].core/ap_enable_reg_pp0_iter8 |    161 | FDRE        |
+| dut/lane[0].core/ap_enable_reg_pp0_iter4 |    161 | FDRE        |
+| dut/lane[1].core/ap_enable_reg_pp0_iter4 |    161 | FDRE        |
+| dut/lane[3].core/ap_enable_reg_pp0_iter6 |    161 | FDRE        |
+| dut/lane[3].core/ap_enable_reg_pp0_iter7 |    161 | FDRE        |
+| dut/lane[3].core/ap_enable_reg_pp0_iter5 |    161 | FDRE        |
+| dut/lane[3].core/ap_enable_reg_pp0_iter8 |    161 | FDRE        |
+| dut/lane[0].core/ap_enable_reg_pp0_iter9 |    161 | FDRE        |
+| dut/lane[3].core/ap_enable_reg_pp0_iter3 |    161 | FDRE        |
+| dut/lane[1].core/ap_enable_reg_pp0_iter5 |    161 | FDRE        |
+| dut/lane[0].core/ap_enable_reg_pp0_iter7 |    161 | FDRE        |
+| dut/lane[2].core/ap_enable_reg_pp0_iter8 |    161 | FDRE        |
+| dut/lane[3].core/ap_enable_reg_pp0_iter9 |    161 | FDRE        |
+| dut/lane[2].core/ap_enable_reg_pp0_iter9 |    161 | FDRE        |
+| dut/lane[2].core/ap_enable_reg_pp0_iter4 |    161 | FDRE        |
+| dut/lane[2].core/ap_enable_reg_pp0_iter3 |    161 | FDRE        |
+| dut/lane[3].core/ap_enable_reg_pp0_iter4 |    161 | FDRE        |
+| dut/lane[1].core/ap_enable_reg_pp0_iter9 |    161 | FDRE        |
+| dut/lane[2].core/ap_enable_reg_pp0_iter7 |    161 | FDRE        |
+| dut/lane[0].core/ap_enable_reg_pp0_iter8 |    161 | FDRE        |
+| dut/lane[1].core/ap_enable_reg_pp0_iter6 |    161 | FDRE        |
+| dut/lane[1].core/ap_enable_reg_pp0_iter7 |    161 | FDRE        |
+| dut/lane[2].core/ap_enable_reg_pp0_iter6 |    161 | FDRE        |
+| dut/lane[1].core/ap_enable_reg_pp0_iter3 |    161 | FDRE        |
+| dut/lane[2].core/ap_enable_reg_pp0_iter5 |    161 | FDRE        |
+| dut/lane[0].core/ap_enable_reg_pp0_iter3 |    161 | FDRE        |
+| dut/lane[0].core/ap_enable_reg_pp0_iter5 |    161 | FDRE        |
++------------------------------------------+--------+-------------+
+
+

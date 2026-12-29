@@ -1,0 +1,6 @@
+*.dcp
+*.bit
+/*.rpt
+/resets.txt
+/capture.csv
+/fan100.csv
