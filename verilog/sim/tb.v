@@ -15,7 +15,12 @@ module tb;
     wire [576:0] outbeat={last,keep,data};
     wire take=valid && ir;
     wire [127:0] key=128'h000102030405060708090a0b0c0d0e0f;
-`ifdef VX
+`ifdef COMBINED
+    vxlan_ctr_tx dut(clk,rst,inbeat[511:0],inbeat[575:512],inbeat[576],valid,ir,
+        data,keep,last,ov,ready,1'b1,24'h123456,48'h112233445566,48'haabbccddeeff,
+        16'd12345,16'd4789,load,dst,1'b1,dst ? 32'h0a000002 : 32'h0a000001,
+        dst ? 32'hc0000202 : 32'hc0000201,key,base);
+`elsif VX
     pkt_fwd #(.HLS_LAYOUT(`LAYOUT),.ENCAP_UDP(1)) dut(clk,rst,inbeat[511:0],inbeat[575:512],inbeat[576],valid,ir,
         data,keep,last,ov,ready,1'b1,24'h123456,48'h112233445566,48'haabbccddeeff,
         16'd12345,16'd4789,load,dst,1'b1,dst ? 32'h0a000002 : 32'h0a000001,

@@ -2,7 +2,7 @@
 `timescale 1ns/1ps
 // Common symmetric CTR datapath. Supply a fresh non-overlapping counter range
 // for each packet under a given key. Inputs sampled with SOP.
-module ctr_stream #(parameter HLS_LAYOUT = 0)(
+module ctr_stream #(parameter HLS_LAYOUT = 0, parameter VXLAN_PAYLOAD = 0)(
     input wire clk, input wire rst,
     input wire [511:0] s_data, input wire [63:0] s_keep,
     input wire s_last, input wire s_valid, output wire s_ready,
@@ -19,6 +19,11 @@ module ctr_stream #(parameter HLS_LAYOUT = 0)(
     reg last;
     wire [15:0] ip_length = {s_data[359:352],s_data[367:360]};
     wire [127:0] stream, reversed;
+    // The inner frame begins 14 bytes into beat two. Use keystream byte
+    // zero there and carry the remaining 14 bytes into the following lane.
+    reg [111:0] tail;
+    wire [127:0] aligned = VXLAN_PAYLOAD ? {tail,stream[127:112]} : stream;
+    localparam CLEAR_BYTES = VXLAN_PAYLOAD ? 78 : 70;
     wire done;
     genvar g;
     generate for (g=0;g<16;g=g+1) begin : reverse_counter
@@ -38,6 +43,7 @@ module ctr_stream #(parameter HLS_LAYOUT = 0)(
             pos <= 0;
             packet_key <= 0;
             counter <= 0;
+            tail <= 0;
             data <= 0;
         end else case (phase)
             IDLE: if (s_valid) begin
@@ -47,6 +53,7 @@ module ctr_stream #(parameter HLS_LAYOUT = 0)(
                 lane <= 0;
                 if (pos==0) begin
                     packet_key <= key;
+                    tail <= 0;
                     // HLS adds 4 before each beat, including the clear first beat.
                     counter <= initial_counter + (HLS_LAYOUT ? 128'd8 : 128'd0);
                     limit <= 17'd42 + ip_length;
@@ -57,9 +64,10 @@ module ctr_stream #(parameter HLS_LAYOUT = 0)(
             WAIT_AES: if (done) begin
                 // Constant byte slices keep the write enables local to each lane.
                 for (j=0;j<64;j=j+1) begin
-                    if (lane==j/16 && keep[j] && pos+j >= 70 && pos+j < limit)
-                        data[8*j +: 8] <= data[8*j +: 8] ^ stream[127-8*(j%16) -: 8];
+                    if (lane==j/16 && keep[j] && pos+j >= CLEAR_BYTES && pos+j < limit)
+                        data[8*j +: 8] <= data[8*j +: 8] ^ aligned[127-8*(j%16) -: 8];
                 end
+                tail <= stream[111:0];
                 counter <= counter + 1'b1;
                 lane <= lane + 1'b1;
                 phase <= lane==3 ? OUTPUT_BEAT : LAUNCH;

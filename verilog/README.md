@@ -9,6 +9,35 @@ Use the files below for standalone RTL simulation or synthesis.
 | `pkt_fwd` | `vxlan_parser/pkt_fwd.v` | IPv4 classification, source and destination translation, 50-byte insertion |
 | `ctr_unified_send` | `encryption_decryption/{aes128,ctr_stream}.v` | AES-128 CTR transmit |
 | `ctr_unified_rec` | Same two files | AES-128 CTR receive |
+| `vxlan_ctr_tx` | `vxlan_ctr_tx.v` and all three RTL files above | Encapsulate first, then encrypt the inner Ethernet frame |
+
+## Combined VXLAN transmit path
+
+Instantiate `vxlan_ctr_tx` with the mapping, MAC, UDP and VNI pins of
+`pkt_fwd` and the key and counter pins of the CTR cores. The top selects
+standard encapsulation for IPv4 TCP and UDP. Disabled and unsupported
+packets pass through in cleartext. Use an upstream filter if such traffic
+must be dropped. The generated outer UDP checksum is zero for IPv4.
+
+| Output byte offsets, zero-based | Contents | CTR |
+| --- | --- | --- |
+| 0–27 | Updated metadata | Clear |
+| 28–69 | Outer Ethernet, IPv4 and UDP | Clear |
+| 70–77 | VXLAN flags, reserved fields and VNI | Clear |
+| 78 onward | Entire original Ethernet frame including padding | Encrypted |
+
+The cipher samples packet settings from the input first-beat handshake.
+The first keystream byte is applied to byte 78 (beat two, byte 14).
+Use standard big-endian AES-128 CTR on the inner frame alone to decrypt.
+Allocate a distinct counter range for each packet under a key, reserving
+four counters per beat after the first encapsulated beat. Supply that
+initial counter separately to the receiver. This top does not transmit
+a nonce or authentication tag. The standalone receive top starts at byte
+70 and is intended for the original UDP layout.
+
+The combined simulation compares the clear prefix and encrypted bytes
+against Python encapsulation and a library CTR transform on the inner
+frame. It also checks ordering across encrypted and bypass traffic.
 
 ## Simulation
 

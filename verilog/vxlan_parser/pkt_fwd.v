@@ -17,6 +17,31 @@ module pkt_fwd #(
     input wire map_we, map_dst, map_valid,
     input wire [31:0] map_key, map_value
 );
+    wire unused_encapsulated;
+    pkt_fwd_core #(.INDEX_BITS(INDEX_BITS), .HLS_LAYOUT(HLS_LAYOUT),
+                   .ENCAP_UDP(ENCAP_UDP)) core(
+        clk,rst,s_data,s_keep,s_last,s_valid,s_ready,m_data,m_keep,m_last,m_valid,m_ready,
+        enable,vni,outer_dst_mac,outer_src_mac,udp_src,udp_dst,
+        map_we,map_dst,map_valid,map_key,map_value,unused_encapsulated);
+endmodule
+
+module pkt_fwd_core #(
+    parameter INDEX_BITS = 10,
+    parameter HLS_LAYOUT = 1,
+    parameter ENCAP_UDP = 0
+)(
+    input wire clk, input wire rst,
+    input wire [511:0] s_data, input wire [63:0] s_keep,
+    input wire s_last, input wire s_valid, output wire s_ready,
+    output wire [511:0] m_data, output wire [63:0] m_keep,
+    output wire m_last, output wire m_valid, input wire m_ready,
+    input wire enable, input wire [23:0] vni,
+    input wire [47:0] outer_dst_mac, outer_src_mac,
+    input wire [15:0] udp_src, udp_dst,
+    input wire map_we, map_dst, map_valid,
+    input wire [31:0] map_key, map_value,
+    output wire m_encapsulated
+);
     // Separate direct-mapped source/destination tables with full tags.
     localparam DEPTH = 1 << INDEX_BITS;
     reg [63:0] src_table [0:DEPTH-1], dst_table [0:DEPTH-1];
@@ -95,6 +120,7 @@ module pkt_fwd #(
     assign m_keep=keep;
     assign m_last=last;
     assign m_valid=valid;
+    assign m_encapsulated=tunnel;
     always @(posedge clk) begin
         if (rst) begin
             first <= 1;

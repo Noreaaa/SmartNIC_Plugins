@@ -67,6 +67,15 @@ def transform(p, base, legacy):
     return p[:70]+body+p[end:]
 
 
+def secure_tunnel(packet, base):
+    outer = encapsulate(packet)
+    if outer == packet:
+        return packet
+    cipher = Cipher(algorithms.AES(KEY), modes.CTR(base.to_bytes(16, 'big')))
+    enc = cipher.encryptor()
+    return outer[:78] + enc.update(packet[28:]) + enc.finalize()
+
+
 def vectors(path, packets):
     count = 0
     with path.open('w') as f:
@@ -88,7 +97,11 @@ def run(top, inputs, outputs, layout=0):
         flags = ['-DLAYOUT='+str(layout), '-DVX' if top=='pkt_fwd' else '-DDUT='+top]
         iv = ['iverilog','-g2005','-Wall','-s','tb','-o','test'] + flags
         rtl = ROOT / ('vxlan_parser' if top=='pkt_fwd' else 'encryption_decryption')
-        subprocess.run(iv + sorted(rtl.glob('*.v')) + [ROOT/'sim/tb.v'],cwd=d,check=True)
+        sources = sorted(rtl.glob('*.v'))
+        if top == 'vxlan_ctr_tx':
+            iv.append('-DCOMBINED')
+            sources.extend([ROOT/'vxlan_parser/pkt_fwd.v', ROOT/'vxlan_ctr_tx.v'])
+        subprocess.run(iv + sources + [ROOT/'sim/tb.v'],cwd=d,check=True)
         cmd = ['vvp','test',f'+in={ni}',f'+out={no}']
         if os.getenv('TRACE'):
             cmd.append('+trace')
@@ -107,6 +120,9 @@ if __name__ == '__main__':
     run('pkt_fwd',tunnel,list(map(encapsulate,tunnel)))
     tcp = [frame(n,6) for n in range(65)] + [frame(1450,6),frame(38),bytes(32)]
     run('pkt_fwd',tcp,list(map(markers,tcp)),1)
+    combined = tunnel + tcp + [frame(1458), frame(100,1), frame(20), frame(0)]
+    run('vxlan_ctr_tx', combined,
+        [secure_tunnel(p,i*4096) for i,p in enumerate(combined)])
     for mode in (0,1):
         encrypted = [transform(p,i*4096,mode) for i,p in enumerate(packets)]
         run('ctr_unified_send',packets,encrypted,mode)
